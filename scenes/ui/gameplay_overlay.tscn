@@ -1,0 +1,125 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/gameplay_overlay.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_overlay_popup"]
+bg_color = Color(0.06, 0.16, 0.22, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.9, 0.78, 0.38, 0.95)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[node name="GameplayOverlay" type="CanvasLayer"]
+layer = 20
+script = ExtResource("1_script")
+
+[node name="FadeRect" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="DimBackground" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.45)
+
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HintPanel" type="PanelContainer" parent="Center"]
+visible = false
+custom_minimum_size = Vector2(580, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_overlay_popup")
+
+[node name="Margin" type="MarginContainer" parent="Center/HintPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="Center/HintPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Center/HintPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.87, 0.54, 1)
+theme_override_font_sizes/font_size = 24
+text = "CATATAN PETUNJUK"
+horizontal_alignment = 1
+
+[node name="HintBodyLabel" type="Label" parent="Center/HintPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Petunjuk permainan."
+autowrap_mode = 3
+
+[node name="CloseHintButton" type="Button" parent="Center/HintPanel/Margin/VBox"]
+custom_minimum_size = Vector2(160, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Tutup"
+
+[node name="PausePanel" type="PanelContainer" parent="Center"]
+visible = false
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_overlay_popup")
+
+[node name="Margin" type="MarginContainer" parent="Center/PausePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="Center/PausePanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Center/PausePanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.87, 0.54, 1)
+theme_override_font_sizes/font_size = 24
+text = "PERMAINAN DIJEDA"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="Center/PausePanel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Lanjutkan"
+
+[node name="RestartButton" type="Button" parent="Center/PausePanel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Ulangi Level"
+
+[node name="MapButton" type="Button" parent="Center/PausePanel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Peta Level"
+
+[node name="MainMenuButton" type="Button" parent="Center/PausePanel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Menu Utama"

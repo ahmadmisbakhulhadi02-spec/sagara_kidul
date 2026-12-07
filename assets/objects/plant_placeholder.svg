@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- Bayangan pot -->
+  <ellipse cx="32" cy="56" rx="17" ry="5" fill="#000000" fill-opacity="0.22"/>
+  <!-- Pot tanah liat -->
+  <polygon points="20,40 44,40 40,54 24,54" fill="#b86b43" stroke="#6e3a20" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="18" y="36" width="28" height="6" rx="2" fill="#cc7b4e" stroke="#6e3a20" stroke-width="2"/>
+  <!-- Daun tanaman -->
+  <path d="M 32 36 Q 16 26 18 14 Q 28 18 32 34 Z" fill="#43a858" stroke="#1f5e2e" stroke-width="1.8"/>
+  <path d="M 32 36 Q 48 26 46 14 Q 36 18 32 34 Z" fill="#43a858" stroke="#1f5e2e" stroke-width="1.8"/>
+  <path d="M 32 36 Q 26 18 32 8 Q 38 18 32 36 Z" fill="#5cc46d" stroke="#1f5e2e" stroke-width="1.8"/>
+</svg>

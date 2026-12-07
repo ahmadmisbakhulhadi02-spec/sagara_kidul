@@ -1,0 +1,273 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_screen.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/placeholder_emblem.svg" id="2_emblem"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+bg_color = Color(0.086, 0.212, 0.286, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.851, 0.706, 0.29, 0.85)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_popup"]
+bg_color = Color(0.06, 0.16, 0.22, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.9, 0.78, 0.38, 0.95)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.055, 0.149, 0.212, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainCard" type="PanelContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="CardMargin" type="MarginContainer" parent="CenterContainer/MainCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 30
+
+[node name="ContentBox" type="VBoxContainer" parent="CenterContainer/MainCard/CardMargin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="EmblemTexture" type="TextureRect" parent="CenterContainer/MainCard/CardMargin/ContentBox"]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+texture = ExtResource("2_emblem")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/MainCard/CardMargin/ContentBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.961, 0.859, 0.525, 1)
+theme_override_font_sizes/font_size = 42
+text = "SAGARA KIDUL"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="CenterContainer/MainCard/CardMargin/ContentBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.843, 0.945, 0.961, 1)
+theme_override_font_sizes/font_size = 16
+text = "Petualangan Edukasi Legenda Putri Kadita (Versi Alpha)"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="CenterContainer/MainCard/CardMargin/ContentBox"]
+layout_mode = 2
+
+[node name="MenuButtons" type="VBoxContainer" parent="CenterContainer/MainCard/CardMargin/ContentBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PlayButton" type="Button" parent="CenterContainer/MainCard/CardMargin/ContentBox/MenuButtons"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+text = "PLAY"
+
+[node name="GuideButton" type="Button" parent="CenterContainer/MainCard/CardMargin/ContentBox/MenuButtons"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "PETUNJUK"
+
+[node name="AudioButton" type="Button" parent="CenterContainer/MainCard/CardMargin/ContentBox/MenuButtons"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "PENGATURAN AUDIO"
+
+[node name="QuitButton" type="Button" parent="CenterContainer/MainCard/CardMargin/ContentBox/MenuButtons"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "KELUAR"
+
+[node name="PopupOverlay" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="GuidePopup" type="PanelContainer" parent="PopupOverlay"]
+visible = false
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_popup")
+
+[node name="Margin" type="MarginContainer" parent="PopupOverlay/GuidePopup"]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="PopupOverlay/GuidePopup/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="PopupOverlay/GuidePopup/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.87, 0.54, 1)
+theme_override_font_sizes/font_size = 26
+text = "PETUNJUK PERMAINAN"
+horizontal_alignment = 1
+
+[node name="Body" type="Label" parent="PopupOverlay/GuidePopup/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "KONTROL:
+- Gerak Putri Kadita: WASD atau Tombol Panah
+- Interaksi objek (Tanaman / Gua / Persimpangan): E, Spasi, atau Klik Kiri
+
+ATURAN SKOR & BINTANG (BERLAKU DI SEMUA 3 LEVEL):
+- Setiap titik benar (4 titik per level): +25 poin (maks 100)
+- Salah pilih / masuk jalan buntu: -15 poin
+- Tersentuh rintangan tanaman berduri/berbahaya: -10 poin
+- 90-100 = 3 Bintang | 60-89 = 2 Bintang | 0-59 = 1 Bintang
+- Tidak ada Game Over. Menyelesaikan setiap level membuka 1 Kepingan Koleksi Cerita!"
+autowrap_mode = 3
+
+[node name="CloseGuideButton" type="Button" parent="PopupOverlay/GuidePopup/Margin/VBox"]
+custom_minimum_size = Vector2(180, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Tutup"
+
+[node name="AudioPopup" type="PanelContainer" parent="PopupOverlay"]
+visible = false
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_popup")
+
+[node name="Margin" type="MarginContainer" parent="PopupOverlay/AudioPopup"]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="PopupOverlay/AudioPopup/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="PopupOverlay/AudioPopup/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.87, 0.54, 1)
+theme_override_font_sizes/font_size = 26
+text = "PENGATURAN AUDIO"
+horizontal_alignment = 1
+
+[node name="BgmLabel" type="Label" parent="PopupOverlay/AudioPopup/Margin/VBox"]
+layout_mode = 2
+text = "Volume Musik Latar (BGM): 80%"
+
+[node name="BgmSlider" type="HSlider" parent="PopupOverlay/AudioPopup/Margin/VBox"]
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.8
+
+[node name="SfxLabel" type="Label" parent="PopupOverlay/AudioPopup/Margin/VBox"]
+layout_mode = 2
+text = "Volume Efek Suara (SFX): 80%"
+
+[node name="SfxSlider" type="HSlider" parent="PopupOverlay/AudioPopup/Margin/VBox"]
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.8
+
+[node name="Note" type="Label" parent="PopupOverlay/AudioPopup/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.88, 0.9, 1)
+theme_override_font_sizes/font_size = 13
+text = "(Pengaturan tersimpan di GameManager dan akan terhubung ke file BGM/SFX dari Anggota 3.)"
+autowrap_mode = 3
+
+[node name="CloseAudioButton" type="Button" parent="PopupOverlay/AudioPopup/Margin/VBox"]
+custom_minimum_size = Vector2(180, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Simpan & Tutup"
+
+[node name="IntroPopup" type="PanelContainer" parent="PopupOverlay"]
+visible = false
+custom_minimum_size = Vector2(680, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_popup")
+
+[node name="Margin" type="MarginContainer" parent="PopupOverlay/IntroPopup"]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 26
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 26
+
+[node name="VBox" type="VBoxContainer" parent="PopupOverlay/IntroPopup/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="IntroTitle" type="Label" parent="PopupOverlay/IntroPopup/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.87, 0.54, 1)
+theme_override_font_sizes/font_size = 26
+text = "INTRO PEMBUKA — KISAH PUTRI KADITA"
+horizontal_alignment = 1
+
+[node name="IntroImage" type="TextureRect" parent="PopupOverlay/IntroPopup/Margin/VBox"]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+texture = ExtResource("2_emblem")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="IntroText" type="Label" parent="PopupOverlay/IntroPopup/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Putri Kadita terkena kutukan penyakit kulit yang tidak mampu disembuhkan para tabib istana. Ia pun memulai perjalanan untuk mencari cara meringankan sakitnya hingga menemukan petunjuk menuju Laut Selatan."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="IntroNextButton" type="Button" parent="PopupOverlay/IntroPopup/Margin/VBox"]
+custom_minimum_size = Vector2(200, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "LANJUT >"

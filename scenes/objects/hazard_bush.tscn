@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/hazard_bush.gd" id="1_hazard_script"]
+[ext_resource type="Texture2D" path="res://assets/objects/thorns_placeholder.svg" id="2_thorns_tex"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hazard"]
+radius = 28.0
+
+[node name="HazardBush" type="Area2D"]
+script = ExtResource("1_hazard_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_thorns_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_hazard")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -65.0
+offset_top = 28.0
+offset_right = 65.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(1, 0.78, 0.68, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.06, 0.04, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 12
+text = "Semak Berduri"
+horizontal_alignment = 1

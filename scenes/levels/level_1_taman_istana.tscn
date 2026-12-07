@@ -1,0 +1,558 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/level_1_taman_istana.gd" id="1_level1_script"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player_scene"]
+[ext_resource type="PackedScene" path="res://scenes/objects/plant_spot.tscn" id="3_plant_scene"]
+[ext_resource type="PackedScene" path="res://scenes/objects/hazard_bush.tscn" id="4_hazard_scene"]
+[ext_resource type="PackedScene" path="res://scenes/ui/gameplay_overlay.tscn" id="5_overlay_scene"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_h"]
+size = Vector2(2560, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_v"]
+size = Vector2(40, 1600)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hedge_v1"]
+size = Vector2(48, 520)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hedge_h1"]
+size = Vector2(540, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pond"]
+size = Vector2(220, 150)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud"]
+bg_color = Color(0.06, 0.16, 0.22, 0.88)
+border_width_bottom = 2
+border_color = Color(0.85, 0.71, 0.29, 0.75)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_popup"]
+bg_color = Color(0.08, 0.2, 0.27, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.88, 0.75, 0.34, 0.92)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_feedback"]
+bg_color = Color(0.05, 0.13, 0.18, 0.88)
+border_width_top = 2
+border_color = Color(0.45, 0.75, 0.72, 0.6)
+
+[node name="Level1TamanIstana" type="Node2D"]
+script = ExtResource("1_level1_script")
+
+[node name="GardenBackground" type="Node2D" parent="."]
+
+[node name="GrassBase" type="ColorRect" parent="GardenBackground"]
+offset_right = 2560.0
+offset_bottom = 1600.0
+mouse_filter = 2
+color = Color(0.21, 0.44, 0.26, 1)
+
+[node name="StoneMainH" type="ColorRect" parent="GardenBackground"]
+offset_left = 120.0
+offset_top = 740.0
+offset_right = 2440.0
+offset_bottom = 860.0
+mouse_filter = 2
+color = Color(0.76, 0.73, 0.64, 1)
+
+[node name="StoneMainV" type="ColorRect" parent="GardenBackground"]
+offset_left = 1220.0
+offset_top = 120.0
+offset_right = 1340.0
+offset_bottom = 1480.0
+mouse_filter = 2
+color = Color(0.76, 0.73, 0.64, 1)
+
+[node name="StoneWestLoop" type="ColorRect" parent="GardenBackground"]
+offset_left = 260.0
+offset_top = 220.0
+offset_right = 360.0
+offset_bottom = 1380.0
+mouse_filter = 2
+color = Color(0.72, 0.69, 0.6, 1)
+
+[node name="StoneEastLoop" type="ColorRect" parent="GardenBackground"]
+offset_left = 2160.0
+offset_top = 220.0
+offset_right = 2260.0
+offset_bottom = 1380.0
+mouse_filter = 2
+color = Color(0.72, 0.69, 0.6, 1)
+
+[node name="PondWest" type="ColorRect" parent="GardenBackground"]
+offset_left = 680.0
+offset_top = 410.0
+offset_right = 900.0
+offset_bottom = 560.0
+mouse_filter = 2
+color = Color(0.18, 0.56, 0.72, 1)
+
+[node name="PondEast" type="ColorRect" parent="GardenBackground"]
+offset_left = 1640.0
+offset_top = 1020.0
+offset_right = 1860.0
+offset_bottom = 1170.0
+mouse_filter = 2
+color = Color(0.18, 0.56, 0.72, 1)
+
+[node name="HedgeWestTop" type="ColorRect" parent="GardenBackground"]
+offset_left = 540.0
+offset_top = 140.0
+offset_right = 588.0
+offset_bottom = 660.0
+mouse_filter = 2
+color = Color(0.11, 0.28, 0.14, 1)
+
+[node name="HedgeEastTop" type="ColorRect" parent="GardenBackground"]
+offset_left = 1940.0
+offset_top = 140.0
+offset_right = 1988.0
+offset_bottom = 660.0
+mouse_filter = 2
+color = Color(0.11, 0.28, 0.14, 1)
+
+[node name="HedgeWestBottom" type="ColorRect" parent="GardenBackground"]
+offset_left = 520.0
+offset_top = 1040.0
+offset_right = 1060.0
+offset_bottom = 1088.0
+mouse_filter = 2
+color = Color(0.11, 0.28, 0.14, 1)
+
+[node name="HedgeEastBottom" type="ColorRect" parent="GardenBackground"]
+offset_left = 1520.0
+offset_top = 470.0
+offset_right = 2060.0
+offset_bottom = 518.0
+mouse_filter = 2
+color = Color(0.11, 0.28, 0.14, 1)
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="WallTop" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1280, 20)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="WallBottom" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1280, 1580)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="WallLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(20, 800)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="WallRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2540, 800)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="HedgeWestTopCol" type="CollisionShape2D" parent="Walls"]
+position = Vector2(564, 400)
+shape = SubResource("RectangleShape2D_hedge_v1")
+
+[node name="HedgeEastTopCol" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1964, 400)
+shape = SubResource("RectangleShape2D_hedge_v1")
+
+[node name="HedgeWestBottomCol" type="CollisionShape2D" parent="Walls"]
+position = Vector2(790, 1064)
+shape = SubResource("RectangleShape2D_hedge_h1")
+
+[node name="HedgeEastBottomCol" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1790, 494)
+shape = SubResource("RectangleShape2D_hedge_h1")
+
+[node name="PondWestCol" type="CollisionShape2D" parent="Walls"]
+position = Vector2(790, 485)
+shape = SubResource("RectangleShape2D_pond")
+
+[node name="PondEastCol" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1750, 1095)
+shape = SubResource("RectangleShape2D_pond")
+
+[node name="Plants" type="Node2D" parent="."]
+
+[node name="LidahBuaya" parent="Plants" instance=ExtResource("3_plant_scene")]
+position = Vector2(210, 220)
+plant_name = "Lidah Buaya"
+plant_description = "Daunnya tebal berdaging dan menyimpan gel bening yang terasa sejuk saat dioleskan."
+is_skin_herbal = true
+feedback_correct = "Lidah Buaya membantu menyejukkan dan merawat kulit!"
+
+[node name="DaunJarak" parent="Plants" instance=ExtResource("3_plant_scene")]
+position = Vector2(2360, 1360)
+plant_name = "Daun Jarak"
+plant_description = "Daunnya lebar berjari-jari dan sering ditumbuk halus untuk pemakaian luar pada bagian tubuh tertentu (bijinya tidak digunakan)."
+is_skin_herbal = true
+feedback_correct = "Daun Jarak dimanfaatkan sebagai pemakaian luar untuk perawatan kulit!"
+
+[node name="Kunyit" parent="Plants" instance=ExtResource("3_plant_scene")]
+position = Vector2(210, 1370)
+plant_name = "Kunyit"
+plant_description = "Rimpangnya berwarna kuning jingga cerah dan kerap dimanfaatkan dalam ramuan tradisional maupun jamu."
+is_skin_herbal = true
+feedback_correct = "Kunyit merupakan tanaman herbal tradisional untuk perawatan kulit!"
+
+[node name="Binahong" parent="Plants" instance=ExtResource("3_plant_scene")]
+position = Vector2(2330, 230)
+plant_name = "Binahong"
+plant_description = "Tanaman merambat berdaun hijau berbentuk hati yang sering diramu dalam pengobatan tradisional keluarga."
+is_skin_herbal = true
+feedback_correct = "Daun Binahong termasuk herbal tradisional untuk perawatan kulit!"
+
+[node name="Jahe" parent="Plants" instance=ExtResource("3_plant_scene")]
+position = Vector2(980, 230)
+plant_name = "Jahe"
+plant_description = "Rimpang berwarna krem dengan rasa pedas hangat yang sering diseduh menjadi wedang atau bumbu masakan."
+is_skin_herbal = false
+feedback_wrong = "Jahe lebih umum dipakai sebagai bumbu dapur dan minuman penghangat tubuh."
+
+[node name="Serai" parent="Plants" instance=ExtResource("3_plant_scene")]
+position = Vector2(1680, 260)
+plant_name = "Serai"
+plant_description = "Tanaman berbatang rumpun memanjang dengan aroma segar khas yang sering digeprek untuk masakan."
+is_skin_herbal = false
+feedback_wrong = "Serai adalah tanaman bumbu dapur pengecoh, bukan target herbal kulit di Level 1."
+
+[node name="DaunPandan" parent="Plants" instance=ExtResource("3_plant_scene")]
+position = Vector2(790, 1290)
+plant_name = "Daun Pandan"
+plant_description = "Daun memanjang berwarna hijau tua beraroma wangi lembut yang kerap direbus bersama makanan atau kue."
+is_skin_herbal = false
+feedback_wrong = "Daun Pandan biasa dipakai sebagai pewangi dan pewarna alami makanan."
+
+[node name="Lengkuas" parent="Plants" instance=ExtResource("3_plant_scene")]
+position = Vector2(1540, 1340)
+plant_name = "Lengkuas"
+plant_description = "Rimpang berserat agak keras beraroma tajam yang sering diiris untuk pelengkap tumisan dan sayur."
+is_skin_herbal = false
+feedback_wrong = "Lengkuas adalah bumbu dapur untuk masakan, bukan herbal perawatan kulit."
+
+[node name="Kencur" parent="Plants" instance=ExtResource("3_plant_scene")]
+position = Vector2(1020, 910)
+plant_name = "Kencur"
+plant_description = "Rimpang kecil beraroma khas segar yang sering dihaluskan untuk sambal atau minuman beras kencur."
+is_skin_herbal = false
+feedback_wrong = "Kencur pada permainan ini termasuk tanaman dapur/jamu pengecoh, bukan 4 herbal kulit target."
+
+[node name="Kemangi" parent="Plants" instance=ExtResource("3_plant_scene")]
+position = Vector2(1820, 740)
+plant_name = "Kemangi"
+plant_description = "Daun kecil harum yang biasa dipetik segar sebagai lalapan atau pelengkap hidangan ikan."
+is_skin_herbal = false
+feedback_wrong = "Kemangi adalah tanaman lalapan/dapur, bukan target herbal perawatan kulit."
+
+[node name="Hazards" type="Node2D" parent="."]
+
+[node name="Semak1" parent="Hazards" instance=ExtResource("4_hazard_scene")]
+position = Vector2(420, 420)
+
+[node name="Semak2" parent="Hazards" instance=ExtResource("4_hazard_scene")]
+position = Vector2(430, 1180)
+
+[node name="Semak3" parent="Hazards" instance=ExtResource("4_hazard_scene")]
+position = Vector2(1070, 560)
+
+[node name="Semak4" parent="Hazards" instance=ExtResource("4_hazard_scene")]
+position = Vector2(1460, 1020)
+
+[node name="Semak5" parent="Hazards" instance=ExtResource("4_hazard_scene")]
+position = Vector2(2110, 420)
+
+[node name="Semak6" parent="Hazards" instance=ExtResource("4_hazard_scene")]
+position = Vector2(2110, 1180)
+
+[node name="Semak7" parent="Hazards" instance=ExtResource("4_hazard_scene")]
+position = Vector2(1280, 1380)
+
+[node name="Player" parent="." instance=ExtResource("2_player_scene")]
+position = Vector2(1280, 800)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="TopBar" type="PanelContainer" parent="HUD"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 56.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud")
+
+[node name="TopBarMargin" type="MarginContainer" parent="HUD/TopBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 8
+
+[node name="TopBarHBox" type="HBoxContainer" parent="HUD/TopBar/TopBarMargin"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="MissionLabel" type="Label" parent="HUD/TopBar/TopBarMargin/TopBarHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.96, 0.88, 0.56, 1)
+theme_override_font_sizes/font_size = 18
+text = "Level 1: Taman Istana  |  Herbal: 0/4"
+vertical_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="HUD/TopBar/TopBarMargin/TopBarHBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 18
+text = "Skor: 0"
+vertical_alignment = 1
+
+[node name="HintButton" type="Button" parent="HUD/TopBar/TopBarMargin/TopBarHBox"]
+custom_minimum_size = Vector2(110, 34)
+layout_mode = 2
+text = "Petunjuk"
+
+[node name="PauseButton" type="Button" parent="HUD/TopBar/TopBarMargin/TopBarHBox"]
+custom_minimum_size = Vector2(90, 34)
+layout_mode = 2
+text = "Jeda"
+
+[node name="FeedbackBar" type="PanelContainer" parent="HUD"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -50.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_feedback")
+
+[node name="FeedbackMargin" type="MarginContainer" parent="HUD/FeedbackBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 8
+
+[node name="FeedbackLabel" type="Label" parent="HUD/FeedbackBar/FeedbackMargin"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Jelajahi seluruh taman istana (WASD/Panah) dan periksa tanaman!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="IntroCenter" type="CenterContainer" parent="HUD"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="IntroPanel" type="PanelContainer" parent="HUD/IntroCenter"]
+custom_minimum_size = Vector2(580, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_popup")
+
+[node name="IntroMargin" type="MarginContainer" parent="HUD/IntroCenter/IntroPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 26
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 26
+
+[node name="IntroVBox" type="VBoxContainer" parent="HUD/IntroCenter/IntroPanel/IntroMargin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="IntroTitle" type="Label" parent="HUD/IntroCenter/IntroPanel/IntroMargin/IntroVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.87, 0.54, 1)
+theme_override_font_sizes/font_size = 26
+text = "LEVEL 1 — TAMAN ISTANA"
+horizontal_alignment = 1
+
+[node name="IntroDesc" type="Label" parent="HUD/IntroCenter/IntroPanel/IntroMargin/IntroVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Tabib tak mampu menyembuhkan; Kadita menjelajahi taman istana yang luas untuk mencari 4 tanaman herbal perawatan kulit.
+
+Baca baik-baik ciri tiap tanaman di Kartu Info sebelum memilih Ambil atau Lewati, dan waspadai semak berduri!"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="IntroStartButton" type="Button" parent="HUD/IntroCenter/IntroPanel/IntroMargin/IntroVBox"]
+custom_minimum_size = Vector2(190, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Mulai Level 1"
+
+[node name="PlantCardCenter" type="CenterContainer" parent="HUD"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PlantCard" type="PanelContainer" parent="HUD/PlantCardCenter"]
+visible = false
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_popup")
+
+[node name="CardMargin" type="MarginContainer" parent="HUD/PlantCardCenter/PlantCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 24
+
+[node name="CardVBox" type="VBoxContainer" parent="HUD/PlantCardCenter/PlantCard/CardMargin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="CardTitleLabel" type="Label" parent="HUD/PlantCardCenter/PlantCard/CardMargin/CardVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.87, 0.54, 1)
+theme_override_font_sizes/font_size = 26
+text = "Nama Tanaman"
+horizontal_alignment = 1
+
+[node name="CardDescLabel" type="Label" parent="HUD/PlantCardCenter/PlantCard/CardMargin/CardVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.96, 0.97, 1)
+theme_override_font_sizes/font_size = 16
+text = "Deskripsi manfaat tanaman."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="CardButtons" type="HBoxContainer" parent="HUD/PlantCardCenter/PlantCard/CardMargin/CardVBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TakeButton" type="Button" parent="HUD/PlantCardCenter/PlantCard/CardMargin/CardVBox/CardButtons"]
+custom_minimum_size = Vector2(150, 42)
+layout_mode = 2
+text = "Ambil"
+
+[node name="SkipButton" type="Button" parent="HUD/PlantCardCenter/PlantCard/CardMargin/CardVBox/CardButtons"]
+custom_minimum_size = Vector2(150, 42)
+layout_mode = 2
+text = "Lewati"
+
+[node name="AchievementCenter" type="CenterContainer" parent="HUD"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="AchievementPanel" type="PanelContainer" parent="HUD/AchievementCenter"]
+visible = false
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_popup")
+
+[node name="Margin" type="MarginContainer" parent="HUD/AchievementCenter/AchievementPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 26
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 26
+
+[node name="VBox" type="VBoxContainer" parent="HUD/AchievementCenter/AchievementPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="HUD/AchievementCenter/AchievementPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.87, 0.54, 1)
+theme_override_font_sizes/font_size = 26
+text = "KEPINGAN CERITA 1/3 TERBUKA!"
+horizontal_alignment = 1
+
+[node name="Body" type="Label" parent="HUD/AchievementCenter/AchievementPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Selamat! Kamu membuka Bagian 1: Istana (asal mula Putri Kadita, kutukan, dan kepergian dari istana) di menu Koleksi Cerita."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="HUD/AchievementCenter/AchievementPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="ReadStoryButton" type="Button" parent="HUD/AchievementCenter/AchievementPanel/Margin/VBox/Buttons"]
+custom_minimum_size = Vector2(160, 42)
+layout_mode = 2
+text = "Baca Cerita"
+
+[node name="NextButton" type="Button" parent="HUD/AchievementCenter/AchievementPanel/Margin/VBox/Buttons"]
+custom_minimum_size = Vector2(160, 42)
+layout_mode = 2
+text = "Lanjut"
+
+[node name="FinishCenter" type="CenterContainer" parent="HUD"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="FinishPanel" type="PanelContainer" parent="HUD/FinishCenter"]
+visible = false
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_popup")
+
+[node name="FinishMargin" type="MarginContainer" parent="HUD/FinishCenter/FinishPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 26
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 26
+
+[node name="FinishVBox" type="VBoxContainer" parent="HUD/FinishCenter/FinishPanel/FinishMargin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="FinishTitleLabel" type="Label" parent="HUD/FinishCenter/FinishPanel/FinishMargin/FinishVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.87, 0.54, 1)
+theme_override_font_sizes/font_size = 28
+text = "LEVEL 1 SELESAI!"
+horizontal_alignment = 1
+
+[node name="FinishSummaryLabel" type="Label" parent="HUD/FinishCenter/FinishPanel/FinishMargin/FinishVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.96, 0.97, 1)
+theme_override_font_sizes/font_size = 16
+text = "Ringkasan skor dan bintang."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="FinishButtons" type="HBoxContainer" parent="HUD/FinishCenter/FinishPanel/FinishMargin/FinishVBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="ReplayButton" type="Button" parent="HUD/FinishCenter/FinishPanel/FinishMargin/FinishVBox/FinishButtons"]
+custom_minimum_size = Vector2(160, 42)
+layout_mode = 2
+text = "Ulangi Level"
+
+[node name="FinishMenuButton" type="Button" parent="HUD/FinishCenter/FinishPanel/FinishMargin/FinishVBox/FinishButtons"]
+custom_minimum_size = Vector2(160, 42)
+layout_mode = 2
+text = "Peta Level"
+
+[node name="GameplayOverlay" parent="." instance=ExtResource("5_overlay_scene")]
+level_hint_text = "LEVEL 1 — TAMAN ISTANA:
+Jelajahi taman istana yang luas untuk menemukan 4 tanaman herbal perawatan kulit (Lidah Buaya, Daun Jarak pemakaian luar, Kunyit, Binahong). Baca ciri tanaman baik-baik agar tidak tertukar dengan tanaman bumbu dapur!"

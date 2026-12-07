@@ -1,0 +1,712 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/level_3_sungai_laut.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/objects/checkpoint_zone.tscn" id="3_zone"]
+[ext_resource type="PackedScene" path="res://scenes/objects/hazard_bush.tscn" id="4_hazard"]
+[ext_resource type="PackedScene" path="res://scenes/ui/gameplay_overlay.tscn" id="5_overlay_scene"]
+[ext_resource type="Texture2D" path="res://assets/objects/mangrove_placeholder.svg" id="6_mangrove_tex"]
+[ext_resource type="Texture2D" path="res://assets/objects/coconut_placeholder.svg" id="7_coconut_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_h"]
+size = Vector2(3200, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_v"]
+size = Vector2(40, 1800)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_river_block_1"]
+size = Vector2(240, 520)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_river_block_2"]
+size = Vector2(320, 480)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_river_block_3"]
+size = Vector2(260, 560)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud"]
+bg_color = Color(0.06, 0.16, 0.22, 0.88)
+border_width_bottom = 2
+border_color = Color(0.85, 0.71, 0.29, 0.75)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_popup"]
+bg_color = Color(0.08, 0.2, 0.27, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.88, 0.75, 0.34, 0.92)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_feedback"]
+bg_color = Color(0.05, 0.13, 0.18, 0.88)
+border_width_top = 2
+border_color = Color(0.45, 0.75, 0.72, 0.6)
+
+[node name="Level3SungaiLaut" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="CoastBackground" type="Node2D" parent="."]
+
+[node name="RiverBankGrass" type="ColorRect" parent="CoastBackground"]
+offset_right = 2480.0
+offset_bottom = 1800.0
+mouse_filter = 2
+color = Color(0.18, 0.4, 0.23, 1)
+
+[node name="BeachSand" type="ColorRect" parent="CoastBackground"]
+offset_left = 2480.0
+offset_right = 2940.0
+offset_bottom = 1800.0
+mouse_filter = 2
+color = Color(0.87, 0.78, 0.55, 1)
+
+[node name="SouthSeaOcean" type="ColorRect" parent="CoastBackground"]
+offset_left = 2940.0
+offset_right = 3200.0
+offset_bottom = 1800.0
+mouse_filter = 2
+color = Color(0.07, 0.43, 0.58, 1)
+
+[node name="RiverSeg1Down" type="ColorRect" parent="CoastBackground"]
+offset_left = 120.0
+offset_top = 180.0
+offset_right = 240.0
+offset_bottom = 1140.0
+mouse_filter = 2
+color = Color(0.16, 0.56, 0.73, 1)
+
+[node name="RiverSeg2East" type="ColorRect" parent="CoastBackground"]
+offset_left = 120.0
+offset_top = 1020.0
+offset_right = 1460.0
+offset_bottom = 1140.0
+mouse_filter = 2
+color = Color(0.16, 0.56, 0.73, 1)
+
+[node name="RiverSeg3North" type="ColorRect" parent="CoastBackground"]
+offset_left = 1340.0
+offset_top = 440.0
+offset_right = 1460.0
+offset_bottom = 1140.0
+mouse_filter = 2
+color = Color(0.16, 0.56, 0.73, 1)
+
+[node name="RiverSeg4East" type="ColorRect" parent="CoastBackground"]
+offset_left = 1340.0
+offset_top = 440.0
+offset_right = 2180.0
+offset_bottom = 560.0
+mouse_filter = 2
+color = Color(0.16, 0.56, 0.73, 1)
+
+[node name="RiverSeg5South" type="ColorRect" parent="CoastBackground"]
+offset_left = 2060.0
+offset_top = 440.0
+offset_right = 2180.0
+offset_bottom = 1340.0
+mouse_filter = 2
+color = Color(0.16, 0.56, 0.73, 1)
+
+[node name="RiverSeg6Estuary" type="ColorRect" parent="CoastBackground"]
+offset_left = 2060.0
+offset_top = 1220.0
+offset_right = 2960.0
+offset_bottom = 1340.0
+mouse_filter = 2
+color = Color(0.13, 0.5, 0.66, 1)
+
+[node name="SwampBranch1" type="ColorRect" parent="CoastBackground"]
+offset_left = 320.0
+offset_top = 1140.0
+offset_right = 440.0
+offset_bottom = 1660.0
+mouse_filter = 2
+color = Color(0.22, 0.34, 0.25, 1)
+
+[node name="SwampBranch2" type="ColorRect" parent="CoastBackground"]
+offset_left = 1120.0
+offset_top = 1140.0
+offset_right = 1240.0
+offset_bottom = 1680.0
+mouse_filter = 2
+color = Color(0.22, 0.34, 0.25, 1)
+
+[node name="SwampBranch3" type="ColorRect" parent="CoastBackground"]
+offset_left = 1820.0
+offset_top = 120.0
+offset_right = 1940.0
+offset_bottom = 460.0
+mouse_filter = 2
+color = Color(0.22, 0.34, 0.25, 1)
+
+[node name="SwampBranch4" type="ColorRect" parent="CoastBackground"]
+offset_left = 2180.0
+offset_top = 240.0
+offset_right = 2700.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.22, 0.34, 0.25, 1)
+
+[node name="Trail1" type="ColorRect" parent="CoastBackground"]
+offset_left = 260.0
+offset_top = 220.0
+offset_right = 400.0
+offset_bottom = 1040.0
+mouse_filter = 2
+color = Color(0.54, 0.45, 0.31, 1)
+
+[node name="Trail2" type="ColorRect" parent="CoastBackground"]
+offset_left = 260.0
+offset_top = 890.0
+offset_right = 1320.0
+offset_bottom = 1010.0
+mouse_filter = 2
+color = Color(0.54, 0.45, 0.31, 1)
+
+[node name="Trail3" type="ColorRect" parent="CoastBackground"]
+offset_left = 1480.0
+offset_top = 560.0
+offset_right = 1610.0
+offset_bottom = 1120.0
+mouse_filter = 2
+color = Color(0.54, 0.45, 0.31, 1)
+
+[node name="Trail4" type="ColorRect" parent="CoastBackground"]
+offset_left = 1480.0
+offset_top = 560.0
+offset_right = 2040.0
+offset_bottom = 690.0
+mouse_filter = 2
+color = Color(0.54, 0.45, 0.31, 1)
+
+[node name="Trail5" type="ColorRect" parent="CoastBackground"]
+offset_left = 2200.0
+offset_top = 560.0
+offset_right = 2330.0
+offset_bottom = 1220.0
+mouse_filter = 2
+color = Color(0.54, 0.45, 0.31, 1)
+
+[node name="Trail6" type="ColorRect" parent="CoastBackground"]
+offset_left = 2200.0
+offset_top = 1100.0
+offset_right = 2900.0
+offset_bottom = 1220.0
+mouse_filter = 2
+color = Color(0.64, 0.56, 0.4, 1)
+
+[node name="ForestBlock1Visual" type="ColorRect" parent="CoastBackground"]
+offset_left = 620.0
+offset_top = 300.0
+offset_right = 860.0
+offset_bottom = 820.0
+mouse_filter = 2
+color = Color(0.08, 0.21, 0.11, 1)
+
+[node name="ForestBlock2Visual" type="ColorRect" parent="CoastBackground"]
+offset_left = 1660.0
+offset_top = 740.0
+offset_right = 1980.0
+offset_bottom = 1220.0
+mouse_filter = 2
+color = Color(0.08, 0.21, 0.11, 1)
+
+[node name="ForestBlock3Visual" type="ColorRect" parent="CoastBackground"]
+offset_left = 2480.0
+offset_top = 460.0
+offset_right = 2740.0
+offset_bottom = 1020.0
+mouse_filter = 2
+color = Color(0.08, 0.21, 0.11, 1)
+
+[node name="RippleStreaks" type="Node2D" parent="CoastBackground"]
+
+[node name="Ripple1" type="Label" parent="CoastBackground/RippleStreaks"]
+offset_left = 145.0
+offset_top = 560.0
+offset_right = 215.0
+offset_bottom = 610.0
+theme_override_colors/font_color = Color(0.84, 0.98, 1, 0.85)
+theme_override_font_sizes/font_size = 24
+text = "v v"
+horizontal_alignment = 1
+
+[node name="Ripple2" type="Label" parent="CoastBackground/RippleStreaks"]
+offset_left = 640.0
+offset_top = 1060.0
+offset_right = 840.0
+offset_bottom = 1100.0
+theme_override_colors/font_color = Color(0.84, 0.98, 1, 0.85)
+theme_override_font_sizes/font_size = 22
+text = ">>>   >>>"
+horizontal_alignment = 1
+
+[node name="Ripple3" type="Label" parent="CoastBackground/RippleStreaks"]
+offset_left = 1365.0
+offset_top = 720.0
+offset_right = 1435.0
+offset_bottom = 770.0
+theme_override_colors/font_color = Color(0.84, 0.98, 1, 0.85)
+theme_override_font_sizes/font_size = 24
+text = "^ ^"
+horizontal_alignment = 1
+
+[node name="Ripple4" type="Label" parent="CoastBackground/RippleStreaks"]
+offset_left = 1660.0
+offset_top = 480.0
+offset_right = 1860.0
+offset_bottom = 520.0
+theme_override_colors/font_color = Color(0.84, 0.98, 1, 0.85)
+theme_override_font_sizes/font_size = 22
+text = ">>>   >>>"
+horizontal_alignment = 1
+
+[node name="Ripple5" type="Label" parent="CoastBackground/RippleStreaks"]
+offset_left = 2085.0
+offset_top = 860.0
+offset_right = 2155.0
+offset_bottom = 910.0
+theme_override_colors/font_color = Color(0.84, 0.98, 1, 0.85)
+theme_override_font_sizes/font_size = 24
+text = "v v"
+horizontal_alignment = 1
+
+[node name="Ripple6" type="Label" parent="CoastBackground/RippleStreaks"]
+offset_left = 2420.0
+offset_top = 1260.0
+offset_right = 2640.0
+offset_bottom = 1300.0
+theme_override_colors/font_color = Color(0.84, 0.98, 1, 0.85)
+theme_override_font_sizes/font_size = 22
+text = ">>>   >>>"
+horizontal_alignment = 1
+
+[node name="CoastProps" type="Node2D" parent="CoastBackground"]
+
+[node name="Mangrove1" type="Sprite2D" parent="CoastBackground/CoastProps"]
+position = Vector2(2150, 1270)
+texture = ExtResource("6_mangrove_tex")
+
+[node name="Mangrove2" type="Sprite2D" parent="CoastBackground/CoastProps"]
+position = Vector2(2360, 1285)
+texture = ExtResource("6_mangrove_tex")
+
+[node name="Coconut1" type="Sprite2D" parent="CoastBackground/CoastProps"]
+position = Vector2(2760, 1080)
+texture = ExtResource("7_coconut_tex")
+
+[node name="Coconut2" type="Sprite2D" parent="CoastBackground/CoastProps"]
+position = Vector2(2840, 1380)
+texture = ExtResource("7_coconut_tex")
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="WallTop" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1600, 20)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="WallBottom" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1600, 1780)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="WallLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(20, 900)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="WallRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(3180, 900)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="ForestBlock1Col" type="CollisionShape2D" parent="Walls"]
+position = Vector2(740, 560)
+shape = SubResource("RectangleShape2D_river_block_1")
+
+[node name="ForestBlock2Col" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1820, 980)
+shape = SubResource("RectangleShape2D_river_block_2")
+
+[node name="ForestBlock3Col" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2610, 740)
+shape = SubResource("RectangleShape2D_river_block_3")
+
+[node name="Checkpoints" type="Node2D" parent="."]
+
+[node name="Branch1Ripple" parent="Checkpoints" instance=ExtResource("3_zone")]
+position = Vector2(860, 950)
+zone_id = "lv3_branch_1"
+zone_label = "Riak Air Mengalir Turun"
+neutral_label = "?"
+zone_type = "correct_branch"
+feedback_message = "Benar! Air selalu mengalir dan beriak menuju tempat yang lebih rendah."
+
+[node name="Branch2MainStream" parent="Checkpoints" instance=ExtResource("3_zone")]
+position = Vector2(1545, 625)
+zone_id = "lv3_branch_2"
+zone_label = "Aliran Utama Sungai"
+neutral_label = "?"
+zone_type = "correct_branch"
+feedback_message = "Tepat! Aliran utama sungai yang bergerak akan bermuara ke laut."
+
+[node name="Branch3Mangrove" parent="Checkpoints" instance=ExtResource("3_zone")]
+position = Vector2(2265, 1160)
+zone_id = "lv3_branch_3"
+zone_label = "Pohon Bakau (Muara)"
+neutral_label = "?"
+zone_type = "correct_branch"
+feedback_message = "Pohon bakau tumbuh di ekosistem muara — tandanya Laut Selatan sudah sangat dekat!"
+
+[node name="Branch4Coast" parent="Checkpoints" instance=ExtResource("3_zone")]
+position = Vector2(2860, 1160)
+zone_id = "lv3_branch_4"
+zone_label = "Pantai Selatan"
+neutral_label = "?"
+zone_type = "correct_branch"
+feedback_message = "Tanah berpasir dan pohon kelapa menandakan kamu telah tiba di Pantai Selatan!"
+
+[node name="DeadEndSwamp1" parent="Checkpoints" instance=ExtResource("3_zone")]
+position = Vector2(380, 1560)
+zone_id = "lv3_dead_1"
+zone_label = "Rawa Diam"
+neutral_label = "?"
+zone_type = "dead_end"
+feedback_message = "Air di cabang ini diam dan keruh, bukan aliran sungai yang mengalir ke laut!"
+return_position = Vector2(380, 950)
+
+[node name="DeadEndSwamp2" parent="Checkpoints" instance=ExtResource("3_zone")]
+position = Vector2(1180, 1580)
+zone_id = "lv3_dead_2"
+zone_label = "Rawa Buntu"
+neutral_label = "?"
+zone_type = "dead_end"
+feedback_message = "Cabang rawa ini buntu! Amati arah riak aliran utama sungai."
+return_position = Vector2(1180, 950)
+
+[node name="DeadEndSwamp3" parent="Checkpoints" instance=ExtResource("3_zone")]
+position = Vector2(1880, 180)
+zone_id = "lv3_dead_3"
+zone_label = "Genangan Rawa"
+neutral_label = "?"
+zone_type = "dead_end"
+feedback_message = "Ini hanya genangan rawa di pinggir hutan, bukan aliran menuju muara!"
+return_position = Vector2(1880, 625)
+
+[node name="DeadEndSwamp4" parent="Checkpoints" instance=ExtResource("3_zone")]
+position = Vector2(2600, 300)
+zone_id = "lv3_dead_4"
+zone_label = "Rawa Buntu"
+neutral_label = "?"
+zone_type = "dead_end"
+feedback_message = "Jalur ini berakhir di rawa tenang. Cari pohon bakau di muara sungai!"
+return_position = Vector2(2265, 625)
+
+[node name="Hazards" type="Node2D" parent="."]
+
+[node name="DaunJelatang1" parent="Hazards" instance=ExtResource("4_hazard")]
+position = Vector2(330, 640)
+warning_message = "Awas Daun Jelatang (-10) di tepi sungai! Bulu halusnya menyebabkan gatal."
+
+[node name="PohonRengas1" parent="Hazards" instance=ExtResource("4_hazard")]
+position = Vector2(560, 950)
+warning_message = "Awas Pohon Rengas (-10)! Hindari getahnya yang dapat mengiritasi kulit."
+
+[node name="SulurRotan1" parent="Hazards" instance=ExtResource("4_hazard")]
+position = Vector2(1040, 950)
+warning_message = "Awas Sulur Rotan Berduri (-10) di pinggir jalur!"
+
+[node name="DaunJelatang2" parent="Hazards" instance=ExtResource("4_hazard")]
+position = Vector2(1545, 840)
+warning_message = "Awas Daun Jelatang (-10)! Hati-hati menyusuri belokan sungai."
+
+[node name="PohonRengas2" parent="Hazards" instance=ExtResource("4_hazard")]
+position = Vector2(1740, 625)
+warning_message = "Awas Pohon Rengas (-10) di tepi aliran utama!"
+
+[node name="SulurRotan2" parent="Hazards" instance=ExtResource("4_hazard")]
+position = Vector2(2265, 860)
+warning_message = "Awas Sulur Rotan Berduri (-10) menjelang muara!"
+
+[node name="DaunJelatang3" parent="Hazards" instance=ExtResource("4_hazard")]
+position = Vector2(2520, 1160)
+warning_message = "Awas Daun Jelatang (-10) di dekat muara bakau!"
+
+[node name="SulurRotan3" parent="Hazards" instance=ExtResource("4_hazard")]
+position = Vector2(2720, 1210)
+warning_message = "Awas Sulur Rotan Berduri (-10) di tepi pantai!"
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(320, 290)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="TopBar" type="PanelContainer" parent="HUD"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 56.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud")
+
+[node name="TopBarMargin" type="MarginContainer" parent="HUD/TopBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 8
+
+[node name="TopBarHBox" type="HBoxContainer" parent="HUD/TopBar/TopBarMargin"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="MissionLabel" type="Label" parent="HUD/TopBar/TopBarMargin/TopBarHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.96, 0.88, 0.56, 1)
+theme_override_font_sizes/font_size = 18
+text = "Level 3: Sungai ke Laut  |  Menuju Laut: 0/4"
+vertical_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="HUD/TopBar/TopBarMargin/TopBarHBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 18
+text = "Skor: 0"
+vertical_alignment = 1
+
+[node name="HintButton" type="Button" parent="HUD/TopBar/TopBarMargin/TopBarHBox"]
+custom_minimum_size = Vector2(110, 34)
+layout_mode = 2
+text = "Petunjuk"
+
+[node name="PauseButton" type="Button" parent="HUD/TopBar/TopBarMargin/TopBarHBox"]
+custom_minimum_size = Vector2(90, 34)
+layout_mode = 2
+text = "Jeda"
+
+[node name="FeedbackBar" type="PanelContainer" parent="HUD"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -50.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_feedback")
+
+[node name="FeedbackMargin" type="MarginContainer" parent="HUD/FeedbackBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 8
+
+[node name="FeedbackLabel" type="Label" parent="HUD/FeedbackBar/FeedbackMargin"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Amati riak aliran air sungai dan tanda ekosistem pesisir menuju Pantai Selatan!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="IntroCenter" type="CenterContainer" parent="HUD"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="IntroPanel" type="PanelContainer" parent="HUD/IntroCenter"]
+custom_minimum_size = Vector2(580, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_popup")
+
+[node name="Margin" type="MarginContainer" parent="HUD/IntroCenter/IntroPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 26
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 26
+
+[node name="VBox" type="VBoxContainer" parent="HUD/IntroCenter/IntroPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="HUD/IntroCenter/IntroPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.87, 0.54, 1)
+theme_override_font_sizes/font_size = 26
+text = "LEVEL 3 — SUNGAI MENUJU LAUT"
+horizontal_alignment = 1
+
+[node name="Desc" type="Label" parent="HUD/IntroCenter/IntroPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Keluar dari hutan dan bertemu sungai, Kadita menyusuri aliran air menuju Laut Selatan.
+
+Amati arah riak air yang mengalir, bedakan dari rawa diam yang keruh, kenali pohon bakau di muara serta pasir pantai, dan hindari tumbuhan liar berbahaya!"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="StartButton" type="Button" parent="HUD/IntroCenter/IntroPanel/Margin/VBox"]
+custom_minimum_size = Vector2(190, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Mulai Level 3"
+
+[node name="EndingCenter" type="CenterContainer" parent="HUD"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="EndingPanel" type="PanelContainer" parent="HUD/EndingCenter"]
+visible = false
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_popup")
+
+[node name="Margin" type="MarginContainer" parent="HUD/EndingCenter/EndingPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 26
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 26
+
+[node name="VBox" type="VBoxContainer" parent="HUD/EndingCenter/EndingPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="HUD/EndingCenter/EndingPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.87, 0.54, 1)
+theme_override_font_sizes/font_size = 26
+text = "TIBA DI PANTAI SELATAN"
+horizontal_alignment = 1
+
+[node name="Desc" type="Label" parent="HUD/EndingCenter/EndingPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Akhirnya Putri Kadita tiba di Pantai Selatan. Ia menceburkan diri ke ombak Laut Selatan hingga penyakit kulitnya sembuh, dan kisahnya dikenang dalam legenda masyarakat sebagai Nyi Roro Kidul."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="NextButton" type="Button" parent="HUD/EndingCenter/EndingPanel/Margin/VBox"]
+custom_minimum_size = Vector2(190, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Lanjut >"
+
+[node name="AchievementCenter" type="CenterContainer" parent="HUD"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="AchievementPanel" type="PanelContainer" parent="HUD/AchievementCenter"]
+visible = false
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_popup")
+
+[node name="Margin" type="MarginContainer" parent="HUD/AchievementCenter/AchievementPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 26
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 26
+
+[node name="VBox" type="VBoxContainer" parent="HUD/AchievementCenter/AchievementPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="HUD/AchievementCenter/AchievementPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.87, 0.54, 1)
+theme_override_font_sizes/font_size = 26
+text = "KEPINGAN CERITA 3/3 TERBUKA!"
+horizontal_alignment = 1
+
+[node name="Body" type="Label" parent="HUD/AchievementCenter/AchievementPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Selamat! Kamu membuka Bagian 3: Laut Selatan (tiba di Laut Selatan & legenda Nyi Roro Kidul). Seluruh Koleksi Cerita kini lengkap!"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="HUD/AchievementCenter/AchievementPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="ReadStoryButton" type="Button" parent="HUD/AchievementCenter/AchievementPanel/Margin/VBox/Buttons"]
+custom_minimum_size = Vector2(160, 42)
+layout_mode = 2
+text = "Baca Cerita"
+
+[node name="NextButton" type="Button" parent="HUD/AchievementCenter/AchievementPanel/Margin/VBox/Buttons"]
+custom_minimum_size = Vector2(160, 42)
+layout_mode = 2
+text = "Lanjut"
+
+[node name="FinishCenter" type="CenterContainer" parent="HUD"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="FinishPanel" type="PanelContainer" parent="HUD/FinishCenter"]
+visible = false
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_popup")
+
+[node name="Margin" type="MarginContainer" parent="HUD/FinishCenter/FinishPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 26
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 26
+
+[node name="VBox" type="VBoxContainer" parent="HUD/FinishCenter/FinishPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="HUD/FinishCenter/FinishPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.87, 0.54, 1)
+theme_override_font_sizes/font_size = 28
+text = "LEVEL 3 SELESAI!"
+horizontal_alignment = 1
+
+[node name="SummaryLabel" type="Label" parent="HUD/FinishCenter/FinishPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Ringkasan skor dan bintang."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="HUD/FinishCenter/FinishPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="ReplayButton" type="Button" parent="HUD/FinishCenter/FinishPanel/Margin/VBox/Buttons"]
+custom_minimum_size = Vector2(160, 42)
+layout_mode = 2
+text = "Ulangi Level"
+
+[node name="MapButton" type="Button" parent="HUD/FinishCenter/FinishPanel/Margin/VBox/Buttons"]
+custom_minimum_size = Vector2(160, 42)
+layout_mode = 2
+text = "Peta Level"
+
+[node name="GameplayOverlay" parent="." instance=ExtResource("5_overlay_scene")]
+level_hint_text = "LEVEL 3 — SUNGAI MENUJU LAUT:
+Ikuti 4 tanda alam menuju Pantai Selatan: amati arah riak air yang mengalir turun, bedakan aliran utama sungai dari rawa diam yang keruh, kenali pohon bakau di muara, dan temukan pasir pantai serta pohon kelapa. Hindari tumbuhan liar tepi sungai."

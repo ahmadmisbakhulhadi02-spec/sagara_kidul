@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- Bayangan semak -->
+  <ellipse cx="32" cy="54" rx="22" ry="6" fill="#000000" fill-opacity="0.25"/>
+  <!-- Rumpun semak gelap -->
+  <circle cx="22" cy="38" r="14" fill="#3a5934" stroke="#1f331c" stroke-width="2"/>
+  <circle cx="42" cy="38" r="14" fill="#3a5934" stroke="#1f331c" stroke-width="2"/>
+  <circle cx="32" cy="28" r="16" fill="#486b3e" stroke="#1f331c" stroke-width="2"/>
+  <!-- Duri-duri peringatan -->
+  <polygon points="18,22 12,14 23,18" fill="#d96b43" stroke="#6e2912" stroke-width="1.2"/>
+  <polygon points="46,22 52,14 41,18" fill="#d96b43" stroke="#6e2912" stroke-width="1.2"/>
+  <polygon points="32,12 32,4 36,12" fill="#d96b43" stroke="#6e2912" stroke-width="1.2"/>
+  <polygon points="22,42 15,46 24,47" fill="#d96b43" stroke="#6e2912" stroke-width="1.2"/>
+  <polygon points="42,42 49,46 40,47" fill="#d96b43" stroke="#6e2912" stroke-width="1.2"/>
+</svg>

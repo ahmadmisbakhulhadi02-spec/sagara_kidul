@@ -1,0 +1,227 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/level_select.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_level_card"]
+bg_color = Color(0.09, 0.22, 0.3, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.85, 0.71, 0.29, 0.85)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[node name="LevelSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.055, 0.149, 0.212, 1)
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 30
+
+[node name="MainVBox" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Header" type="HBoxContainer" parent="Margin/MainVBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="BackButton" type="Button" parent="Margin/MainVBox/Header"]
+custom_minimum_size = Vector2(150, 44)
+layout_mode = 2
+text = "< KEMBALI"
+
+[node name="Title" type="Label" parent="Margin/MainVBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.96, 0.86, 0.53, 1)
+theme_override_font_sizes/font_size = 34
+text = "PETA LEVEL SAGARA KIDUL"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StoryButton" type="Button" parent="Margin/MainVBox/Header"]
+custom_minimum_size = Vector2(220, 44)
+layout_mode = 2
+text = "KOLEKSI CERITA (0/3)"
+
+[node name="LevelsHBox" type="HBoxContainer" parent="Margin/MainVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Level1Card" type="PanelContainer" parent="Margin/MainVBox/LevelsHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_level_card")
+
+[node name="Margin" type="MarginContainer" parent="Margin/MainVBox/LevelsHBox/Level1Card"]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="Margin/MainVBox/LevelsHBox/Level1Card/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Margin/MainVBox/LevelsHBox/Level1Card/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.87, 0.54, 1)
+theme_override_font_sizes/font_size = 22
+text = "LEVEL 1
+Taman Istana"
+horizontal_alignment = 1
+
+[node name="Desc" type="Label" parent="Margin/MainVBox/LevelsHBox/Level1Card/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 15
+text = "Kenali 4 tanaman herbal kulit tradisional Indonesia dan bedakan dari tanaman bumbu dapur pengecoh."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Level1Stats" type="Label" parent="Margin/MainVBox/LevelsHBox/Level1Card/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.95, 0.84, 1)
+theme_override_font_sizes/font_size = 15
+text = "Terbuka"
+horizontal_alignment = 1
+
+[node name="PlayLevel1Button" type="Button" parent="Margin/MainVBox/LevelsHBox/Level1Card/Margin/VBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Mainkan Level 1"
+
+[node name="Level2Card" type="PanelContainer" parent="Margin/MainVBox/LevelsHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_level_card")
+
+[node name="Margin" type="MarginContainer" parent="Margin/MainVBox/LevelsHBox/Level2Card"]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="Margin/MainVBox/LevelsHBox/Level2Card/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Margin/MainVBox/LevelsHBox/Level2Card/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.87, 0.54, 1)
+theme_override_font_sizes/font_size = 22
+text = "LEVEL 2
+Labirin Tengah Hutan"
+horizontal_alignment = 1
+
+[node name="Desc" type="Label" parent="Margin/MainVBox/LevelsHBox/Level2Card/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 15
+text = "Temukan Gua untuk membuka kompas, amati batu berlumut, dan hindari tumbuhan liar berbahaya."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Level2Stats" type="Label" parent="Margin/MainVBox/LevelsHBox/Level2Card/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.95, 0.84, 1)
+theme_override_font_sizes/font_size = 15
+text = "Terkunci"
+horizontal_alignment = 1
+
+[node name="PlayLevel2Button" type="Button" parent="Margin/MainVBox/LevelsHBox/Level2Card/Margin/VBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Terkunci"
+
+[node name="Level3Card" type="PanelContainer" parent="Margin/MainVBox/LevelsHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_level_card")
+
+[node name="Margin" type="MarginContainer" parent="Margin/MainVBox/LevelsHBox/Level3Card"]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="Margin/MainVBox/LevelsHBox/Level3Card/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Margin/MainVBox/LevelsHBox/Level3Card/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.87, 0.54, 1)
+theme_override_font_sizes/font_size = 22
+text = "LEVEL 3
+Sungai Menuju Laut"
+horizontal_alignment = 1
+
+[node name="Desc" type="Label" parent="Margin/MainVBox/LevelsHBox/Level3Card/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 15
+text = "Ikuti riak aliran air sungai, kenali pohon bakau & pasir pantai, dan capai Pantai Selatan."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Level3Stats" type="Label" parent="Margin/MainVBox/LevelsHBox/Level3Card/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.95, 0.84, 1)
+theme_override_font_sizes/font_size = 15
+text = "Terkunci"
+horizontal_alignment = 1
+
+[node name="PlayLevel3Button" type="Button" parent="Margin/MainVBox/LevelsHBox/Level3Card/Margin/VBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Terkunci"
+
+[node name="Footer" type="HBoxContainer" parent="Margin/MainVBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="InfoLabel" type="Label" parent="Margin/MainVBox/Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9, 0.95, 0.97, 1)
+theme_override_font_sizes/font_size = 16
+text = "Pilih level yang sudah terbuka untuk mulai bermain, atau buka Koleksi Cerita."
+vertical_alignment = 1
+
+[node name="ResetButton" type="Button" parent="Margin/MainVBox/Footer"]
+custom_minimum_size = Vector2(170, 40)
+layout_mode = 2
+text = "Reset Progres"

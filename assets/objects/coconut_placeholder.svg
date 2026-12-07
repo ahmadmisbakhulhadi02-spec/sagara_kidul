@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+  <!-- Batang pohon kelapa melengkung -->
+  <path d="M 34 72 Q 36 46 44 24" fill="none" stroke="#8c6239" stroke-width="8" stroke-linecap="round"/>
+  <!-- Buah kelapa -->
+  <circle cx="41" cy="26" r="4.5" fill="#4f351c"/>
+  <circle cx="48" cy="27" r="4.5" fill="#4f351c"/>
+  <!-- Daun kelapa menjuntai -->
+  <path d="M 44 22 Q 24 10 14 24 Q 28 20 44 22 Z" fill="#45a349" stroke="#225924" stroke-width="1.5"/>
+  <path d="M 44 22 Q 64 10 72 24 Q 58 20 44 22 Z" fill="#45a349" stroke="#225924" stroke-width="1.5"/>
+  <path d="M 44 22 Q 34 4 22 8 Q 34 12 44 22 Z" fill="#58bd5c" stroke="#225924" stroke-width="1.5"/>
+  <path d="M 44 22 Q 56 4 68 10 Q 54 12 44 22 Z" fill="#58bd5c" stroke="#225924" stroke-width="1.5"/>
+</svg>
