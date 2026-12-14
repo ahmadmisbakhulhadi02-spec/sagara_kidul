@@ -21,41 +21,52 @@ const LEVELS: Array[Dictionary] = [
 	},
 ]
 
-# Data 3 Kepingan Koleksi Cerita (mengacu garis besar sinopsis di GDD Bagian 2.2 & 4.2).
-# PENTING: Teks di bawah adalah ringkasan placeholder berbasis GDD; silakan Anggota 1
-# melengkapi naskah cerita rakyat utuh dari sumber referensi resmi di GDD.
+# Data 3 Kepingan Koleksi Cerita Rakyat (Legenda Putri Kadita / Nyi Rara Kidul Versi Sunda)
+# sesuai Naskah Koleksi Cerita resmi yang diberikan (utuh tanpa unsur mekanik game).
 const STORY_PIECES: Array[Dictionary] = [
 	{
 		"id": 1,
-		"title": "Bagian 1: Istana — Putri Kadita & Kutukan",
+		"title": "Bagian 1/3: Dewi Srengenge dan Hasutan Ibu Tiri",
 		"summary_placeholder": (
-			"[Placeholder Ringkasan dari GDD — Lengkapi teks cerita rakyat utuh dari referensi resmi]\n\n"
-			+ "Putri Kadita dikenal sebagai putri raja yang cantik, baik hati, dan dicintai rakyatnya. "
-			+ "Akibat rasa iri dan fitnah di lingkungan istana, ia terkena kutukan penyakit kulit parah "
-			+ "yang tidak dapat disembuhkan oleh para tabib istana, hingga akhirnya terpaksa meninggalkan istana.\n\n"
-			+ "Sumber Referensi (GDD): Anggraeni (2023); Rantissi (2013); Indonesia Kaya."
+			"1. Putri Kesayangan Raja Sunda:\n"
+			+ "Dahulu kala di Kerajaan Pakuan Pajajaran, Raja Prabu Munding Wangi memiliki putri tunggal yang cantik dan baik hati bernama Putri Kadita, yang dijuluki Dewi Srengenge. Karena ingin memiliki putra penerus takhta, Raja menikah lagi dengan Dewi Mutiara hingga dikaruniai seorang putra.\n\n"
+			+ "2. Permintaan yang Ditolak Raja:\n"
+			+ "Dewi Mutiara mendesak agar Putri Kadita diusir dari istana, namun Prabu Munding Wangi menolak tegas dan tidak mau membiarkan siapa pun menyakiti putrinya.\n\n"
+			+ "3. Utusan ke Tukang Tenung & Kutukan:\n"
+			+ "Sebelum fajar, Dewi Mutiara diam-diam mengutus dayangnya menemui tukang tenung untuk mengirim guna-guna. Malam harinya, tubuh Putri Kadita dipenuhi kudis, luka, dan berbau tidak sedap. Para tabib istana gagal menyembuhkannya.\n\n"
+			+ "4. Meninggalkan Istana Tanpa Dendam:\n"
+			+ "Terdesak hasutan Dewi Mutiara, dengan hati berat Raja terpaksa mengasingkan Putri Kadita. Dengan hati hancur namun tanpa menyimpan dendam, Putri Kadita melangkah pergi meninggalkan Pakuan Pajajaran.\n\n"
+			+ "Pesan Cerita: Keserakahan dan iri hati memicu perbuatan jahat, sedangkan hati yang tulus tidak membalas keburukan dengan dendam."
 		),
 	},
 	{
 		"id": 2,
-		"title": "Bagian 2: Hutan & Gua — Pengembaraan dan Bisikan",
+		"title": "Bagian 2/3: Tujuh Hari Tujuh Malam ke Selatan",
 		"summary_placeholder": (
-			"[Placeholder Ringkasan dari GDD — Lengkapi teks cerita rakyat utuh dari referensi resmi]\n\n"
-			+ "Setelah meninggalkan istana, Putri Kadita mengembara jauh menembus hutan lebat. "
-			+ "Dalam perjalanannya, ia sempat bertapa di sebuah gua dan menerima bisikan (wangsit) "
-			+ "yang mengarahkannya untuk pergi menuju Laut Selatan hingga ia menemukan aliran sungai.\n\n"
-			+ "Sumber Referensi (GDD): Anggraeni (2023); Rantissi (2013); Indonesia Kaya."
+			"1. Pengembaraan Menuju Selatan:\n"
+			+ "Putri Kadita pergi mengembara tanpa arah ke wilayah selatan kerajaan, menembus hutan belantara dan mendaki perbukitan seorang diri.\n\n"
+			+ "2. Tujuh Hari Tujuh Malam:\n"
+			+ "Hampir tujuh hari tujuh malam ia berjalan menahan lelah, lapar, dan perih di sekujur tubuhnya, namun ia tidak pernah menyerah.\n\n"
+			+ "3. Tiba di Tepi Samudra Selatan:\n"
+			+ "Akhirnya, langkah panjang Putri Kadita sampai di tepi Samudra Selatan (kawasan Palabuhanratu). Angin laut berembus tenang menyambut kedatangannya.\n\n"
+			+ "4. Air Jernih dan Suara Gaib:\n"
+			+ "Saat memandang air Samudra Selatan yang jernih dan berkilau, terdengar suara gaib: \"Terjunlah ke dalam air Laut Selatan, Kadita. Di sanalah semua lukamu akan sembuh.\" Dengan penuh harap, Kadita mantap melangkah.\n\n"
+			+ "Pesan Cerita: Ketabahan dan keberanian melangkah akan menuntun kita menemukan harapan baru."
 		),
 	},
 	{
 		"id": 3,
-		"title": "Bagian 3: Laut Selatan — Kesembuhan & Legenda",
+		"title": "Bagian 3/3: Lahirnya Nyi Rara Kidul",
 		"summary_placeholder": (
-			"[Placeholder Ringkasan dari GDD — Lengkapi teks cerita rakyat utuh dari referensi resmi]\n\n"
-			+ "Dengan menyusuri aliran sungai yang bermuara ke laut, Putri Kadita akhirnya tiba di Pantai Selatan. "
-			+ "Ia menceburkan diri ke ombak hingga penyakit kulitnya sembuh, dan dalam legenda masyarakat "
-			+ "ia kemudian dikenal sebagai Nyi Roro Kidul.\n\n"
-			+ "Sumber Referensi (GDD): Anggraeni (2023); Rantissi (2013); Indonesia Kaya."
+			"1. Melompat ke Samudra Selatan & Mukjizat Kesembuhan:\n"
+			+ "Tanpa ragu, Putri Kadita melompat ke dalam ombak Samudra Selatan. Begitu air laut membasuh tubuhnya, mukjizat pun terjadi! Semua kudis dan luka lenyap tanpa bekas, bahkan kecantikannya kembali bersinar lebih elok dari sebelumnya.\n\n"
+			+ "2. Kesaktian Penguasa Lautan:\n"
+			+ "Tidak hanya sembuh, Putri Kadita juga memperoleh kesaktian luar biasa untuk menguasai Samudra Selatan.\n\n"
+			+ "3. Menetap di Laut Selatan:\n"
+			+ "Merasa damai di tempat barunya, Putri Kadita memilih tidak kembali ke istana Pajajaran. Ia menetap dan membangun kerajaan di Laut Selatan.\n\n"
+			+ "4. Legenda Nyi Rara Kidul:\n"
+			+ "Sejak saat itu, kisah Putri Kadita hidup turun-temurun dalam cerita rakyat Sunda dan Jawa sebagai Nyi Rara Kidul (atau Nyi Roro Kidul), Sang Ratu Penguasa Pantai Selatan.\n\n"
+			+ "Pesan Cerita: Dari ujian terberat sekalipun, seseorang yang tetap sabar dan teguh dapat bangkit menjadi pribadi yang kuat dan dihormati."
 		),
 	},
 ]
@@ -186,3 +197,92 @@ func go_to_scene(scene_path: String) -> bool:
 		return false
 
 	return true
+
+
+## Data Motion Komik Pengantar Awal Level 1 (1 Panel sebelum masuk peta taman).
+func get_level1_intro_comic() -> Array[Dictionary]:
+	# Arahan visual untuk ilustrator (comic_lv1_intro.png):
+	# Putri Kadita melangkah dari serambi istana menuju taman hijau penuh tanaman (slow pan kiri -> kanan).
+	return [
+		{
+			"title": "Pengantar Awal — Menuju Taman Istana",
+			"text": "\"Para tabib tak mampu menyembuhkan penyakitnya. Kadita pun menuju taman istana untuk mencari herbal tradisional pereda sakit kulit.\"",
+			"motion": "slow_pan_lr",
+			"bg_top": Color(0.24, 0.45, 0.34, 1),
+			"bg_bottom": Color(0.14, 0.28, 0.19, 1),
+			"image_path": "res://assets/ui/comic_lv1_intro.png",
+			"fallback_image": "res://assets/characters/kadita_normal_kanan.png",
+			"bgm_path": "res://assets/audio/bgm_taman.ogg",
+			"sfx": "click",
+		}
+	]
+
+
+## Data Motion Komik 6 Panel untuk Achievement Kepingan Cerita 1/3 (bisa diputar ulang di Koleksi Cerita).
+func get_story_comic_panels(story_id: int) -> Array[Dictionary]:
+	if story_id == 1:
+		return [
+			{
+				# Arahan visual (comic_c1_p1.png): Istana Pakuan Pajajaran; Prabu Munding Wangi, Putri Kadita, Dewi Mutiara menggendong bayi.
+				"title": "Panel 1 — Putri Kesayangan Raja Sunda",
+				"text": "Dahulu kala di Kerajaan Pakuan Pajajaran, Raja Prabu Munding Wangi memiliki putri tunggal yang cantik dan baik hati bernama Putri Kadita, yang dijuluki Dewi Srengenge. Karena ingin memiliki putra penerus takhta, Raja menikah lagi dengan Dewi Mutiara hingga dikaruniai seorang putra.",
+				"motion": "slow_zoom_in",
+				"bg_top": Color(0.24, 0.38, 0.34, 1),
+				"bg_bottom": Color(0.12, 0.22, 0.22, 1),
+				"image_path": "res://assets/ui/comic_c1_p1.png",
+				"fallback_image": "res://assets/characters/Kadita_normal_depan.png",
+				"bgm_path": "res://assets/audio/bgm_cerita.ogg",
+			},
+			{
+				# Arahan visual (comic_c1_p2.png): Ruang tahta; Dewi Mutiara menunjuk pintu, Prabu Munding Wangi marah menolak.
+				"title": "Panel 2 — Permintaan yang Ditolak Raja",
+				"text": "Dewi Mutiara: \"Baginda, usir Putri Kadita dari istana agar kelak putra kita menjadi satu-satunya pewaris takhta!\"\n\nPrabu Munding Wangi: \"Tidak! Aku tidak akan pernah membiarkan siapa pun menyakiti putriku!\"",
+				"motion": "slide_and_shake",
+				"bg_top": Color(0.36, 0.2, 0.16, 1),
+				"bg_bottom": Color(0.18, 0.1, 0.1, 1),
+				"image_path": "res://assets/ui/comic_c1_p2.png",
+				"fallback_image": "res://assets/characters/Kadita_normal_kiri.png",
+				"sfx": "wrong",
+			},
+			{
+				# Arahan visual (comic_c1_p3.png): Fajar gelap; Dewi Mutiara berbisik pada dayang menuju gubuk tukang tenung.
+				"title": "Panel 3 — Utusan ke Tukang Tenung",
+				"text": "Karena permintaannya ditolak, keesokan paginya sebelum matahari terbit, Dewi Mutiara diam-diam mengutus dayangnya memanggil tukang tenung untuk mengirim guna-guna kepada Putri Kadita.",
+				"motion": "cross_fade_purple",
+				"bg_top": Color(0.18, 0.13, 0.3, 1),
+				"bg_bottom": Color(0.08, 0.06, 0.14, 1),
+				"image_path": "res://assets/ui/comic_c1_p3.png",
+				"fallback_image": "res://assets/characters/Kadita_normal_belakang.png",
+			},
+			{
+				# Arahan visual (comic_c1_p4.png): Kamar istana; Putri Kadita menangis melihat luka kulitnya, para tabib menggeleng.
+				"title": "Panel 4 — Kutukan Penyakit Kulit",
+				"text": "Malam harinya, tubuh Putri Kadita gatal luar biasa, dipenuhi kudis, luka, dan berbau tidak sedap. Raja memanggil banyak tabib, tetapi semuanya gagal. Raja sadar, penyakit itu berasal dari guna-guna.",
+				"motion": "slow_pan_lr",
+				"bg_top": Color(0.2, 0.24, 0.32, 1),
+				"bg_bottom": Color(0.1, 0.12, 0.18, 1),
+				"image_path": "res://assets/ui/comic_c1_p4.png",
+				"fallback_image": "res://assets/characters/Kadita_normal_depan.png",
+			},
+			{
+				# Arahan visual (comic_c1_p5.png): Dewi Mutiara menghasut di samping Prabu Munding Wangi yang menunduk sedih.
+				"title": "Panel 5 — Hasutan Pengusiran",
+				"text": "Dewi Mutiara: \"Tabib saja tak sanggup menyembuhkannya, Baginda. Jika dibiarkan, penyakitnya akan membawa aib dan kesialan bagi kerajaan!\"\n\nTerdesak oleh hasutan Dewi Mutiara, dengan hati yang sangat berat Prabu Munding Wangi akhirnya terpaksa mengasingkan Putri Kadita dari istana.",
+				"motion": "vignette_zoom",
+				"bg_top": Color(0.26, 0.16, 0.2, 1),
+				"bg_bottom": Color(0.11, 0.08, 0.12, 1),
+				"image_path": "res://assets/ui/comic_c1_p5.png",
+				"fallback_image": "res://assets/characters/Kadita_normal_kiri.png",
+			},
+			{
+				# Arahan visual (comic_c1_p6.png): Putri Kadita melangkah keluar gerbang istana saat senja, menoleh sekali ke belakang.
+				"title": "Panel 6 — Meninggalkan Istana Tanpa Dendam",
+				"text": "Dengan hati hancur namun tanpa menyimpan dendam kepada ayah maupun ibu tirinya, Putri Kadita melangkah pergi meninggalkan Pakuan Pajajaran.\n\nPesan Cerita: \"Keserakahan dan iri hati memicu perbuatan jahat, sedangkan hati yang tulus tidak membalas keburukan dengan dendam.\"",
+				"motion": "shrink_fade",
+				"bg_top": Color(0.42, 0.24, 0.16, 1),
+				"bg_bottom": Color(0.14, 0.09, 0.1, 1),
+				"image_path": "res://assets/ui/comic_c1_p6.png",
+				"fallback_image": "res://assets/characters/Kadita_normal_belakang.png",
+			},
+		]
+	return []

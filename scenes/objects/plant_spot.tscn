@@ -1,40 +1,108 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/levels/plant_spot.gd" id="1_plant_script"]
-[ext_resource type="Texture2D" path="res://assets/objects/plant_placeholder.svg" id="2_plant_tex"]
+[ext_resource type="Texture2D" path="res://assets/objects/lidah_buaya.png" id="2_plant_tex"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_plant"]
-radius = 40.0
+radius = 62.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hover_panel"]
+bg_color = Color(0.05, 0.12, 0.15, 0.88)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.88, 0.76, 0.38, 0.85)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_status_pill"]
+bg_color = Color(0.05, 0.12, 0.14, 0.82)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.65, 0.85, 0.72, 0.65)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [node name="PlantSpot" type="Area2D"]
 script = ExtResource("1_plant_script")
 
+[node name="Shadow" type="Polygon2D" parent="."]
+position = Vector2(0, 34)
+color = Color(0, 0, 0, 0.24)
+polygon = PackedVector2Array(-38, 0, -26, -10, 0, -14, 26, -10, 38, 0, 26, 10, 0, 14, -26, 10)
+
 [node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.125, 0.125)
 texture = ExtResource("2_plant_tex")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_plant")
 
-[node name="NameLabel" type="Label" parent="."]
-offset_left = -75.0
-offset_top = 30.0
-offset_right = 75.0
-offset_bottom = 52.0
-theme_override_colors/font_color = Color(0.98, 0.98, 0.95, 1)
-theme_override_colors/font_outline_color = Color(0.08, 0.14, 0.1, 1)
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 14
-text = "Tanaman"
+[node name="HoverPanel" type="PanelContainer" parent="."]
+visible = false
+z_index = 20
+offset_left = -102.0
+offset_top = -124.0
+offset_right = 102.0
+offset_bottom = -58.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hover_panel")
+
+[node name="Margin" type="MarginContainer" parent="HoverPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 6
+
+[node name="HoverBox" type="VBoxContainer" parent="HoverPanel/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="NameLabel" type="Label" parent="HoverPanel/Margin/HoverBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.66, 1)
+theme_override_font_sizes/font_size = 16
+text = "Lidah Buaya"
 horizontal_alignment = 1
 
-[node name="PromptLabel" type="Label" parent="."]
-offset_left = -75.0
-offset_top = -54.0
-offset_right = 75.0
-offset_bottom = -32.0
-theme_override_colors/font_color = Color(1, 0.94, 0.55, 1)
-theme_override_colors/font_outline_color = Color(0.1, 0.1, 0.1, 1)
-theme_override_constants/outline_size = 4
+[node name="PromptLabel" type="Label" parent="HoverPanel/Margin/HoverBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.96, 0.96, 1)
 theme_override_font_sizes/font_size = 13
-text = "[E] / Klik Periksa"
+text = "[E] Periksa"
+horizontal_alignment = 1
+
+[node name="StatusPanel" type="PanelContainer" parent="."]
+visible = false
+z_index = 15
+offset_left = -88.0
+offset_top = 42.0
+offset_right = 88.0
+offset_bottom = 72.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_status_pill")
+
+[node name="Margin" type="MarginContainer" parent="StatusPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 3
+
+[node name="StatusBadge" type="Label" parent="StatusPanel/Margin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.98, 0.72, 1)
+theme_override_font_sizes/font_size = 13
+text = "Selesai ✓"
 horizontal_alignment = 1

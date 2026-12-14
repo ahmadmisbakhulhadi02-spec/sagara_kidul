@@ -105,7 +105,7 @@ func _on_zone_triggered(zone: CheckpointZone) -> void:
 		_complete_level()
 
 
-func _on_hazard_hit(warning_message: String) -> void:
+func _on_hazard_hit(warning_message: String, _hit_position: Vector2 = Vector2.ZERO) -> void:
 	if intro_panel.visible or achievement_panel.visible or finish_panel.visible:
 		return
 

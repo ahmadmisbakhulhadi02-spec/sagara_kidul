@@ -1,6 +1,7 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/story_collection.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/ui/motion_comic_player.tscn" id="2_motion_comic"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_book"]
 bg_color = Color(0.09, 0.21, 0.29, 0.95)
@@ -135,9 +136,22 @@ autowrap_mode = 3
 [node name="HSeparator" type="HSeparator" parent="Margin/MainVBox/ContentHBox/RightPanel/Margin/VBox"]
 layout_mode = 2
 
-[node name="StoryBodyLabel" type="Label" parent="Margin/MainVBox/ContentHBox/RightPanel/Margin/VBox"]
+[node name="StoryScroll" type="ScrollContainer" parent="Margin/MainVBox/ContentHBox/RightPanel/Margin/VBox"]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_font_sizes/font_size = 17
+
+[node name="StoryBodyLabel" type="Label" parent="Margin/MainVBox/ContentHBox/RightPanel/Margin/VBox/StoryScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
 text = "Teks cerita rakyat akan tampil di sini."
 autowrap_mode = 3
+
+[node name="PlayComicButton" type="Button" parent="Margin/MainVBox/ContentHBox/RightPanel/Margin/VBox"]
+visible = false
+custom_minimum_size = Vector2(240, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Putar Motion Komik"
+
+[node name="MotionComicPlayer" parent="." instance=ExtResource("2_motion_comic")]

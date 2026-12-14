@@ -1,14 +1,20 @@
 extends Node2D
-## Level 1: Taman Istana (Versi Alpha - Minggu 3).
-## Menggunakan ScoreManager terpusat, Pengantar Awal Level, Kartu Info Tanaman,
-## Achievement Kepingan Cerita 1/3, dan Layar Selesai Level sesuai GDD.
+## Level 1: Taman Istana (Upgrade Penuh sesuai Naskah Detail Level 1 & Motion Komik).
+## Fitur:
+## - Motion Komik Pembukaan Level 1 (efek slow pan lembut)
+## - Alur Interaksi 3 Tahap (Mendekat -> Kartu Petunjuk Pilih/Batal -> Kartu Edukasi Hijau/Oranye)
+## - Teks melayang (+25 / -15 / -10), efek kilau, camera shake, dan blink rintangan
+## - Aset PNG HD untuk Putri Kadita, 7 tanaman, dan Semak Berduri.
 
 var active_plant: PlantSpot = null
+var pending_level_complete: bool = false
+var current_comic_mode: String = ""
 
-@onready var player: Player = $Player
-@onready var plants_container: Node2D = $Plants
-@onready var hazards_container: Node2D = $Hazards
+@onready var player: Player = $WorldYSort/Player
+@onready var plants_container: Node2D = $WorldYSort/Plants
+@onready var hazards_container: Node2D = $WorldYSort/Hazards
 @onready var gameplay_overlay: GameplayOverlay = $GameplayOverlay
+@onready var motion_comic: MotionComicPlayer = $MotionComicPlayer
 
 # Node HUD
 @onready var mission_label: Label = $HUD/TopBar/TopBarMargin/TopBarHBox/MissionLabel
@@ -17,23 +23,27 @@ var active_plant: PlantSpot = null
 @onready var pause_button: Button = $HUD/TopBar/TopBarMargin/TopBarHBox/PauseButton
 @onready var feedback_label: Label = $HUD/FeedbackBar/FeedbackMargin/FeedbackLabel
 
-# Node Pengantar Awal Level
-@onready var intro_panel: PanelContainer = $HUD/IntroCenter/IntroPanel
-@onready var intro_start_button: Button = $HUD/IntroCenter/IntroPanel/IntroMargin/IntroVBox/IntroStartButton
+# Tahap 2: Kartu Petunjuk Singkat (Pratinjau - belum ada poin/penalti)
+@onready var preview_card: PanelContainer = $HUD/PreviewCenter/PreviewCard
+@onready var preview_image: TextureRect = $HUD/PreviewCenter/PreviewCard/Margin/VBox/PreviewImage
+@onready var preview_title: Label = $HUD/PreviewCenter/PreviewCard/Margin/VBox/PreviewTitle
+@onready var preview_desc: Label = $HUD/PreviewCenter/PreviewCard/Margin/VBox/PreviewDesc
+@onready var choose_button: Button = $HUD/PreviewCenter/PreviewCard/Margin/VBox/Buttons/ChooseButton
+@onready var cancel_button: Button = $HUD/PreviewCenter/PreviewCard/Margin/VBox/Buttons/CancelButton
 
-# Node Pop-up Kartu Info Tanaman
-@onready var plant_card_panel: PanelContainer = $HUD/PlantCardCenter/PlantCard
-@onready var card_title_label: Label = $HUD/PlantCardCenter/PlantCard/CardMargin/CardVBox/CardTitleLabel
-@onready var card_desc_label: Label = $HUD/PlantCardCenter/PlantCard/CardMargin/CardVBox/CardDescLabel
-@onready var take_button: Button = $HUD/PlantCardCenter/PlantCard/CardMargin/CardVBox/CardButtons/TakeButton
-@onready var skip_button: Button = $HUD/PlantCardCenter/PlantCard/CardMargin/CardVBox/CardButtons/SkipButton
+# Tahap 3: Kartu Edukasi (Hijau jika Benar, Kuning/Oranye jika Salah)
+@onready var edu_card: PanelContainer = $HUD/EduCenter/EduCard
+@onready var edu_image: TextureRect = $HUD/EduCenter/EduCard/Margin/VBox/EduImage
+@onready var edu_badge: Label = $HUD/EduCenter/EduCard/Margin/VBox/EduBadge
+@onready var edu_title: Label = $HUD/EduCenter/EduCard/Margin/VBox/EduTitle
+@onready var edu_body: Label = $HUD/EduCenter/EduCard/Margin/VBox/EduBody
+@onready var edu_close_button: Button = $HUD/EduCenter/EduCard/Margin/VBox/EduCloseButton
 
-# Node Pop-up Achievement Kepingan Cerita (Tahap A)
+# Achievement Kepingan Cerita 1/3 & Layar Selesai Level
 @onready var achievement_panel: PanelContainer = $HUD/AchievementCenter/AchievementPanel
 @onready var read_story_button: Button = $HUD/AchievementCenter/AchievementPanel/Margin/VBox/Buttons/ReadStoryButton
 @onready var achievement_next_button: Button = $HUD/AchievementCenter/AchievementPanel/Margin/VBox/Buttons/NextButton
 
-# Node Panel Selesai Level (Tahap B)
 @onready var finish_panel: PanelContainer = $HUD/FinishCenter/FinishPanel
 @onready var finish_summary_label: Label = $HUD/FinishCenter/FinishPanel/FinishMargin/FinishVBox/FinishSummaryLabel
 @onready var replay_button: Button = $HUD/FinishCenter/FinishPanel/FinishMargin/FinishVBox/FinishButtons/ReplayButton
@@ -45,12 +55,16 @@ func _ready() -> void:
 	ScoreManager.reset_level_score()
 	player.set_camera_limits(0, 0, 2560, 1600)
 
-	# Tampilkan Pengantar Awal Level terlebih dahulu.
 	player.can_move = false
-	intro_panel.visible = true
-	plant_card_panel.visible = false
+	preview_card.visible = false
+	edu_card.visible = false
 	achievement_panel.visible = false
 	finish_panel.visible = false
+
+	motion_comic.comic_finished.connect(_on_comic_finished)
+	# Putar Motion Komik Pengantar Awal Level 1 (1 Panel slow pan ~3 detik) sebelum masuk peta taman.
+	current_comic_mode = "intro"
+	motion_comic.play_comic("LEVEL 1 — TAMAN ISTANA", GameManager.get_level1_intro_comic(), "Mulai Mencari Herbal")
 
 	for child in plants_container.get_children():
 		if child is PlantSpot:
@@ -60,9 +74,9 @@ func _ready() -> void:
 		if child is HazardBush:
 			child.hazard_hit.connect(_on_hazard_hit)
 
-	intro_start_button.pressed.connect(_on_intro_start_pressed)
-	take_button.pressed.connect(_on_take_button_pressed)
-	skip_button.pressed.connect(_on_skip_button_pressed)
+	choose_button.pressed.connect(_on_choose_button_pressed)
+	cancel_button.pressed.connect(_on_cancel_button_pressed)
+	edu_close_button.pressed.connect(_on_edu_close_pressed)
 	hint_button.pressed.connect(func() -> void: gameplay_overlay.open_hint())
 	pause_button.pressed.connect(func() -> void: gameplay_overlay.open_pause())
 	read_story_button.pressed.connect(_on_read_story_pressed)
@@ -71,73 +85,146 @@ func _ready() -> void:
 	finish_map_button.pressed.connect(_on_back_map_pressed)
 
 	_update_hud()
-	_show_feedback("Amati tanaman di taman istana. Cari 4 tanaman herbal kulit!", Color(0.9, 0.96, 0.98, 1))
+	_show_feedback("Dekati tanaman di taman istana untuk melihat namanya, lalu tekan E atau Klik untuk memeriksa.", Color(0.9, 0.96, 0.98, 1))
 
 
-func _on_intro_start_pressed() -> void:
-	AudioManager.play_sfx("click")
-	intro_panel.visible = false
-	player.can_move = true
+func _is_any_modal_open() -> bool:
+	return current_comic_mode != "" or preview_card.visible or edu_card.visible or achievement_panel.visible or finish_panel.visible
 
 
+func _on_comic_finished() -> void:
+	var finished_mode: String = current_comic_mode
+	current_comic_mode = ""
+	if finished_mode == "intro":
+		player.can_move = true
+	elif finished_mode == "story_1":
+		finish_panel.visible = true
+
+
+## Tahap 2: Klik / E pada tanaman membuka Kartu Petunjuk Singkat (belum ada skor/penalti).
 func _on_plant_interacted(plant: PlantSpot) -> void:
-	if intro_panel.visible or plant_card_panel.visible or achievement_panel.visible or finish_panel.visible:
+	if _is_any_modal_open():
 		return
 
 	AudioManager.play_sfx("click")
 	active_plant = plant
 	player.can_move = false
-	card_title_label.text = plant.plant_name
-	card_desc_label.text = plant.plant_description
-	plant_card_panel.visible = true
+
+	preview_image.texture = plant.sprite.texture
+	preview_title.text = plant.plant_name
+	preview_desc.text = plant.hint_description
+	preview_card.visible = true
 
 
-func _on_take_button_pressed() -> void:
+func _on_cancel_button_pressed() -> void:
+	AudioManager.play_sfx("click")
+	active_plant = null
+	preview_card.visible = false
+	player.can_move = true
+	_show_feedback("Kartu ditutup tanpa mengurangi skor. Lanjutkan menjelajah taman.", Color(0.86, 0.92, 0.96, 1))
+
+
+## Tahap 3: Klik Pilih menerapkan skor (+25 atau -15) & membuka Kartu Edukasi Hijau/Oranye.
+func _on_choose_button_pressed() -> void:
 	if active_plant == null:
 		return
 
-	if active_plant.is_skin_herbal:
-		var claimed: bool = ScoreManager.add_correct_point(active_plant.name)
+	var plant: PlantSpot = active_plant
+	preview_card.visible = false
+
+	if plant.is_skin_herbal:
+		var claimed: bool = ScoreManager.add_correct_point(plant.name)
 		if claimed:
 			AudioManager.play_sfx("correct")
-			active_plant.mark_as_collected()
-			_show_feedback("BENAR (+25): " + active_plant.feedback_correct, Color(0.58, 0.95, 0.68, 1))
+			plant.mark_as_correct()
+			_spawn_floating_text(plant.global_position + Vector2(0, -60), "+25", Color(0.45, 1.0, 0.58, 1))
+			_show_feedback("Benar (+25)! " + plant.plant_name + " berhasil dikumpulkan.", Color(0.58, 0.95, 0.68, 1))
+			_open_edu_card(plant, true)
 	else:
 		AudioManager.play_sfx("wrong")
-		active_plant.reveal_name()
+		plant.mark_as_tried_wrong()
+		player.shake_camera(6.5, 0.22)
 		ScoreManager.add_wrong_choice_penalty()
-		_show_feedback("SALAH PILIH (-15): " + active_plant.feedback_wrong, Color(1.0, 0.72, 0.52, 1))
+		_spawn_floating_text(plant.global_position + Vector2(0, -60), "-15", Color(1.0, 0.62, 0.35, 1))
+		_show_feedback("Kurang tepat (-15). " + plant.plant_name + " bukan herbal perawatan kulit.", Color(1.0, 0.72, 0.52, 1))
+		_open_edu_card(plant, false)
 
-	_close_plant_card()
 	_update_hud()
-
 	if ScoreManager.get_claimed_count() >= ScoreManager.MAX_CORRECT_POINTS:
-		_complete_level()
+		pending_level_complete = true
 
 
-func _on_skip_button_pressed() -> void:
+func _open_edu_card(plant: PlantSpot, is_correct: bool) -> void:
+	edu_image.texture = plant.sprite.texture
+	edu_title.text = plant.plant_name + " — " + plant.edu_title
+	edu_body.text = plant.edu_body
+
+	var style := StyleBoxFlat.new()
+	style.corner_radius_top_left = 14
+	style.corner_radius_top_right = 14
+	style.corner_radius_bottom_right = 14
+	style.corner_radius_bottom_left = 14
+	style.border_width_left = 3
+	style.border_width_top = 3
+	style.border_width_right = 3
+	style.border_width_bottom = 3
+
+	if is_correct:
+		style.bg_color = Color(0.07, 0.24, 0.16, 0.97)
+		style.border_color = Color(0.46, 0.92, 0.6, 0.95)
+		edu_badge.text = "PILIHAN BENAR! (+25 POIN)"
+		edu_badge.add_theme_color_override("font_color", Color(0.55, 1.0, 0.68, 1))
+	else:
+		style.bg_color = Color(0.27, 0.17, 0.08, 0.97)
+		style.border_color = Color(1.0, 0.72, 0.32, 0.95)
+		edu_badge.text = "BUKAN HERBAL KULIT (-15 POIN)"
+		edu_badge.add_theme_color_override("font_color", Color(1.0, 0.78, 0.42, 1))
+
+	edu_card.add_theme_stylebox_override("panel", style)
+	edu_card.visible = true
+
+
+func _on_edu_close_pressed() -> void:
 	AudioManager.play_sfx("click")
-	if active_plant != null:
-		active_plant.reveal_name()
-		_show_feedback("Kamu melewati " + active_plant.plant_name + ". Lanjutkan menjelajah taman.", Color(0.86, 0.92, 0.96, 1))
-	_close_plant_card()
+	edu_card.visible = false
+	active_plant = null
+
+	if pending_level_complete:
+		pending_level_complete = false
+		_complete_level()
+	else:
+		player.can_move = true
 
 
-func _on_hazard_hit(warning_message: String) -> void:
-	if intro_panel.visible or achievement_panel.visible or finish_panel.visible:
+func _on_hazard_hit(warning_message: String, hit_position: Vector2 = Vector2.ZERO) -> void:
+	if _is_any_modal_open():
 		return
 
 	AudioManager.play_sfx("hazard")
 	ScoreManager.add_hazard_penalty()
 	_update_hud()
 	_show_feedback(warning_message, Color(1.0, 0.62, 0.56, 1))
+	var spawn_pos: Vector2 = hit_position if hit_position != Vector2.ZERO else player.global_position + Vector2(0, -50)
+	_spawn_floating_text(spawn_pos, "-10", Color(1.0, 0.38, 0.38, 1))
 
 
-func _close_plant_card() -> void:
-	active_plant = null
-	plant_card_panel.visible = false
-	if not achievement_panel.visible and not finish_panel.visible:
-		player.can_move = true
+## Memunculkan teks melayang (+25 / -15 / -10) yang naik dan memudar di dunia game.
+func _spawn_floating_text(world_pos: Vector2, text_value: String, color: Color) -> void:
+	var label := Label.new()
+	label.text = text_value
+	label.z_index = 50
+	label.add_theme_font_size_override("font_size", 28)
+	label.add_theme_color_override("font_color", color)
+	label.add_theme_color_override("font_outline_color", Color(0.05, 0.05, 0.05, 1))
+	label.add_theme_constant_override("outline_size", 6)
+	label.global_position = world_pos - Vector2(28, 16)
+	add_child(label)
+
+	var tween := create_tween().set_parallel(true)
+	tween.tween_property(label, "global_position:y", label.global_position.y - 54.0, 0.95).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(label, "modulate:a", 0.0, 0.95)
+	await tween.finished
+	label.queue_free()
 
 
 func _update_hud() -> void:
@@ -162,24 +249,33 @@ func _complete_level() -> void:
 		+ "Pencapaian: %s\n\n" % ScoreManager.get_stars_text(stars)
 		+ "Level 2 (Labirin Tengah Hutan) sekarang terbuka di Peta Level!"
 	)
-	# Tahap A: Tampilkan Achievement Kepingan Cerita 1/3 Terbuka!
 	AudioManager.play_sfx("achievement")
 	achievement_panel.visible = true
 
 
 func _on_read_story_pressed() -> void:
-	GameManager.go_to_scene("res://scenes/ui/story_collection.tscn")
+	AudioManager.play_sfx("click")
+	achievement_panel.visible = false
+	current_comic_mode = "story_1"
+	motion_comic.play_comic(
+		"KEPINGAN CERITA 1/3 — DEWI SRENGENGE & HASUTAN IBU TIRI",
+		GameManager.get_story_comic_panels(1),
+		"Lanjut ke Skor"
+	)
 
 
 func _on_achievement_next_pressed() -> void:
+	AudioManager.play_sfx("click")
 	achievement_panel.visible = false
 	finish_panel.visible = true
 
 
 func _on_replay_pressed() -> void:
+	AudioManager.play_sfx("click")
 	get_tree().reload_current_scene()
 
 
 func _on_back_map_pressed() -> void:
+	AudioManager.play_sfx("click")
 	GameManager.current_level_id = 0
 	GameManager.go_to_scene("res://scenes/ui/level_select.tscn")
