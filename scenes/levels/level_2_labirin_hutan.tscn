@@ -1,42 +1,71 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=24 format=3]
 
 [ext_resource type="Script" path="res://scripts/levels/level_2_labirin_hutan.gd" id="1_script"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://scenes/objects/checkpoint_zone.tscn" id="3_zone"]
-[ext_resource type="PackedScene" path="res://scenes/objects/hazard_bush.tscn" id="4_hazard"]
+[ext_resource type="PackedScene" path="res://scenes/objects/forest_hazard.tscn" id="4_hazard"]
 [ext_resource type="Texture2D" path="res://assets/objects/cave_placeholder.svg" id="5_cave_tex"]
 [ext_resource type="Texture2D" path="res://assets/ui/compass_placeholder.svg" id="6_compass_tex"]
 [ext_resource type="PackedScene" path="res://scenes/ui/gameplay_overlay.tscn" id="7_overlay_scene"]
-[ext_resource type="Texture2D" path="res://assets/objects/moss_rock_placeholder.svg" id="8_moss_tex"]
+[ext_resource type="PackedScene" path="res://scenes/ui/motion_comic_player.tscn" id="8_motion_comic"]
+[ext_resource type="Script" path="res://scripts/levels/forest_map_visuals.gd" id="9_forest_visuals"]
+[ext_resource type="PackedScene" path="res://scenes/ui/onboarding_hud.tscn" id="10_onboarding"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_h"]
-size = Vector2(2880, 40)
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_forest"]
+frequency = 0.022
+fractal_octaves = 3
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_v"]
-size = Vector2(40, 1920)
+[sub_resource type="Gradient" id="Gradient_forest"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.11, 0.22, 0.14, 1, 0.16, 0.30, 0.18, 1, 0.21, 0.36, 0.22, 1)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_block_a"]
-size = Vector2(260, 460)
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_forest"]
+width = 512
+height = 512
+seamless = true
+color_ramp = SubResource("Gradient_forest")
+noise = SubResource("FastNoiseLite_forest")
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_block_b"]
-size = Vector2(230, 220)
+[sub_resource type="Gradient" id="Gradient_fog"]
+offsets = PackedFloat32Array(0, 0.32, 0.62, 1)
+colors = PackedColorArray(0.03, 0.08, 0.06, 0, 0.03, 0.08, 0.06, 0.06, 0.03, 0.08, 0.06, 0.72, 0.02, 0.06, 0.05, 0.92)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_block_c"]
-size = Vector2(240, 640)
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_fog"]
+gradient = SubResource("Gradient_fog")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.95, 0.5)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_block_d"]
-size = Vector2(440, 240)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gate_block"]
+size = Vector2(140, 36)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_block_e"]
-size = Vector2(260, 300)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gate_warn"]
+size = Vector2(140, 96)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hint"]
+radius = 90.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gate_pill"]
+bg_color = Color(0.24, 0.13, 0.07, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.92, 0.74, 0.36, 0.90)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud"]
-bg_color = Color(0.06, 0.16, 0.22, 0.88)
+bg_color = Color(0.06, 0.16, 0.22, 0.90)
 border_width_bottom = 2
-border_color = Color(0.85, 0.71, 0.29, 0.75)
+border_color = Color(0.85, 0.71, 0.29, 0.78)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_popup"]
-bg_color = Color(0.08, 0.2, 0.27, 0.96)
+bg_color = Color(0.08, 0.19, 0.25, 0.97)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
@@ -48,358 +77,336 @@ corner_radius_bottom_right = 14
 corner_radius_bottom_left = 14
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_feedback"]
-bg_color = Color(0.05, 0.13, 0.18, 0.88)
+bg_color = Color(0.05, 0.13, 0.18, 0.90)
 border_width_top = 2
-border_color = Color(0.45, 0.75, 0.72, 0.6)
+border_color = Color(0.45, 0.75, 0.72, 0.65)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_banner"]
+bg_color = Color(0.06, 0.17, 0.21, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.92, 0.80, 0.42, 0.90)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [node name="Level2LabirinHutan" type="Node2D"]
 script = ExtResource("1_script")
 
-[node name="ForestBackground" type="Node2D" parent="."]
+[node name="MapLayers" type="Node2D" parent="."]
+z_index = -10
 
-[node name="ForestBase" type="ColorRect" parent="ForestBackground"]
-offset_right = 2880.0
-offset_bottom = 1920.0
+[node name="ForestBaseTexture" type="TextureRect" parent="MapLayers"]
+offset_right = 6720.0
+offset_bottom = 5670.0
 mouse_filter = 2
-color = Color(0.09, 0.23, 0.14, 1)
+texture = SubResource("NoiseTexture2D_forest")
+stretch_mode = 1
 
-[node name="TrailStart" type="ColorRect" parent="ForestBackground"]
-offset_left = 120.0
-offset_top = 860.0
-offset_right = 900.0
-offset_bottom = 1040.0
+[node name="CustomMapSlot" type="TextureRect" parent="MapLayers"]
+offset_right = 6720.0
+offset_bottom = 5670.0
 mouse_filter = 2
-color = Color(0.42, 0.35, 0.25, 1)
+expand_mode = 1
+stretch_mode = 6
 
-[node name="TrailToCave1" type="ColorRect" parent="ForestBackground"]
-offset_left = 540.0
-offset_top = 180.0
-offset_right = 700.0
-offset_bottom = 920.0
-mouse_filter = 2
-color = Color(0.42, 0.35, 0.25, 1)
+[node name="ForestMapVisuals" type="Node2D" parent="MapLayers"]
+script = ExtResource("9_forest_visuals")
 
-[node name="TrailToCave2" type="ColorRect" parent="ForestBackground"]
-offset_left = 140.0
-offset_top = 180.0
-offset_right = 700.0
-offset_bottom = 330.0
-mouse_filter = 2
-color = Color(0.42, 0.35, 0.25, 1)
-
-[node name="TrailHubSouth" type="ColorRect" parent="ForestBackground"]
-offset_left = 640.0
-offset_top = 1000.0
-offset_right = 800.0
-offset_bottom = 1720.0
-mouse_filter = 2
-color = Color(0.4, 0.34, 0.24, 1)
-
-[node name="TrailMidEast" type="ColorRect" parent="ForestBackground"]
-offset_left = 760.0
-offset_top = 1390.0
-offset_right = 1840.0
-offset_bottom = 1560.0
-mouse_filter = 2
-color = Color(0.42, 0.35, 0.25, 1)
-
-[node name="TrailNorthTrap" type="ColorRect" parent="ForestBackground"]
-offset_left = 1090.0
-offset_top = 180.0
-offset_right = 1260.0
-offset_bottom = 1440.0
-mouse_filter = 2
-color = Color(0.4, 0.34, 0.24, 1)
-
-[node name="TrailEastBridge" type="ColorRect" parent="ForestBackground"]
-offset_left = 1480.0
-offset_top = 540.0
-offset_right = 1650.0
-offset_bottom = 1720.0
-mouse_filter = 2
-color = Color(0.42, 0.35, 0.25, 1)
-
-[node name="TrailUpperEast" type="ColorRect" parent="ForestBackground"]
-offset_left = 1480.0
-offset_top = 540.0
-offset_right = 2460.0
-offset_bottom = 700.0
-mouse_filter = 2
-color = Color(0.42, 0.35, 0.25, 1)
-
-[node name="TrailDeadNorthEast" type="ColorRect" parent="ForestBackground"]
-offset_left = 2290.0
-offset_top = 160.0
-offset_right = 2460.0
-offset_bottom = 580.0
-mouse_filter = 2
-color = Color(0.4, 0.34, 0.24, 1)
-
-[node name="TrailFinalSouth" type="ColorRect" parent="ForestBackground"]
-offset_left = 2160.0
-offset_top = 660.0
-offset_right = 2320.0
-offset_bottom = 1600.0
-mouse_filter = 2
-color = Color(0.42, 0.35, 0.25, 1)
-
-[node name="TrailDeadEast" type="ColorRect" parent="ForestBackground"]
-offset_left = 2280.0
-offset_top = 880.0
-offset_right = 2720.0
-offset_bottom = 1040.0
-mouse_filter = 2
-color = Color(0.4, 0.34, 0.24, 1)
-
-[node name="TrailRiverExit" type="ColorRect" parent="ForestBackground"]
-offset_left = 2200.0
-offset_top = 1440.0
-offset_right = 2720.0
-offset_bottom = 1600.0
-mouse_filter = 2
-color = Color(0.42, 0.35, 0.25, 1)
-
-[node name="RiverEdgeWater" type="ColorRect" parent="ForestBackground"]
-offset_left = 2700.0
-offset_top = 1320.0
-offset_right = 2860.0
-offset_bottom = 1760.0
-mouse_filter = 2
-color = Color(0.18, 0.58, 0.74, 1)
-
-[node name="TreeWallA" type="ColorRect" parent="ForestBackground"]
-offset_left = 240.0
-offset_top = 380.0
-offset_right = 500.0
-offset_bottom = 840.0
-mouse_filter = 2
-color = Color(0.06, 0.16, 0.09, 1)
-
-[node name="TreeWallB" type="ColorRect" parent="ForestBackground"]
-offset_left = 830.0
-offset_top = 1090.0
-offset_right = 1060.0
-offset_bottom = 1310.0
-mouse_filter = 2
-color = Color(0.06, 0.16, 0.09, 1)
-
-[node name="TreeWallC" type="ColorRect" parent="ForestBackground"]
-offset_left = 1720.0
-offset_top = 750.0
-offset_right = 1960.0
-offset_bottom = 1390.0
-mouse_filter = 2
-color = Color(0.06, 0.16, 0.09, 1)
-
-[node name="TreeWallD" type="ColorRect" parent="ForestBackground"]
-offset_left = 1710.0
-offset_top = 180.0
-offset_right = 2150.0
-offset_bottom = 420.0
-mouse_filter = 2
-color = Color(0.06, 0.16, 0.09, 1)
-
-[node name="TreeWallE" type="ColorRect" parent="ForestBackground"]
-offset_left = 2480.0
-offset_top = 1080.0
-offset_right = 2740.0
-offset_bottom = 1380.0
-mouse_filter = 2
-color = Color(0.06, 0.16, 0.09, 1)
-
-[node name="MossClues" type="Node2D" parent="ForestBackground"]
-
-[node name="Moss1" type="Sprite2D" parent="ForestBackground/MossClues"]
-position = Vector2(770, 1260)
-scale = Vector2(0.85, 0.85)
-texture = ExtResource("8_moss_tex")
-
-[node name="Moss2" type="Sprite2D" parent="ForestBackground/MossClues"]
-position = Vector2(1010, 1480)
-scale = Vector2(0.85, 0.85)
-texture = ExtResource("8_moss_tex")
-
-[node name="Moss3" type="Sprite2D" parent="ForestBackground/MossClues"]
-position = Vector2(1560, 960)
-scale = Vector2(0.85, 0.85)
-texture = ExtResource("8_moss_tex")
-
-[node name="Moss4" type="Sprite2D" parent="ForestBackground/MossClues"]
-position = Vector2(1860, 620)
-scale = Vector2(0.85, 0.85)
-texture = ExtResource("8_moss_tex")
-
-[node name="Moss5" type="Sprite2D" parent="ForestBackground/MossClues"]
-position = Vector2(2240, 1180)
-scale = Vector2(0.85, 0.85)
-texture = ExtResource("8_moss_tex")
+[node name="ForestFireflies" type="CPUParticles2D" parent="."]
+z_index = 16
+position = Vector2(3360, 2835)
+amount = 65
+lifetime = 7.0
+preprocess = 3.0
+emission_shape = 3
+emission_rect_extents = Vector2(3200, 2700)
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 8.0
+initial_velocity_max = 22.0
+scale_amount_min = 3.0
+scale_amount_max = 6.5
+color = Color(0.92, 0.98, 0.56, 0.72)
 
 [node name="Walls" type="StaticBody2D" parent="."]
 
-[node name="WallTop" type="CollisionShape2D" parent="Walls"]
-position = Vector2(1440, 20)
-shape = SubResource("RectangleShape2D_wall_h")
+[node name="SouthGateLock" type="Node2D" parent="."]
+position = Vector2(1540, 1820)
 
-[node name="WallBottom" type="CollisionShape2D" parent="Walls"]
-position = Vector2(1440, 1900)
-shape = SubResource("RectangleShape2D_wall_h")
+[node name="RootBarrierVisual" type="Polygon2D" parent="SouthGateLock"]
+color = Color(0.32, 0.21, 0.12, 1)
+polygon = PackedVector2Array(-72, -16, -24, -24, 24, -14, 72, -22, 72, 18, 20, 24, -28, 14, -72, 22)
 
-[node name="WallLeft" type="CollisionShape2D" parent="Walls"]
-position = Vector2(20, 960)
-shape = SubResource("RectangleShape2D_wall_v")
+[node name="GateVisual" type="PanelContainer" parent="SouthGateLock"]
+offset_left = -78.0
+offset_top = -18.0
+offset_right = 78.0
+offset_bottom = 18.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gate_pill")
 
-[node name="WallRight" type="CollisionShape2D" parent="Walls"]
-position = Vector2(2860, 960)
-shape = SubResource("RectangleShape2D_wall_v")
+[node name="Label" type="Label" parent="SouthGateLock/GateVisual"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.62, 1)
+theme_override_font_sizes/font_size = 12
+text = "Gerbang Akar"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="TreeWallACol" type="CollisionShape2D" parent="Walls"]
-position = Vector2(370, 610)
-shape = SubResource("RectangleShape2D_block_a")
+[node name="GateBody" type="StaticBody2D" parent="SouthGateLock"]
 
-[node name="TreeWallBCol" type="CollisionShape2D" parent="Walls"]
-position = Vector2(945, 1200)
-shape = SubResource("RectangleShape2D_block_b")
+[node name="GateCollider" type="CollisionShape2D" parent="SouthGateLock/GateBody"]
+shape = SubResource("RectangleShape2D_gate_block")
 
-[node name="TreeWallCCol" type="CollisionShape2D" parent="Walls"]
-position = Vector2(1840, 1070)
-shape = SubResource("RectangleShape2D_block_c")
+[node name="GateWarningArea" type="Area2D" parent="SouthGateLock"]
+position = Vector2(0, -36)
 
-[node name="TreeWallDCol" type="CollisionShape2D" parent="Walls"]
-position = Vector2(1930, 300)
-shape = SubResource("RectangleShape2D_block_d")
+[node name="Col" type="CollisionShape2D" parent="SouthGateLock/GateWarningArea"]
+shape = SubResource("RectangleShape2D_gate_warn")
 
-[node name="TreeWallECol" type="CollisionShape2D" parent="Walls"]
-position = Vector2(2610, 1230)
-shape = SubResource("RectangleShape2D_block_e")
+[node name="HintZones" type="Node2D" parent="."]
 
-[node name="Checkpoints" type="Node2D" parent="."]
+[node name="HintIntersection1" type="Area2D" parent="HintZones"]
+position = Vector2(1540, 2450)
 
-[node name="CaveZone" parent="Checkpoints" instance=ExtResource("3_zone")]
-position = Vector2(220, 250)
+[node name="Col" type="CollisionShape2D" parent="HintZones/HintIntersection1"]
+shape = SubResource("CircleShape2D_hint")
+
+[node name="HintIntersection2" type="Area2D" parent="HintZones"]
+position = Vector2(4270, 2940)
+
+[node name="Col" type="CollisionShape2D" parent="HintZones/HintIntersection2"]
+shape = SubResource("CircleShape2D_hint")
+
+[node name="HintIntersection3" type="Area2D" parent="HintZones"]
+position = Vector2(2870, 4340)
+
+[node name="Col" type="CollisionShape2D" parent="HintZones/HintIntersection3"]
+shape = SubResource("CircleShape2D_hint")
+
+[node name="WorldYSort" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Checkpoints" type="Node2D" parent="WorldYSort"]
+y_sort_enabled = true
+
+[node name="CaveZone" parent="WorldYSort/Checkpoints" instance=ExtResource("3_zone")]
+position = Vector2(1120, 980)
 zone_id = "lv2_cave"
-zone_label = "Gua Hutan"
-neutral_label = "Gua ?"
+zone_label = "Gua Pertapaan"
+completed_label = "Gua Pertapaan ✓"
+neutral_label = "Gua Pertapaan"
+hide_label_until_triggered = false
 zone_type = "cave"
-feedback_message = "Bisikan (wangsit) mengarahkan Kadita menuju Laut Selatan! Ikon Kompas kini aktif di kanan bawah."
+custom_icon = ExtResource("5_cave_tex")
+feedback_message = "Bisikan gaib mengarahkan Kadita menuju Laut Selatan! Kompas aktif."
 
-[node name="CaveIconOverride" type="Sprite2D" parent="Checkpoints/CaveZone"]
-texture = ExtResource("5_cave_tex")
-
-[node name="Branch1Moss" parent="Checkpoints" instance=ExtResource("3_zone")]
-position = Vector2(1180, 1475)
+[node name="Branch1Correct" parent="WorldYSort/Checkpoints" instance=ExtResource("3_zone")]
+position = Vector2(2380, 2870)
 zone_id = "lv2_branch_1"
-zone_label = "Jalur Berlumut"
-neutral_label = "?"
+zone_label = "Persimpangan 1"
+completed_label = "Jalur Benar ✓"
 zone_type = "correct_branch"
 requires_cave = true
-feedback_message = "Batu berlumut menandakan kelembapan udara dan mendekati aliran air!"
+feedback_message = "Tepat! Pintu masuk berbatu lumut membawa kamu ke lengkungan jalur utama."
 
-[node name="Branch2Compass" parent="Checkpoints" instance=ExtResource("3_zone")]
-position = Vector2(1960, 620)
+[node name="Branch2Correct" parent="WorldYSort/Checkpoints" instance=ExtResource("3_zone")]
+position = Vector2(3850, 3780)
 zone_id = "lv2_branch_2"
-zone_label = "Jalur Menuju Selatan"
-neutral_label = "?"
+zone_label = "Persimpangan 2"
+completed_label = "Jalur Benar ✓"
 zone_type = "correct_branch"
 requires_cave = true
-feedback_message = "Kompas dan batu berlumut membawamu ke jalur yang tepat!"
+feedback_message = "Bagus! Jalur Selatan berbatu lumut menghindari jalan buntu di timur."
 
-[node name="Branch3River" parent="Checkpoints" instance=ExtResource("3_zone")]
-position = Vector2(2620, 1520)
+[node name="Branch3River" parent="WorldYSort/Checkpoints" instance=ExtResource("3_zone")]
+position = Vector2(1085, 5040)
 zone_id = "lv2_branch_3"
 zone_label = "Tepi Sungai"
-neutral_label = "?"
+completed_label = "Tepi Sungai ✓"
 zone_type = "correct_branch"
 requires_cave = true
-feedback_message = "Kamu berhasil menembus labirin hutan dan menemukan aliran sungai!"
+feedback_message = "Kamu berhasil keluar dari labirin hutan dan tiba di aliran Sungai!"
 
-[node name="DeadEnd1" parent="Checkpoints" instance=ExtResource("3_zone")]
-position = Vector2(720, 1660)
+[node name="PreDeadEnd1" parent="WorldYSort/Checkpoints" instance=ExtResource("3_zone")]
+position = Vector2(3990, 420)
+zone_id = "lv2_pre_dead_1"
+zone_type = "dead_end"
+requires_cave = false
+show_icon = false
+return_position = Vector2(3080, 770)
+
+[node name="PreDeadEnd2" parent="WorldYSort/Checkpoints" instance=ExtResource("3_zone")]
+position = Vector2(3150, 1540)
+zone_id = "lv2_pre_dead_2"
+zone_type = "dead_end"
+requires_cave = false
+show_icon = false
+return_position = Vector2(2520, 1190)
+
+[node name="PreDeadEnd3" parent="WorldYSort/Checkpoints" instance=ExtResource("3_zone")]
+position = Vector2(840, 210)
+zone_id = "lv2_pre_dead_3"
+zone_type = "dead_end"
+requires_cave = false
+show_icon = false
+return_position = Vector2(1540, 700)
+
+[node name="DeadEnd1MidLeft" parent="WorldYSort/Checkpoints" instance=ExtResource("3_zone")]
+position = Vector2(560, 3430)
 zone_id = "lv2_dead_1"
-zone_label = "Jalan Buntu"
-neutral_label = "?"
 zone_type = "dead_end"
 requires_cave = true
-feedback_message = "Semak rapat dan tanah kering — ini jalan buntu! Perhatikan batu berlumut di persimpangan."
-return_position = Vector2(720, 1020)
+show_icon = false
+return_position = Vector2(1540, 2450)
 
-[node name="DeadEnd2" parent="Checkpoints" instance=ExtResource("3_zone")]
-position = Vector2(1175, 240)
+[node name="DeadEnd2FarRight" parent="WorldYSort/Checkpoints" instance=ExtResource("3_zone")]
+position = Vector2(6230, 3360)
 zone_id = "lv2_dead_2"
-zone_label = "Jalan Buntu"
-neutral_label = "?"
 zone_type = "dead_end"
 requires_cave = true
-feedback_message = "Arah Utara menjauh dari Laut Selatan dan buntu. Kembali ke persimpangan!"
-return_position = Vector2(1175, 1340)
+show_icon = false
+return_position = Vector2(4270, 2940)
 
-[node name="DeadEnd3" parent="Checkpoints" instance=ExtResource("3_zone")]
-position = Vector2(1565, 1680)
+[node name="DeadEnd3BottomRight" parent="WorldYSort/Checkpoints" instance=ExtResource("3_zone")]
+position = Vector2(4760, 3990)
 zone_id = "lv2_dead_3"
-zone_label = "Jalan Buntu"
-neutral_label = "?"
 zone_type = "dead_end"
 requires_cave = true
-feedback_message = "Jurang hutan buntu! Ikuti jejak batu berlumut ke arah lain."
-return_position = Vector2(1565, 1460)
+show_icon = false
+return_position = Vector2(2870, 4340)
 
-[node name="DeadEnd4" parent="Checkpoints" instance=ExtResource("3_zone")]
-position = Vector2(2375, 220)
+[node name="DeadEnd4NorthArch" parent="WorldYSort/Checkpoints" instance=ExtResource("3_zone")]
+position = Vector2(4340, 1330)
 zone_id = "lv2_dead_4"
-zone_label = "Jalan Buntu"
-neutral_label = "?"
 zone_type = "dead_end"
 requires_cave = true
-feedback_message = "Jalur Utara tertutup pepohonan lebat. Gunakan Kompas menuju Selatan!"
-return_position = Vector2(2240, 620)
+show_icon = false
+return_position = Vector2(3780, 1890)
 
-[node name="DeadEnd5" parent="Checkpoints" instance=ExtResource("3_zone")]
-position = Vector2(2660, 960)
+[node name="DeadEnd5MidWest" parent="WorldYSort/Checkpoints" instance=ExtResource("3_zone")]
+position = Vector2(2030, 3640)
 zone_id = "lv2_dead_5"
-zone_label = "Jalan Buntu"
-neutral_label = "?"
 zone_type = "dead_end"
 requires_cave = true
-feedback_message = "Tebing kering menghalangi jalan. Coba telusuri jalur ke arah Selatan!"
-return_position = Vector2(2240, 960)
+show_icon = false
+return_position = Vector2(2870, 3640)
 
-[node name="Hazards" type="Node2D" parent="."]
+[node name="Hazards" type="Node2D" parent="WorldYSort"]
+y_sort_enabled = true
 
-[node name="DaunJelatang1" parent="Hazards" instance=ExtResource("4_hazard")]
-position = Vector2(620, 560)
-warning_message = "Awas Daun Jelatang (-10)! Bulu halusnya bisa membuat kulit gatal dan perih."
+[node name="ZigZag1" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard")]
+position = Vector2(3048, 600)
+hazard_type = "daun_jelatang"
 
-[node name="PohonRengas1" parent="Hazards" instance=ExtResource("4_hazard")]
-position = Vector2(400, 255)
-warning_message = "Awas Pohon Rengas (-10)! Getahnya beracun dan dapat menyebabkan iritasi kulit."
+[node name="ZigZag2" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard")]
+position = Vector2(2840, 948)
+hazard_type = "pohon_rengas"
 
-[node name="SulurRotan1" parent="Hazards" instance=ExtResource("4_hazard")]
-position = Vector2(720, 1290)
-warning_message = "Awas Sulur Rotan Berduri (-10)! Duri tajamnya berbahaya jika tersentuh."
+[node name="ZigZag3" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard")]
+position = Vector2(2260, 1222)
+hazard_type = "sulur_rotan"
 
-[node name="DaunJelatang2" parent="Hazards" instance=ExtResource("4_hazard")]
-position = Vector2(1380, 1475)
-warning_message = "Awas Daun Jelatang (-10)! Perhatikan jalur agar tidak tersenggol."
+[node name="ZigZag4" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard")]
+position = Vector2(1740, 668)
+hazard_type = "daun_jelatang"
 
-[node name="PohonRengas2" parent="Hazards" instance=ExtResource("4_hazard")]
-position = Vector2(1565, 1080)
-warning_message = "Awas Pohon Rengas (-10)! Jangan menyentuh getahnya."
+[node name="ZigZag5" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard")]
+position = Vector2(1572, 2060)
+hazard_type = "pohon_rengas"
 
-[node name="SulurRotan2" parent="Hazards" instance=ExtResource("4_hazard")]
-position = Vector2(1740, 620)
-warning_message = "Awas Sulur Rotan Berduri (-10) di tikungan hutan!"
+[node name="ZigZag6" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard")]
+position = Vector2(1508, 2240)
+hazard_type = "sulur_rotan"
 
-[node name="DaunJelatang3" parent="Hazards" instance=ExtResource("4_hazard")]
-position = Vector2(2240, 1080)
-warning_message = "Awas Daun Jelatang (-10) di tepi jalur sempit!"
+[node name="ZigZag7" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard")]
+position = Vector2(2140, 2418)
+hazard_type = "daun_jelatang"
 
-[node name="SulurRotan3" parent="Hazards" instance=ExtResource("4_hazard")]
-position = Vector2(2420, 1520)
-warning_message = "Awas Sulur Rotan Berduri (-10) menjelang tepi sungai!"
+[node name="ZigZag8" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard")]
+position = Vector2(2768, 2480)
+hazard_type = "pohon_rengas"
 
-[node name="Player" parent="." instance=ExtResource("2_player")]
-position = Vector2(220, 950)
+[node name="ZigZag9" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard")]
+position = Vector2(3060, 2068)
+hazard_type = "sulur_rotan"
+
+[node name="ZigZag10" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard")]
+position = Vector2(3540, 1922)
+hazard_type = "daun_jelatang"
+
+[node name="ZigZag11" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard")]
+position = Vector2(4040, 1858)
+hazard_type = "pohon_rengas"
+
+[node name="ZigZag12" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard")]
+position = Vector2(4302, 2320)
+hazard_type = "sulur_rotan"
+
+[node name="ZigZag13" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard")]
+position = Vector2(4238, 2600)
+hazard_type = "daun_jelatang"
+
+[node name="ZigZag14" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard")]
+position = Vector2(3818, 3500)
+hazard_type = "pohon_rengas"
+
+[node name="ZigZag15" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard")]
+position = Vector2(3520, 3882)
+hazard_type = "sulur_rotan"
+
+[node name="ZigZag16" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard")]
+position = Vector2(3100, 3608)
+hazard_type = "daun_jelatang"
+
+[node name="ZigZag17" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard")]
+position = Vector2(2902, 4000)
+hazard_type = "pohon_rengas"
+
+[node name="ZigZag18" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard")]
+position = Vector2(2040, 5008)
+hazard_type = "sulur_rotan"
+
+[node name="ZigZag19" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard")]
+position = Vector2(1660, 5072)
+hazard_type = "daun_jelatang"
+
+[node name="ZigZagDecoy1" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard")]
+position = Vector2(808, 2940)
+hazard_type = "sulur_rotan"
+
+[node name="ZigZagDecoy2" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard")]
+position = Vector2(4860, 2908)
+hazard_type = "pohon_rengas"
+
+[node name="ZigZagDecoy3" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard")]
+position = Vector2(4220, 4518)
+hazard_type = "daun_jelatang"
+
+[node name="Player" parent="WorldYSort" instance=ExtResource("2_player")]
+position = Vector2(3080, 385)
+
+[node name="FogOfWarLayer" type="CanvasLayer" parent="."]
+layer = 8
+
+[node name="FogOverlay" type="TextureRect" parent="FogOfWarLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_fog")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="HUD" type="CanvasLayer" parent="."]
+layer = 10
 
 [node name="TopBar" type="PanelContainer" parent="HUD"]
 anchors_preset = 10
@@ -435,14 +442,43 @@ text = "Skor: 0"
 vertical_alignment = 1
 
 [node name="HintButton" type="Button" parent="HUD/TopBar/TopBarMargin/TopBarHBox"]
-custom_minimum_size = Vector2(110, 34)
+custom_minimum_size = Vector2(120, 34)
 layout_mode = 2
-text = "Petunjuk"
+text = "Buku Petunjuk"
 
 [node name="PauseButton" type="Button" parent="HUD/TopBar/TopBarMargin/TopBarHBox"]
 custom_minimum_size = Vector2(90, 34)
 layout_mode = 2
 text = "Jeda"
+
+[node name="HintBannerWrap" type="CenterContainer" parent="HUD"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 66.0
+offset_bottom = 114.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="HintBanner" type="PanelContainer" parent="HUD/HintBannerWrap"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_banner")
+
+[node name="Margin" type="MarginContainer" parent="HUD/HintBannerWrap/HintBanner"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 8
+
+[node name="BannerLabel" type="Label" parent="HUD/HintBannerWrap/HintBanner/Margin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_font_sizes/font_size = 15
+text = "Petunjuk 1 baris."
+horizontal_alignment = 1
 
 [node name="CompassBox" type="PanelContainer" parent="HUD"]
 visible = false
@@ -451,19 +487,38 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -132.0
-offset_top = -172.0
+offset_left = -152.0
+offset_top = -204.0
 offset_right = -20.0
 offset_bottom = -60.0
 grow_horizontal = 0
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_popup")
 
-[node name="CompassTexture" type="TextureRect" parent="HUD/CompassBox"]
+[node name="Margin" type="MarginContainer" parent="HUD/CompassBox"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="HUD/CompassBox/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="CompassTexture" type="TextureRect" parent="HUD/CompassBox/Margin/VBox"]
+custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 texture = ExtResource("6_compass_tex")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="SouthBadge" type="Label" parent="HUD/CompassBox/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.44, 1)
+theme_override_font_sizes/font_size = 13
+text = "S (Selatan) ↓"
+horizontal_alignment = 1
 
 [node name="FeedbackBar" type="PanelContainer" parent="HUD"]
 anchors_preset = 12
@@ -485,56 +540,9 @@ theme_override_constants/margin_bottom = 8
 [node name="FeedbackLabel" type="Label" parent="HUD/FeedbackBar/FeedbackMargin"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 15
-text = "Kamu tersesat di hutan! Cari Gua terlebih dahulu untuk membuka Kompas."
+text = "Hutan berkabut! Jelajahi jalur utara-barat untuk menemukan Gua Pertapaan dulu."
 horizontal_alignment = 1
 vertical_alignment = 1
-
-[node name="IntroCenter" type="CenterContainer" parent="HUD"]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="IntroPanel" type="PanelContainer" parent="HUD/IntroCenter"]
-custom_minimum_size = Vector2(580, 0)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_popup")
-
-[node name="Margin" type="MarginContainer" parent="HUD/IntroCenter/IntroPanel"]
-layout_mode = 2
-theme_override_constants/margin_left = 30
-theme_override_constants/margin_top = 26
-theme_override_constants/margin_right = 30
-theme_override_constants/margin_bottom = 26
-
-[node name="VBox" type="VBoxContainer" parent="HUD/IntroCenter/IntroPanel/Margin"]
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="Title" type="Label" parent="HUD/IntroCenter/IntroPanel/Margin/VBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.97, 0.87, 0.54, 1)
-theme_override_font_sizes/font_size = 26
-text = "LEVEL 2 — LABIRIN TENGAH HUTAN"
-horizontal_alignment = 1
-
-[node name="Desc" type="Label" parent="HUD/IntroCenter/IntroPanel/Margin/VBox"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 16
-text = "Meninggalkan istana, Kadita berjalan jauh hingga tersesat di tengah hutan lebat.
-
-1. Jelajahi hutan dan temukan Gua untuk membuka Kompas (U/T/S/B).
-2. Amati batu berlumut dan arah kompas di setiap persimpangan (waspadai jalan buntu dan tumbuhan liar berbahaya)!"
-horizontal_alignment = 1
-autowrap_mode = 3
-
-[node name="StartButton" type="Button" parent="HUD/IntroCenter/IntroPanel/Margin/VBox"]
-custom_minimum_size = Vector2(190, 44)
-layout_mode = 2
-size_flags_horizontal = 4
-text = "Mulai Level 2"
 
 [node name="AchievementCenter" type="CenterContainer" parent="HUD"]
 anchors_preset = 15
@@ -571,7 +579,7 @@ horizontal_alignment = 1
 [node name="Body" type="Label" parent="HUD/AchievementCenter/AchievementPanel/Margin/VBox"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
-text = "Selamat! Kamu membuka Bagian 2: Hutan & Gua (pengembaraan hutan, bertapa di gua & bisikan, bertemu sungai) di menu Koleksi Cerita."
+text = "Selamat! Kamu membuka \"Tujuh Hari Tujuh Malam ke Selatan\" (Legenda Putri Kadita Bagian 2/3) di menu Koleksi Cerita."
 horizontal_alignment = 1
 autowrap_mode = 3
 
@@ -581,9 +589,9 @@ theme_override_constants/separation = 16
 alignment = 1
 
 [node name="ReadStoryButton" type="Button" parent="HUD/AchievementCenter/AchievementPanel/Margin/VBox/Buttons"]
-custom_minimum_size = Vector2(160, 42)
+custom_minimum_size = Vector2(210, 42)
 layout_mode = 2
-text = "Baca Cerita"
+text = "Putar Motion Komik (5 Panel)"
 
 [node name="NextButton" type="Button" parent="HUD/AchievementCenter/AchievementPanel/Margin/VBox/Buttons"]
 custom_minimum_size = Vector2(160, 42)
@@ -646,6 +654,10 @@ text = "Peta Level"
 
 [node name="GameplayOverlay" parent="." instance=ExtResource("7_overlay_scene")]
 level_hint_text = "LEVEL 2 — LABIRIN TENGAH HUTAN:
-1. Cari Gua terlebih dahulu (di sisi barat laut hutan) untuk membuka Kompas (U/T/S/B).
-2. Di setiap persimpangan, amati batu berlumut (tanda dekat air) dan arah Kompas menuju Laut Selatan.
-3. Hindari Daun Jelatang, Pohon Rengas, dan Sulur Rotan Berduri."
+1. Fase 1: Jelajahi hutan berkabut ke arah Barat dan temukan Gua Pertapaan (+25) di area lingkaran agar kabut hilang, Kompas aktif, dan Gerbang Akar terbuka.
+2. Fase 2: Di setiap persimpangan, pilih jalur berbatu lumut ke arah Selatan menuju Sungai di pojok kiri bawah.
+3. Hati-hati bermanuver zig-zag melewati Daun Jelatang, Pohon Rengas, dan Sulur Rotan Berduri (-10) serta hindari jalan buntu (-15)."
+
+[node name="MotionComicPlayer" parent="." instance=ExtResource("8_motion_comic")]
+
+[node name="OnboardingHUD" parent="." instance=ExtResource("10_onboarding")]

@@ -1,29 +1,30 @@
 extends Node2D
-## Level 1: Taman Istana (Upgrade Penuh sesuai Naskah Detail Level 1 & Motion Komik).
+## Level 1: Taman Istana (Upgrade Penuh: OnboardingHUD, 10 Tanaman Acak, Semak Berduri Berdenyut, Atmosfer).
 ## Fitur:
-## - Motion Komik Pembukaan Level 1 (efek slow pan lembut)
-## - Alur Interaksi 3 Tahap (Mendekat -> Kartu Petunjuk Pilih/Batal -> Kartu Edukasi Hijau/Oranye)
-## - Teks melayang (+25 / -15 / -10), efek kilau, camera shake, dan blink rintangan
-## - Aset PNG HD untuk Putri Kadita, 7 tanaman, dan Semak Berduri.
+## - Motion Komik Pembukaan Level 1 & Kepingan Cerita 1/3 (6 Panel)
+## - OnboardingHUD: Kotak Misi Aktif + Tooltip Kontrol (auto-hide) + penanda cincin lembut di tanaman terdekat
+## - 10 tanaman (4 herbal kulit + 6 pengecoh) yang posisi petaknya diacak tiap kali mulai/ulang level
+## - Alur Interaksi 3 Tahap + teks melayang (+25 / -15 / -10) + semak berduri berdenyut.
 
 var active_plant: PlantSpot = null
 var pending_level_complete: bool = false
 var current_comic_mode: String = ""
+var has_interacted_once: bool = false
 
 @onready var player: Player = $WorldYSort/Player
 @onready var plants_container: Node2D = $WorldYSort/Plants
 @onready var hazards_container: Node2D = $WorldYSort/Hazards
+@onready var first_plant_beacon: Polygon2D = $WorldYSort/FirstPlantBeacon
 @onready var gameplay_overlay: GameplayOverlay = $GameplayOverlay
 @onready var motion_comic: MotionComicPlayer = $MotionComicPlayer
+@onready var onboarding_hud: OnboardingHUD = $OnboardingHUD
 
-# Node HUD
 @onready var mission_label: Label = $HUD/TopBar/TopBarMargin/TopBarHBox/MissionLabel
 @onready var score_label: Label = $HUD/TopBar/TopBarMargin/TopBarHBox/ScoreLabel
 @onready var hint_button: Button = $HUD/TopBar/TopBarMargin/TopBarHBox/HintButton
 @onready var pause_button: Button = $HUD/TopBar/TopBarMargin/TopBarHBox/PauseButton
 @onready var feedback_label: Label = $HUD/FeedbackBar/FeedbackMargin/FeedbackLabel
 
-# Tahap 2: Kartu Petunjuk Singkat (Pratinjau - belum ada poin/penalti)
 @onready var preview_card: PanelContainer = $HUD/PreviewCenter/PreviewCard
 @onready var preview_image: TextureRect = $HUD/PreviewCenter/PreviewCard/Margin/VBox/PreviewImage
 @onready var preview_title: Label = $HUD/PreviewCenter/PreviewCard/Margin/VBox/PreviewTitle
@@ -31,7 +32,6 @@ var current_comic_mode: String = ""
 @onready var choose_button: Button = $HUD/PreviewCenter/PreviewCard/Margin/VBox/Buttons/ChooseButton
 @onready var cancel_button: Button = $HUD/PreviewCenter/PreviewCard/Margin/VBox/Buttons/CancelButton
 
-# Tahap 3: Kartu Edukasi (Hijau jika Benar, Kuning/Oranye jika Salah)
 @onready var edu_card: PanelContainer = $HUD/EduCenter/EduCard
 @onready var edu_image: TextureRect = $HUD/EduCenter/EduCard/Margin/VBox/EduImage
 @onready var edu_badge: Label = $HUD/EduCenter/EduCard/Margin/VBox/EduBadge
@@ -39,7 +39,6 @@ var current_comic_mode: String = ""
 @onready var edu_body: Label = $HUD/EduCenter/EduCard/Margin/VBox/EduBody
 @onready var edu_close_button: Button = $HUD/EduCenter/EduCard/Margin/VBox/EduCloseButton
 
-# Achievement Kepingan Cerita 1/3 & Layar Selesai Level
 @onready var achievement_panel: PanelContainer = $HUD/AchievementCenter/AchievementPanel
 @onready var read_story_button: Button = $HUD/AchievementCenter/AchievementPanel/Margin/VBox/Buttons/ReadStoryButton
 @onready var achievement_next_button: Button = $HUD/AchievementCenter/AchievementPanel/Margin/VBox/Buttons/NextButton
@@ -55,14 +54,20 @@ func _ready() -> void:
 	ScoreManager.reset_level_score()
 	player.set_camera_limits(0, 0, 2560, 1600)
 
+	# Acak posisi 10 tanaman di 10 petak kebun setiap kali mulai/ulangi level.
+	_randomize_plant_positions()
+
 	player.can_move = false
 	preview_card.visible = false
 	edu_card.visible = false
 	achievement_panel.visible = false
 	finish_panel.visible = false
 
+	onboarding_hud.require_interact_to_hide_tooltip = true
+	onboarding_hud.set_controls_hint("Kontrol: WASD / Panah = Jalan\nE / Spasi / Klik = Periksa Tanaman")
+	_setup_first_plant_beacon()
+
 	motion_comic.comic_finished.connect(_on_comic_finished)
-	# Putar Motion Komik Pengantar Awal Level 1 (1 Panel slow pan ~3 detik) sebelum masuk peta taman.
 	current_comic_mode = "intro"
 	motion_comic.play_comic("LEVEL 1 — TAMAN ISTANA", GameManager.get_level1_intro_comic(), "Mulai Mencari Herbal")
 
@@ -85,7 +90,40 @@ func _ready() -> void:
 	finish_map_button.pressed.connect(_on_back_map_pressed)
 
 	_update_hud()
-	_show_feedback("Dekati tanaman di taman istana untuk melihat namanya, lalu tekan E atau Klik untuk memeriksa.", Color(0.9, 0.96, 0.98, 1))
+	_show_feedback("Dekati tanaman di petak kebun (lihat penanda cahaya emas), lalu tekan E atau Klik.", Color(0.9, 0.96, 0.98, 1))
+
+
+func _randomize_plant_positions() -> void:
+	var bed_coords: Array[Vector2] = []
+	bed_coords.append_array($MapLayers/GardenMapVisuals.PLANT_BEDS)
+	bed_coords.shuffle()
+
+	var plants: Array[PlantSpot] = []
+	for child in plants_container.get_children():
+		if child is PlantSpot:
+			plants.append(child)
+
+	for i in range(mini(plants.size(), bed_coords.size())):
+		plants[i].position = bed_coords[i]
+
+
+## Menaruh penanda cincin cahaya lembut pada tanaman terdekat dari spawn sampai interaksi pertama.
+func _setup_first_plant_beacon() -> void:
+	var nearest: PlantSpot = null
+	var best_dist: float = INF
+	for child in plants_container.get_children():
+		if child is PlantSpot:
+			var d: float = player.position.distance_to(child.position)
+			if d < best_dist:
+				best_dist = d
+				nearest = child
+
+	if nearest != null:
+		first_plant_beacon.position = nearest.position + Vector2(0, 26)
+		first_plant_beacon.visible = true
+		var pulse := create_tween().set_loops()
+		pulse.tween_property(first_plant_beacon, "scale", Vector2(1.22, 1.22), 0.7).set_trans(Tween.TRANS_SINE)
+		pulse.tween_property(first_plant_beacon, "scale", Vector2(0.94, 0.94), 0.7).set_trans(Tween.TRANS_SINE)
 
 
 func _is_any_modal_open() -> bool:
@@ -101,10 +139,14 @@ func _on_comic_finished() -> void:
 		finish_panel.visible = true
 
 
-## Tahap 2: Klik / E pada tanaman membuka Kartu Petunjuk Singkat (belum ada skor/penalti).
 func _on_plant_interacted(plant: PlantSpot) -> void:
 	if _is_any_modal_open():
 		return
+
+	if not has_interacted_once:
+		has_interacted_once = true
+		first_plant_beacon.visible = false
+		onboarding_hud.notify_first_interaction()
 
 	AudioManager.play_sfx("click")
 	active_plant = plant
@@ -124,7 +166,6 @@ func _on_cancel_button_pressed() -> void:
 	_show_feedback("Kartu ditutup tanpa mengurangi skor. Lanjutkan menjelajah taman.", Color(0.86, 0.92, 0.96, 1))
 
 
-## Tahap 3: Klik Pilih menerapkan skor (+25 atau -15) & membuka Kartu Edukasi Hijau/Oranye.
 func _on_choose_button_pressed() -> void:
 	if active_plant == null:
 		return
@@ -208,7 +249,6 @@ func _on_hazard_hit(warning_message: String, hit_position: Vector2 = Vector2.ZER
 	_spawn_floating_text(spawn_pos, "-10", Color(1.0, 0.38, 0.38, 1))
 
 
-## Memunculkan teks melayang (+25 / -15 / -10) yang naik dan memudar di dunia game.
 func _spawn_floating_text(world_pos: Vector2, text_value: String, color: Color) -> void:
 	var label := Label.new()
 	label.text = text_value
@@ -228,8 +268,13 @@ func _spawn_floating_text(world_pos: Vector2, text_value: String, color: Color) 
 
 
 func _update_hud() -> void:
-	mission_label.text = "Level 1: Taman Istana  |  Herbal: %d/%d" % [ScoreManager.get_claimed_count(), ScoreManager.MAX_CORRECT_POINTS]
+	var count: int = ScoreManager.get_claimed_count()
+	mission_label.text = "Level 1: Taman Istana  |  Herbal: %d/%d" % [count, ScoreManager.MAX_CORRECT_POINTS]
 	score_label.text = "Skor: %d" % ScoreManager.get_final_score()
+	onboarding_hud.set_mission(
+		"MISI TAMAN ISTANA (%d/%d)" % [count, ScoreManager.MAX_CORRECT_POINTS],
+		"Temukan 4 tanaman herbal kulit. Baca Kartu Petunjuk dulu, waspadai semak berduri!"
+	)
 
 
 func _show_feedback(message: String, text_color: Color) -> void:

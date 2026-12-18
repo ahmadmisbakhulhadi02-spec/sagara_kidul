@@ -12,6 +12,7 @@ class_name Player
 @export var walk_scale: Vector2 = Vector2(0.35, 0.35)
 
 var can_move: bool = true
+var speed_multiplier: float = 1.0
 var last_direction: String = "depan"
 var walk_anim_time: float = 0.0
 var is_blinking: bool = false
@@ -36,7 +37,7 @@ func _physics_process(delta: float) -> void:
 		return
 
 	var input_direction: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	velocity = input_direction * move_speed
+	velocity = input_direction * move_speed * speed_multiplier
 	move_and_slide()
 
 	if input_direction.length() > 0.05:
@@ -67,6 +68,10 @@ func _play_state(state_prefix: String, direction_name: String) -> void:
 
 func _reset_walk_visual(delta: float) -> void:
 	anim_sprite.position.y = lerpf(anim_sprite.position.y, base_sprite_pos.y, delta * 12.0)
+
+
+func set_speed_multiplier(mult: float) -> void:
+	speed_multiplier = clampf(mult, 0.35, 1.5)
 
 
 func set_camera_limits(left: int, top: int, right: int, bottom: int) -> void:

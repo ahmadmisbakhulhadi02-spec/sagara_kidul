@@ -1,26 +1,10 @@
-[gd_resource type="SpriteFrames" load_steps=22 format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://be5rfjpagkvib"]
 
-[ext_resource type="Texture2D" path="res://assets/characters/Kadita_normal_depan.png" id="1_idle_depan"]
-[ext_resource type="Texture2D" path="res://assets/characters/Kadita_normal_belakang.png" id="2_idle_belakang"]
-[ext_resource type="Texture2D" path="res://assets/characters/Kadita_normal_kiri.png" id="3_idle_kiri"]
-[ext_resource type="Texture2D" path="res://assets/characters/kadita_normal_kanan.png" id="4_idle_kanan"]
-[ext_resource type="Texture2D" path="res://assets/characters/Kadita_Walk_Spritesheet.png" id="5_walk_sheet"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_d0"]
-atlas = ExtResource("5_walk_sheet")
-region = Rect2(96, 0, 220, 304)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_d1"]
-atlas = ExtResource("5_walk_sheet")
-region = Rect2(375, 0, 220, 304)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_d2"]
-atlas = ExtResource("5_walk_sheet")
-region = Rect2(648, 0, 220, 304)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_d3"]
-atlas = ExtResource("5_walk_sheet")
-region = Rect2(931, 0, 220, 304)
+[ext_resource type="Texture2D" uid="uid://bftv4cmm4li2l" path="res://assets/characters/Kadita_normal_depan.png" id="1_idle_depan"]
+[ext_resource type="Texture2D" uid="uid://br2s8nswdc3aa" path="res://assets/characters/Kadita_normal_belakang.png" id="2_idle_belakang"]
+[ext_resource type="Texture2D" uid="uid://bfske24egxojh" path="res://assets/characters/Kadita_normal_kiri.png" id="3_idle_kiri"]
+[ext_resource type="Texture2D" uid="uid://cgsg2bvk4msde" path="res://assets/characters/kadita_normal_kanan.png" id="4_idle_kanan"]
+[ext_resource type="Texture2D" uid="uid://83w4cwnwot26" path="res://assets/characters/Kadita_Walk_Spritesheet.png" id="5_walk_sheet"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_b0"]
 atlas = ExtResource("5_walk_sheet")
@@ -38,21 +22,21 @@ region = Rect2(652, 312, 220, 308)
 atlas = ExtResource("5_walk_sheet")
 region = Rect2(928, 312, 220, 308)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_l0"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_d0"]
 atlas = ExtResource("5_walk_sheet")
-region = Rect2(105, 622, 220, 296)
+region = Rect2(96, 0, 220, 304)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_l1"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_d1"]
 atlas = ExtResource("5_walk_sheet")
-region = Rect2(388, 622, 220, 296)
+region = Rect2(375, 0, 220, 304)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_l2"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_d2"]
 atlas = ExtResource("5_walk_sheet")
-region = Rect2(666, 622, 220, 296)
+region = Rect2(648, 0, 220, 304)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_l3"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_d3"]
 atlas = ExtResource("5_walk_sheet")
-region = Rect2(937, 622, 220, 296)
+region = Rect2(931, 0, 220, 304)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r0"]
 atlas = ExtResource("5_walk_sheet")
@@ -70,56 +54,55 @@ region = Rect2(642, 920, 220, 304)
 atlas = ExtResource("5_walk_sheet")
 region = Rect2(930, 920, 220, 304)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_l0"]
+atlas = ExtResource("5_walk_sheet")
+region = Rect2(105, 622, 220, 296)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l1"]
+atlas = ExtResource("5_walk_sheet")
+region = Rect2(388, 622, 220, 296)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l2"]
+atlas = ExtResource("5_walk_sheet")
+region = Rect2(666, 622, 220, 296)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l3"]
+atlas = ExtResource("5_walk_sheet")
+region = Rect2(937, 622, 220, 296)
+
 [resource]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_idle_depan")
-}],
-"loop": true,
-"name": &"idle_depan",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
 "texture": ExtResource("2_idle_belakang")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_belakang",
 "speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("3_idle_kiri")
+"texture": ExtResource("1_idle_depan")
 }],
-"loop": true,
-"name": &"idle_kiri",
+"loop": 1,
+"name": &"idle_depan",
 "speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("4_idle_kanan")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_kanan",
 "speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_d0")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_d1")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_d2")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_d3")
+"texture": ExtResource("3_idle_kiri")
 }],
-"loop": true,
-"name": &"walk_depan",
-"speed": 8.0
+"loop": 1,
+"name": &"idle_kiri",
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -134,25 +117,25 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_b3")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk_belakang",
 "speed": 8.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_l0")
+"texture": SubResource("AtlasTexture_d0")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_l1")
+"texture": SubResource("AtlasTexture_d1")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_l2")
+"texture": SubResource("AtlasTexture_d2")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_l3")
+"texture": SubResource("AtlasTexture_d3")
 }],
-"loop": true,
-"name": &"walk_kiri",
+"loop": 1,
+"name": &"walk_depan",
 "speed": 8.0
 }, {
 "frames": [{
@@ -168,7 +151,24 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_r3")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk_kanan",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l3")
+}],
+"loop": 1,
+"name": &"walk_kiri",
 "speed": 8.0
 }]
