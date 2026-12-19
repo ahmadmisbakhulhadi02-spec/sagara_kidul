@@ -36,10 +36,8 @@ var gate_warning_cooldown: bool = false
 @onready var hint_banner: PanelContainer = $HUD/HintBannerWrap/HintBanner
 @onready var hint_banner_label: Label = $HUD/HintBannerWrap/HintBanner/Margin/BannerLabel
 
-@onready var compass_box: PanelContainer = $HUD/CompassBox
-@onready var compass_needle: Node2D = $HUD/CompassBox/Margin/VBox/CompassTexture/CompassNeedle
-@onready var compass_south_badge: Label = $HUD/CompassBox/Margin/VBox/SouthBadge
-@onready var compass_distance_badge: Label = $HUD/CompassBox/Margin/VBox/DistanceBadge
+@onready var compass_box: Control = $HUD/CompassBox
+@onready var compass_dial: CompassDial = $HUD/CompassBox/CompassDial
 
 @onready var achievement_panel: PanelContainer = $HUD/AchievementCenter/AchievementPanel
 @onready var read_story_button: Button = $HUD/AchievementCenter/AchievementPanel/Margin/VBox/Buttons/ReadStoryButton
@@ -111,24 +109,43 @@ func _process(delta: float) -> void:
 
 
 func _update_dynamic_compass(delta: float) -> void:
-	var target_zone: CheckpointZone = _get_next_unclaimed_checkpoint()
-	if target_zone == null:
-		return
-
-	var to_target: Vector2 = target_zone.global_position - player.global_position
-	var target_angle: float = to_target.angle() + PI * 0.5
-	compass_needle.rotation = lerp_angle(compass_needle.rotation, target_angle, delta * 6.0)
-
-	var dist: float = to_target.length()
-	if dist < 700.0:
-		compass_distance_badge.text = "Tujuan: Sangat Dekat!"
-		compass_distance_badge.add_theme_color_override("font_color", Color(1.0, 0.92, 0.44, 1))
-	elif dist < 1800.0:
-		compass_distance_badge.text = "Tujuan: Mendekat"
-		compass_distance_badge.add_theme_color_override("font_color", Color(0.62, 0.96, 0.72, 1))
+	# Kompas murni menunjukkan arah mata angin gerak Kadita (BUKAN menunjuk arah jalan keluar!).
+	var move_vec: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	var heading_angle: float = PI * 0.5 # Default Selatan (bawah)
+	if move_vec.length() > 0.1:
+		heading_angle = move_vec.angle()
 	else:
-		compass_distance_badge.text = "Tujuan: Jauh"
-		compass_distance_badge.add_theme_color_override("font_color", Color(0.74, 0.94, 0.96, 1))
+		match player.last_direction:
+			"belakang":
+				heading_angle = -PI * 0.5
+			"depan":
+				heading_angle = PI * 0.5
+			"kiri":
+				heading_angle = PI
+			"kanan":
+				heading_angle = 0.0
+
+	var target_needle: float = heading_angle + PI * 0.5
+	compass_dial.set_needle_angle(lerp_angle(compass_dial.needle_angle, target_needle, delta * 9.0))
+
+
+func _angle_to_cardinal_label(rad: float) -> String:
+	var deg: float = rad_to_deg(rad)
+	if deg >= -22.5 and deg < 22.5:
+		return "Timur →"
+	elif deg >= 22.5 and deg < 67.5:
+		return "Tenggara ↘"
+	elif deg >= 67.5 and deg < 112.5:
+		return "Selatan ↓"
+	elif deg >= 112.5 and deg < 157.5:
+		return "Barat Daya ↙"
+	elif deg >= 157.5 or deg < -157.5:
+		return "Barat ←"
+	elif deg >= -157.5 and deg < -112.5:
+		return "Barat Laut ↖"
+	elif deg >= -112.5 and deg < -67.5:
+		return "Utara ↑"
+	return "Timur Laut ↗"
 
 
 func _get_next_unclaimed_checkpoint() -> CheckpointZone:
@@ -248,6 +265,7 @@ func _on_zone_triggered(zone: CheckpointZone) -> void:
 			if zone.return_position != Vector2.ZERO:
 				gameplay_overlay.play_brief_fade(func() -> void:
 					player.set_speed_multiplier(1.0)
+					player.set_slippery(false)
 					player.global_position = zone.return_position
 				)
 
@@ -262,10 +280,6 @@ func _activate_compass_hud() -> void:
 	compass_box.modulate.a = 0.0
 	var fade := create_tween()
 	fade.tween_property(compass_box, "modulate:a", 1.0, 0.35)
-
-	var pulse := create_tween().set_loops(6)
-	pulse.tween_property(compass_south_badge, "modulate", Color(1.3, 1.15, 0.5, 1.0), 0.45)
-	pulse.tween_property(compass_south_badge, "modulate", Color(0.95, 0.85, 0.55, 1.0), 0.45)
 
 
 func _on_hazard_hit(warning_message: String, hit_position: Vector2 = Vector2.ZERO) -> void:

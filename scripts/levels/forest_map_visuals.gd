@@ -86,6 +86,18 @@ const CORRIDOR_CELLS: Array[Rect2i] = [
 	Rect2i(33, 61, 2, 12),
 	Rect2i(21, 69, 6, 5),  # Ruang Hutan Luas 3 (Menjelang Sungai: x: 1470..1890, y: 4830..5180)
 	Rect2i(14, 71, 21, 2), # Lurus Barat menuju Tepi Sungai (Titik 4: 1085, 5040)
+
+	# === VARIASI LEBAR, KELOKAN ORGANIK, & KANTONG HUTAN (AGAR TIDAK LURUS KAKU!) ===
+	Rect2i(42, 6, 4, 3),   # Kantong rindang dekat Start
+	Rect2i(38, 12, 4, 4),  # Kelokan lebar Pra-Gua
+	Rect2i(14, 12, 4, 5),  # Pelataran luas di depan Gua Pertapaan
+	Rect2i(20, 27, 4, 4),  # Kantong akar setelah Gerbang Akar
+	Rect2i(26, 33, 4, 4),  # Lekukan batu berlumut Simpangan 1
+	Rect2i(38, 34, 4, 4),  # Pelataran reruntuhan lumut tengah
+	Rect2i(59, 31, 4, 5),  # Kantong rindang kanan tengah
+	Rect2i(53, 46, 4, 4),  # Pelataran pakis setelah Simpangan 2
+	Rect2i(39, 55, 4, 4),  # Kelokan hutan bawah tengah
+	Rect2i(32, 65, 4, 4),  # Kantong batu kali menjelang Ruang Luas 3
 ]
 
 # Batu berlumut HANYA di pintu masuk 3 jalur benar (+25) — tidak pernah di jalan buntu!
@@ -155,19 +167,55 @@ func _draw() -> void:
 
 
 func _draw_trails() -> void:
-	var border_col := Color(0.70, 0.63, 0.43, 1.0)
-	var dirt_col := Color(0.43, 0.37, 0.27, 1.0)
-	var center_col := Color(0.49, 0.42, 0.31, 0.65)
+	# Jalur hutan organik berkelok halus (sine-wave organic wobble) + 3 nuansa bioma berbeda agar tidak monoton!
+	var verge_col := Color(0.50, 0.49, 0.32, 0.90)
+	var dirt_north := Color(0.40, 0.34, 0.25, 1.0)    # Bioma Utara: tanah hutan gelap lembap
+	var dirt_mid := Color(0.36, 0.39, 0.26, 1.0)      # Bioma Tengah: tanah berlumut & pakis
+	var dirt_south := Color(0.49, 0.43, 0.31, 1.0)    # Bioma Selatan: tanah berpasir dekat sungai
 
-	for rect in CORRIDOR_CELLS:
-		var px := Rect2(rect.position.x * CELL, rect.position.y * CELL, rect.size.x * CELL, rect.size.y * CELL)
-		draw_rect(px.grow(8.0), border_col, true)
-	for rect in CORRIDOR_CELLS:
-		var px := Rect2(rect.position.x * CELL, rect.position.y * CELL, rect.size.x * CELL, rect.size.y * CELL)
-		draw_rect(px, dirt_col, true)
-	for rect in CORRIDOR_CELLS:
-		var px := Rect2(rect.position.x * CELL, rect.position.y * CELL, rect.size.x * CELL, rect.size.y * CELL)
-		draw_rect(px.grow(-20.0), center_col, true)
+	# Pass 1: Tepi rumput-tanah membulat + kelokan gelombang halus
+	for gy in range(GRID_H):
+		for gx in range(GRID_W):
+			if not walkable_grid[gy][gx]:
+				continue
+			var wob_x: float = sin(float(gy) * 0.55) * 14.0
+			var wob_y: float = cos(float(gx) * 0.55) * 14.0
+			var p := Vector2((gx + 0.5) * CELL + wob_x, (gy + 0.5) * CELL + wob_y)
+			draw_circle(p, 58.0, verge_col)
+
+	# Pass 2: Isi jalur sesuai bioma (Utara -> Tengah Berlumut -> Selatan Dekat Sungai)
+	for gy in range(GRID_H):
+		for gx in range(GRID_W):
+			if not walkable_grid[gy][gx]:
+				continue
+			var wob_x: float = sin(float(gy) * 0.55) * 14.0
+			var wob_y: float = cos(float(gx) * 0.55) * 14.0
+			var p := Vector2((gx + 0.5) * CELL + wob_x, (gy + 0.5) * CELL + wob_y)
+			var base_col: Color = dirt_north if gy < 25 else (dirt_mid if gy < 54 else dirt_south)
+			draw_circle(p, 48.0, base_col)
+
+	# Pass 3: Batu pijakan kuno, bercak lumut, bunga liar, & daun gugur agar tiap sudut terasa hidup
+	for gy in range(GRID_H):
+		for gx in range(GRID_W):
+			if not walkable_grid[gy][gx]:
+				continue
+			var h: int = (gx * 37 + gy * 23) % 23
+			var p := Vector2((gx + 0.5) * CELL + sin(float(gy) * 0.55) * 10.0, (gy + 0.5) * CELL + cos(float(gx) * 0.55) * 10.0)
+			if h == 3 or h == 15:
+				# Batu pijakan reruntuhan hutan
+				draw_circle(p + Vector2(8, -6), 15.0, Color(0.46, 0.48, 0.45, 0.85))
+				draw_circle(p + Vector2(6, -8), 10.0, Color(0.58, 0.60, 0.56, 0.85))
+			elif h == 6 or h == 19:
+				# Bercak rumput lumut lembut di pinggir jalur
+				draw_circle(p + Vector2(-14, 12), 20.0, Color(0.26, 0.46, 0.24, 0.55))
+			elif h == 10:
+				# Bunga hutan kecil kuning/putih
+				draw_circle(p + Vector2(-12, -10), 4.5, Color(0.96, 0.86, 0.42, 0.90))
+				draw_circle(p + Vector2(-4, -14), 3.5, Color(0.98, 0.95, 0.84, 0.90))
+			elif h == 13 or h == 21:
+				# Daun gugur & kerikil
+				draw_circle(p + Vector2(14, 12), 4.8, Color(0.68, 0.46, 0.22, 0.85))
+				draw_circle(p + Vector2(20, 6), 3.6, Color(0.54, 0.52, 0.46, 0.85))
 
 
 func _draw_forest_canopy_and_props() -> void:

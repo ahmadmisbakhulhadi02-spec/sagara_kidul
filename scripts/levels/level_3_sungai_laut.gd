@@ -157,6 +157,7 @@ func _on_zone_triggered(zone: CheckpointZone) -> void:
 			if zone.return_position != Vector2.ZERO:
 				gameplay_overlay.play_brief_fade(func() -> void:
 					player.set_speed_multiplier(1.0)
+					player.set_slippery(false)
 					player.global_position = zone.return_position
 				)
 
@@ -225,6 +226,7 @@ func _play_sea_queen_climax_cutscene() -> void:
 	player.can_move = false
 	player.in_cutscene = true
 	player.set_speed_multiplier(1.0)
+	player.set_slippery(false)
 
 	# Nonaktifkan kolisi dinding laut sementara agar Kadita bisa melangkah masuk ke ombak.
 	for child in walls_body.get_children():

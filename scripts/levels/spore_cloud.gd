@@ -70,27 +70,28 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	# Jamur spora di pusat (selalu terlihat sebagai penanda)
-	draw_circle(Vector2(0, 6), 18.0, Color(0, 0, 0, 0.22))
-	draw_circle(Vector2(0, 0), 15.0, Color(0.38, 0.20, 0.44, 1.0))
-	draw_circle(Vector2(-4, -3), 5.0, Color(0.76, 0.56, 0.88, 0.9))
-	draw_circle(Vector2(6, 2), 4.0, Color(0.76, 0.56, 0.88, 0.9))
+	# Jamur spora besar di pusat (selalu terlihat sebagai penanda)
+	draw_circle(Vector2(0, 8), 24.0, Color(0, 0, 0, 0.24))
+	draw_circle(Vector2(0, 0), 21.0, Color(0.38, 0.20, 0.44, 1.0))
+	draw_circle(Vector2(-6, -4), 6.5, Color(0.76, 0.56, 0.88, 0.92))
+	draw_circle(Vector2(8, 3), 5.5, Color(0.76, 0.56, 0.88, 0.92))
 
 	match current_phase:
 		Phase.SAFE:
-			draw_arc(Vector2.ZERO, 44.0, 0.0, TAU, 24, Color(0.55, 0.35, 0.65, 0.25), 2.0)
+			draw_arc(Vector2.ZERO, 125.0, 0.0, TAU, 44, Color(0.55, 0.35, 0.65, 0.28), 2.5)
 		Phase.TELEGRAPH:
 			var blink: float = 0.45 + 0.45 * abs(sin(phase_timer * 14.0))
-			draw_circle(Vector2.ZERO, 46.0, Color(0.95, 0.84, 0.28, 0.20 * blink))
-			draw_arc(Vector2.ZERO, 46.0, 0.0, TAU, 28, Color(1.0, 0.82, 0.24, 0.88 * blink), 3.5)
+			draw_circle(Vector2.ZERO, 126.0, Color(0.95, 0.84, 0.28, 0.22 * blink))
+			draw_arc(Vector2.ZERO, 126.0, 0.0, TAU, 48, Color(1.0, 0.82, 0.24, 0.92 * blink), 5.0)
 		Phase.ACTIVE:
-			var pulse: float = 1.0 + sin(phase_timer * 7.0) * 0.06
-			var r: float = 48.0 * pulse
-			draw_circle(Vector2.ZERO, r, Color(0.52, 0.18, 0.62, 0.58))
-			draw_circle(Vector2(-18, -10), r * 0.55, Color(0.42, 0.72, 0.28, 0.52))
-			draw_circle(Vector2(18, 12), r * 0.52, Color(0.62, 0.24, 0.72, 0.56))
-			draw_circle(Vector2(12, -16), r * 0.42, Color(0.74, 0.88, 0.32, 0.45))
-			draw_arc(Vector2.ZERO, r, 0.0, TAU, 32, Color(0.84, 0.96, 0.38, 0.85), 3.0)
+			var pulse: float = 1.0 + sin(phase_timer * 7.0) * 0.04
+			var r: float = 126.0 * pulse
+			draw_circle(Vector2.ZERO, r, Color(0.50, 0.16, 0.60, 0.60))
+			draw_circle(Vector2(-48, -26), r * 0.54, Color(0.42, 0.72, 0.28, 0.54))
+			draw_circle(Vector2(50, 28), r * 0.52, Color(0.62, 0.24, 0.72, 0.58))
+			draw_circle(Vector2(34, -42), r * 0.46, Color(0.74, 0.88, 0.32, 0.48))
+			draw_circle(Vector2(-36, 42), r * 0.44, Color(0.46, 0.76, 0.30, 0.48))
+			draw_arc(Vector2.ZERO, r, 0.0, TAU, 52, Color(0.84, 0.96, 0.38, 0.88), 4.0)
 
 
 func _on_body_entered(body: Node) -> void:

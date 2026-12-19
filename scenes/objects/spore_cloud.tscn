@@ -3,10 +3,10 @@
 [ext_resource type="Script" path="res://scripts/levels/spore_cloud.gd" id="1_script"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_spore"]
-radius = 46.0
+radius = 125.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_proximity"]
-radius = 135.0
+radius = 195.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_name_pill"]
 bg_color = Color(0.2, 0.08, 0.24, 0.88)
@@ -34,10 +34,10 @@ shape = SubResource("CircleShape2D_proximity")
 [node name="NamePill" type="PanelContainer" parent="."]
 visible = false
 z_index = 12
-offset_left = -78.0
-offset_top = -72.0
-offset_right = 78.0
-offset_bottom = -48.0
+offset_left = -84.0
+offset_top = -148.0
+offset_right = 84.0
+offset_bottom = -122.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_name_pill")
 
@@ -52,6 +52,6 @@ theme_override_constants/margin_bottom = 2
 [node name="Label" type="Label" parent="NamePill/Margin"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.82, 1, 1)
-theme_override_font_sizes/font_size = 11
+theme_override_font_sizes/font_size = 12
 text = "Kabut Spora Beracun"
 horizontal_alignment = 1

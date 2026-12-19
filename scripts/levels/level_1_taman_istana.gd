@@ -52,9 +52,10 @@ var has_interacted_once: bool = false
 func _ready() -> void:
 	GameManager.current_level_id = 1
 	ScoreManager.reset_level_score()
-	player.set_camera_limits(0, 0, 2560, 1600)
+	player.set_camera_limits(0, 0, 3840, 2560)
+	$MapLayers/GardenMapVisuals.populate_wall_collisions($Walls)
 
-	# Acak posisi 10 tanaman di 10 petak kebun setiap kali mulai/ulangi level.
+	# Acak posisi 10 tanaman menyebar luas ke 14 petak kebun (7 zona istana) setiap mulai/ulangi level.
 	_randomize_plant_positions()
 
 	player.can_move = false
@@ -95,17 +96,44 @@ func _ready() -> void:
 
 
 func _randomize_plant_positions() -> void:
-	var bed_coords: Array[Vector2] = []
-	bed_coords.append_array($MapLayers/GardenMapVisuals.PLANT_BEDS)
-	bed_coords.shuffle()
+	var all_beds: Array[Vector2] = []
+	all_beds.append_array($MapLayers/GardenMapVisuals.PLANT_BEDS)
 
-	var plants: Array[PlantSpot] = []
+	var inner_beds: Array[Vector2] = all_beds.slice(0, 4)
+	var outer_beds: Array[Vector2] = all_beds.slice(4)
+	inner_beds.shuffle()
+	outer_beds.shuffle()
+
+	var herbs: Array[PlantSpot] = []
+	var decoys: Array[PlantSpot] = []
 	for child in plants_container.get_children():
 		if child is PlantSpot:
-			plants.append(child)
+			if child.is_skin_herbal:
+				herbs.append(child)
+			else:
+				decoys.append(child)
+	herbs.shuffle()
+	decoys.shuffle()
 
-	for i in range(mini(plants.size(), bed_coords.size())):
-		plants[i].position = bed_coords[i]
+	# Pastikan minimal 2 dari 4 herbal kulit tersebar di sayap luar (dekat saung & seberang jembatan kayu)
+	var chosen_herb_beds: Array[Vector2] = []
+	for _i in range(mini(2, herbs.size())):
+		if not outer_beds.is_empty():
+			chosen_herb_beds.append(outer_beds.pop_back())
+
+	var remaining_beds: Array[Vector2] = []
+	remaining_beds.append_array(inner_beds)
+	remaining_beds.append_array(outer_beds)
+	remaining_beds.shuffle()
+
+	while chosen_herb_beds.size() < herbs.size() and not remaining_beds.is_empty():
+		chosen_herb_beds.append(remaining_beds.pop_back())
+
+	for i in range(mini(herbs.size(), chosen_herb_beds.size())):
+		herbs[i].position = chosen_herb_beds[i]
+
+	for i in range(mini(decoys.size(), remaining_beds.size())):
+		decoys[i].position = remaining_beds[i]
 
 
 ## Menaruh penanda cincin cahaya lembut pada tanaman terdekat dari spawn sampai interaksi pertama.

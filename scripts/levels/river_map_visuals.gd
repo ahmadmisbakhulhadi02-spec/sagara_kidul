@@ -207,95 +207,119 @@ func populate_wall_collisions(walls_body: StaticBody2D) -> void:
 
 
 func _draw() -> void:
-	_draw_grid_tiles()
+	_draw_organic_terrain()
 	_draw_swamp_lake_details()
 	_draw_stepping_stone_bridges()
 	_draw_ocean_foam()
-	_draw_western_forest()
+	_draw_stage2_continuation_forest()
 	_draw_mangroves_and_coconuts()
 
 
-func _draw_grid_tiles() -> void:
-	# Gambar seluruh medan langsung dari cell_grid (100% sinkron dengan collision, ZERO overlap!)
-	var bank_border := Color(0.76, 0.70, 0.49, 1.0)
-	var bank_fill := Color(0.55, 0.48, 0.35, 1.0)
-	var bank_inner := Color(0.61, 0.54, 0.40, 0.55)
-	var river_border := Color(0.42, 0.46, 0.38, 1.0)
-	var river_fill := Color(0.12, 0.50, 0.78, 1.0)
-	var river_inner := Color(0.20, 0.62, 0.87, 0.85)
-	var swamp_border := Color(0.22, 0.27, 0.18, 1.0)
-	var swamp_fill := Color(0.13, 0.27, 0.22, 1.0)
-	var swamp_inner := Color(0.16, 0.31, 0.24, 0.85)
-	var beach_fill := Color(0.91, 0.83, 0.58, 1.0)
+func _draw_organic_terrain() -> void:
+	# Render 100% organik & melengkung (bukan kotak draw_rect!) langsung dari cell_grid
+	# agar transisi dari hutan Stage 2 -> sungai berkelok -> danau rawa -> Pantai Selatan mulus & rapi.
+	var verge_col := Color(0.54, 0.50, 0.35, 0.90)
+	var bank_forest := Color(0.49, 0.43, 0.31, 1.0) # Sama persis dengan warna tanah akhir Stage 2!
+	var bank_estuary := Color(0.56, 0.50, 0.37, 1.0)
+	var river_rim := Color(0.45, 0.49, 0.41, 0.92)
+	var river_deep := Color(0.11, 0.47, 0.75, 1.0)
+	var river_bright := Color(0.19, 0.61, 0.86, 0.86)
+	var swamp_rim := Color(0.22, 0.28, 0.19, 0.92)
+	var swamp_deep := Color(0.12, 0.26, 0.21, 1.0)
+	var swamp_mid := Color(0.16, 0.31, 0.24, 0.86)
+	var beach_rim := Color(0.84, 0.76, 0.52, 0.94)
+	var beach_fill := Color(0.92, 0.84, 0.59, 1.0)
 	var ocean_fill := Color(0.07, 0.41, 0.60, 1.0)
 	var ocean_deep := Color(0.05, 0.33, 0.51, 1.0)
 
-	# Pass 1: Tepi luar lembut (shoreline)
+	# 1. Laut & Pasir Pantai (dasar melengkung organik di kanan-bawah)
 	for gy in range(GRID_H):
 		for gx in range(GRID_W):
 			var v: int = cell_grid[gy][gx]
-			if v == 0:
-				continue
-			var r := Rect2(gx * CELL, gy * CELL, CELL, CELL)
-			if v == 1:
-				draw_rect(r.grow(7.0), bank_border, true)
-			elif v == 3 or v == 2:
-				draw_rect(r.grow(5.0), river_border, true)
-			elif v == 4:
-				draw_rect(r.grow(6.0), swamp_border, true)
+			if v == 6:
+				var p := Vector2((gx + 0.5) * CELL, (gy + 0.5) * CELL + sin(float(gx) * 0.45) * 10.0)
+				draw_circle(p, 58.0, ocean_fill)
+				if gy >= 73:
+					draw_circle(p, 54.0, ocean_deep)
 			elif v == 5:
-				draw_rect(r.grow(8.0), Color(0.84, 0.76, 0.52, 1.0), true)
+				var p := Vector2((gx + 0.5) * CELL + sin(float(gy) * 0.4) * 8.0, (gy + 0.5) * CELL + cos(float(gx) * 0.4) * 8.0)
+				draw_circle(p, 62.0, beach_rim)
+	for gy in range(GRID_H):
+		for gx in range(GRID_W):
+			if cell_grid[gy][gx] == 5:
+				var p := Vector2((gx + 0.5) * CELL + sin(float(gy) * 0.4) * 8.0, (gy + 0.5) * CELL + cos(float(gx) * 0.4) * 8.0)
+				draw_circle(p, 54.0, beach_fill)
 
-	# Pass 2: Isi ubin persis sesuai cell_grid
+	# 2. Jalan Tepi Sungai (melengkung organik, meneruskan tanah hutan Stage 2!)
+	for gy in range(GRID_H):
+		for gx in range(GRID_W):
+			if cell_grid[gy][gx] == 1:
+				var p := Vector2((gx + 0.5) * CELL + sin(float(gy) * 0.5) * 10.0, (gy + 0.5) * CELL + cos(float(gx) * 0.5) * 10.0)
+				draw_circle(p, 58.0, verge_col)
+	for gy in range(GRID_H):
+		for gx in range(GRID_W):
+			if cell_grid[gy][gx] == 1:
+				var p := Vector2((gx + 0.5) * CELL + sin(float(gy) * 0.5) * 10.0, (gy + 0.5) * CELL + cos(float(gx) * 0.5) * 10.0)
+				var bcol: Color = bank_forest if gy < 46 else bank_estuary
+				draw_circle(p, 50.0, bcol)
+				var h: int = (gx * 29 + gy * 17) % 19
+				if h == 4 or h == 13:
+					draw_circle(p + Vector2(12, -8), 5.5, Color(0.56, 0.54, 0.48, 0.82))
+					draw_circle(p + Vector2(18, -3), 3.5, Color(0.48, 0.47, 0.42, 0.82))
+				elif h == 9:
+					draw_circle(p + Vector2(-14, 12), 12.0, Color(0.32, 0.46, 0.25, 0.45))
+
+	# 3. Cabang & Danau Rawa Diam Keruh (berkelok organik, TIDAK kotak!)
+	for gy in range(GRID_H):
+		for gx in range(GRID_W):
+			if cell_grid[gy][gx] == 4:
+				var p := Vector2((gx + 0.5) * CELL + sin(float(gy) * 0.55) * 12.0, (gy + 0.5) * CELL + cos(float(gx) * 0.55) * 12.0)
+				draw_circle(p, 56.0, swamp_rim)
+	for gy in range(GRID_H):
+		for gx in range(GRID_W):
+			if cell_grid[gy][gx] == 4:
+				var p := Vector2((gx + 0.5) * CELL + sin(float(gy) * 0.55) * 12.0, (gy + 0.5) * CELL + cos(float(gx) * 0.55) * 12.0)
+				draw_circle(p, 49.0, swamp_deep)
+				draw_circle(p + Vector2(-4, -4), 35.0, swamp_mid)
+
+	# 4. Aliran Sungai Utama Biru Cerah (berkelok alami seperti sungai sungguhan!)
 	for gy in range(GRID_H):
 		for gx in range(GRID_W):
 			var v: int = cell_grid[gy][gx]
-			if v == 0:
-				continue
-			var r := Rect2(gx * CELL, gy * CELL, CELL, CELL)
-			match v:
-				1:
-					draw_rect(r, bank_fill, true)
-					draw_rect(r.grow(-10.0), bank_inner, true)
-				2:
-					# Jembatan berada di atas air — gambar air dulu sebagai dasar
-					draw_rect(r, river_fill, true)
-				3:
-					draw_rect(r, river_fill, true)
-					draw_rect(r.grow(-8.0), river_inner, true)
-				4:
-					draw_rect(r, swamp_fill, true)
-					draw_rect(r.grow(-8.0), swamp_inner, true)
-				5:
-					draw_rect(r, beach_fill, true)
-				6:
-					draw_rect(r, ocean_fill, true)
-					if gy >= 73:
-						draw_rect(r, ocean_deep, true)
+			if v == 3 or v == 2:
+				var wob: float = 0.0 if v == 2 else 12.0
+				var p := Vector2((gx + 0.5) * CELL + sin(float(gy) * 0.48) * wob, (gy + 0.5) * CELL + cos(float(gx) * 0.48) * wob)
+				draw_circle(p, 58.0, river_rim)
+	for gy in range(GRID_H):
+		for gx in range(GRID_W):
+			var v: int = cell_grid[gy][gx]
+			if v == 3 or v == 2:
+				var wob: float = 0.0 if v == 2 else 12.0
+				var p := Vector2((gx + 0.5) * CELL + sin(float(gy) * 0.48) * wob, (gy + 0.5) * CELL + cos(float(gx) * 0.48) * wob)
+				draw_circle(p, 51.0, river_deep)
+				draw_circle(p + Vector2(-3, -3), 38.0, river_bright)
 
 
 func _draw_swamp_lake_details() -> void:
-	# Bentuk tepi melengkung alami, daun teratai keruh, & ranting mati di 5 Danau Rawa buntu
+	# Perhalus bentuk 5 Danau Rawa menjadi kolam bulat/oval alami + teratai & kayu mati
 	for lk in SWAMP_LAKES:
 		var px := Rect2(lk.position.x * CELL, lk.position.y * CELL, lk.size.x * CELL, lk.size.y * CELL)
 		var center: Vector2 = px.get_center()
-		# Kolam tengah lebih dalam (efek danau rawa diam)
-		draw_circle(center, min(px.size.x, px.size.y) * 0.42, Color(0.09, 0.21, 0.17, 0.92))
-		draw_circle(center + Vector2(-36, 18), 54.0, Color(0.11, 0.23, 0.18, 0.85))
-		draw_circle(center + Vector2(44, -22), 48.0, Color(0.11, 0.23, 0.18, 0.85))
-		# Daun teratai rawa & semak alang-alang kering di permukaan danau
+		var rad: float = minf(px.size.x, px.size.y) * 0.52
+		draw_circle(center, rad, Color(0.11, 0.25, 0.20, 0.96))
+		draw_circle(center + Vector2(-48, 22), rad * 0.68, Color(0.11, 0.25, 0.20, 0.94))
+		draw_circle(center + Vector2(52, -24), rad * 0.65, Color(0.11, 0.25, 0.20, 0.94))
+		draw_circle(center, rad * 0.72, Color(0.08, 0.19, 0.16, 0.92))
 		var offsets: Array[Vector2] = [
-			Vector2(-90, -55), Vector2(75, -70), Vector2(-60, 75),
-			Vector2(95, 55), Vector2(10, -15), Vector2(-120, 15)
+			Vector2(-95, -50), Vector2(80, -68), Vector2(-62, 74),
+			Vector2(92, 54), Vector2(12, -16), Vector2(-118, 16)
 		]
 		for off in offsets:
 			var lp: Vector2 = center + off
-			draw_circle(lp, 16.0, Color(0.22, 0.42, 0.20, 0.92))
-			draw_circle(lp + Vector2(4, -3), 10.0, Color(0.28, 0.48, 0.24, 0.85))
-			# Celah khas daun teratai
-			draw_line(lp, lp + Vector2(15, 4), Color(0.09, 0.21, 0.17, 1.0), 4.0)
-		# Batang kayu mati mengapung
-		draw_line(center + Vector2(-45, 35), center + Vector2(30, 52), Color(0.32, 0.23, 0.15, 0.95), 8.0, true)
+			draw_circle(lp, 17.0, Color(0.22, 0.42, 0.20, 0.94))
+			draw_circle(lp + Vector2(4, -3), 10.5, Color(0.29, 0.50, 0.24, 0.88))
+			draw_line(lp, lp + Vector2(16, 4), Color(0.08, 0.19, 0.16, 1.0), 4.0)
+		draw_line(center + Vector2(-45, 35), center + Vector2(34, 52), Color(0.32, 0.23, 0.15, 0.96), 8.5, true)
 
 
 func _draw_stepping_stone_bridges() -> void:
@@ -330,21 +354,43 @@ func _draw_ocean_foam() -> void:
 		draw_line(Vector2(x + 25, 5740), Vector2(x + 85, 5740), Color(0.84, 0.96, 1.0, 0.45), 4.0, true)
 
 
-func _draw_western_forest() -> void:
-	var tree_dark := Color(0.09, 0.24, 0.12, 1.0)
-	var tree_mid := Color(0.15, 0.34, 0.17, 1.0)
-	var tree_light := Color(0.22, 0.45, 0.22, 1.0)
+func _draw_stage2_continuation_forest() -> void:
+	# Hutan lebat meneruskan nuansa akhir Stage 2 (kanopi berlapis, jamur merah, pakis, & akar)
+	# di area hulu (utara-barat & tepi awal jalan) lalu berangsur terbuka saat mendekati muara & pantai!
+	var tree_dark := Color(0.10, 0.23, 0.12, 1.0)
+	var tree_mid := Color(0.16, 0.34, 0.18, 1.0)
+	var tree_light := Color(0.23, 0.44, 0.23, 1.0)
 
-	for gy in range(0, 44, 2):
-		var max_col: int = 7 if gy < 24 else (14 if gy < 32 else 21)
-		for gx in range(0, max_col, 2):
+	for gy in range(0, 62):
+		for gx in range(0, GRID_W):
 			if cell_grid[gy][gx] != 0:
 				continue
-			var p := Vector2((gx + 0.5) * CELL, (gy + 0.5) * CELL)
-			draw_circle(p + Vector2(6, 10), 44.0, Color(0, 0, 0, 0.18))
-			draw_circle(p, 44.0, tree_dark)
-			draw_circle(p + Vector2(-8, -8), 32.0, tree_mid)
-			draw_circle(p + Vector2(6, -10), 18.0, tree_light)
+			# Hulu hutan sangat lebat (meneruskan Stage 2), makin ke selatan-timur makin jarang menuju pantai
+			var in_upper_forest: bool = (gy < 22 and gx < 28) or (gy < 44 and gx < 24)
+			if not in_upper_forest and ((gx + gy) % 3 != 0 or gy > 54):
+				continue
+			if in_upper_forest and ((gx + gy) % 2 != 0):
+				continue
+
+			var jx: float = float(((gx * 17 + gy * 11) % 15) - 7)
+			var jy: float = float(((gx * 7 + gy * 19) % 15) - 7)
+			var p := Vector2((gx + 0.5) * CELL + jx, (gy + 0.5) * CELL + jy)
+			var r: float = 38.0 + float((gx + gy) % 10)
+			draw_circle(p + Vector2(6, 10), r, Color(0, 0, 0, 0.18))
+			draw_circle(p, r, tree_dark)
+			draw_circle(p + Vector2(-8, -8), r * 0.74, tree_mid)
+			draw_circle(p + Vector2(6, -10), r * 0.44, tree_light)
+
+			# Jamur merah & pakis khas hutan Stage 2 di area hulu
+			if in_upper_forest and ((gx * 3 + gy * 5) % 11 == 0):
+				var mp := p + Vector2(18, 26)
+				draw_rect(Rect2(mp.x - 2, mp.y, 4, 8), Color(0.92, 0.88, 0.78, 1.0), true)
+				draw_circle(mp, 6.5, Color(0.84, 0.36, 0.26, 0.95))
+				draw_circle(mp + Vector2(-2, -1), 1.6, Color(1, 0.96, 0.88, 0.95))
+			elif in_upper_forest and ((gx * 5 + gy * 3) % 9 == 0):
+				var fp := p + Vector2(-18, 22)
+				for ang in [-2.2, -1.2, -0.3, 0.6]:
+					draw_line(fp, fp + Vector2(cos(ang), sin(ang)) * 14.0, Color(0.28, 0.56, 0.26, 0.9), 2.5)
 
 
 func _draw_mangroves_and_coconuts() -> void:

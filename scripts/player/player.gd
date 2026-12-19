@@ -14,6 +14,7 @@ class_name Player
 var can_move: bool = true
 var in_cutscene: bool = false
 var speed_multiplier: float = 1.0
+var is_slippery: bool = false
 var last_direction: String = "depan"
 var walk_anim_time: float = 0.0
 var is_blinking: bool = false
@@ -42,7 +43,12 @@ func _physics_process(delta: float) -> void:
 		return
 
 	var input_direction: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	velocity = input_direction * move_speed * speed_multiplier
+	if is_slippery:
+		var target_vel: Vector2 = input_direction * move_speed * 1.18
+		var grip: float = 2.6 if input_direction.length() > 0.05 else 1.5
+		velocity = velocity.lerp(target_vel, clampf(delta * grip, 0.0, 1.0))
+	else:
+		velocity = input_direction * move_speed * speed_multiplier
 	move_and_slide()
 
 	if input_direction.length() > 0.05:
@@ -77,6 +83,10 @@ func _reset_walk_visual(delta: float) -> void:
 
 func set_speed_multiplier(mult: float) -> void:
 	speed_multiplier = clampf(mult, 0.35, 1.5)
+
+
+func set_slippery(active: bool) -> void:
+	is_slippery = active
 
 
 func play_cutscene_anim(state_prefix: String, direction_name: String) -> void:

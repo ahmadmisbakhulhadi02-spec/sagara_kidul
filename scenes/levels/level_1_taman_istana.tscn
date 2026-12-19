@@ -68,15 +68,15 @@ script = ExtResource("1_level1_script")
 z_index = -10
 
 [node name="GrassBaseTexture" type="TextureRect" parent="MapLayers" unique_id=799500554]
-offset_right = 2560.0
-offset_bottom = 1600.0
+offset_right = 3840.0
+offset_bottom = 2560.0
 mouse_filter = 2
 texture = SubResource("NoiseTexture2D_grass")
 stretch_mode = 1
 
 [node name="CustomMapSlot" type="TextureRect" parent="MapLayers" unique_id=967229373]
-offset_right = 2560.0
-offset_bottom = 1600.0
+offset_right = 3840.0
+offset_bottom = 2560.0
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 6
@@ -86,12 +86,12 @@ script = ExtResource("14_map_visuals")
 
 [node name="GardenPetals" type="CPUParticles2D" parent="." unique_id=1363516763]
 z_index = 18
-position = Vector2(1280, 0)
-amount = 36
-lifetime = 9.0
+position = Vector2(1920, 0)
+amount = 54
+lifetime = 11.0
 preprocess = 4.0
 emission_shape = 3
-emission_rect_extents = Vector2(1280, 80)
+emission_rect_extents = Vector2(1900, 80)
 direction = Vector2(0.35, 1)
 spread = 28.0
 gravity = Vector2(8, 16)
@@ -104,46 +104,6 @@ scale_amount_max = 8.0
 color = Color(1, 0.92, 0.82, 0.72)
 
 [node name="Walls" type="StaticBody2D" parent="." unique_id=1829746928]
-
-[node name="WallTop" type="CollisionShape2D" parent="Walls" unique_id=1508105995]
-position = Vector2(1280, 28)
-shape = SubResource("RectangleShape2D_wall_h")
-
-[node name="WallBottom" type="CollisionShape2D" parent="Walls" unique_id=987282476]
-position = Vector2(1280, 1572)
-shape = SubResource("RectangleShape2D_wall_h")
-
-[node name="WallLeft" type="CollisionShape2D" parent="Walls" unique_id=25126]
-position = Vector2(28, 800)
-shape = SubResource("RectangleShape2D_wall_v")
-
-[node name="WallRight" type="CollisionShape2D" parent="Walls" unique_id=1023506494]
-position = Vector2(2532, 800)
-shape = SubResource("RectangleShape2D_wall_v")
-
-[node name="PondWestCol" type="CollisionShape2D" parent="Walls" unique_id=1597494387]
-position = Vector2(765, 490)
-shape = SubResource("RectangleShape2D_pond")
-
-[node name="PondEastCol" type="CollisionShape2D" parent="Walls" unique_id=217045171]
-position = Vector2(1795, 1110)
-shape = SubResource("RectangleShape2D_pond")
-
-[node name="HedgeWestLawnCol" type="CollisionShape2D" parent="Walls" unique_id=185750656]
-position = Vector2(760, 1064)
-shape = SubResource("RectangleShape2D_lawn_hedge")
-
-[node name="HedgeEastLawnCol" type="CollisionShape2D" parent="Walls" unique_id=1434746806]
-position = Vector2(1800, 536)
-shape = SubResource("RectangleShape2D_lawn_hedge")
-
-[node name="GatePillarLeftCol" type="CollisionShape2D" parent="Walls" unique_id=814549705]
-position = Vector2(1155, 60)
-shape = SubResource("RectangleShape2D_pillar")
-
-[node name="GatePillarRightCol" type="CollisionShape2D" parent="Walls" unique_id=2042053937]
-position = Vector2(1405, 60)
-shape = SubResource("RectangleShape2D_pillar")
 
 [node name="WorldYSort" type="Node2D" parent="." unique_id=1481836110]
 y_sort_enabled = true
@@ -237,76 +197,47 @@ edu_body = "Kegunaan Asli: Rempah dapur untuk menambah aroma gurih pada masakan 
 
 Kenapa Bukan Ini: Lengkuas lebih berfungsi sebagai bumbu dapur, bukan 4 herbal perawatan kulit target di Level 1."
 
-[node name="Kencur" parent="WorldYSort/Plants" unique_id=2001583787 instance=ExtResource("3_plant_scene")]
-position = Vector2(760, 660)
-plant_name = "Kencur"
-plant_texture = ExtResource("9_binahong")
-hint_description = "Tanaman rimpang kecil beraroma khas segar yang sering dihaluskan untuk minuman beras kencur atau sambal."
-is_skin_herbal = false
-edu_title = "Kegunaan Asli & Kenapa Bukan Ini"
-edu_body = "Kegunaan Asli: Bahan jamu beras kencur yang menyegarkan tenggorokan dan bumbu dapur tradisional.
-
-Kenapa Bukan Ini: Kencur lebih sering diminum atau dipakai memasak, bukan target herbal oles kulit Kadita."
-
-[node name="Kemangi" parent="WorldYSort/Plants" unique_id=1218150322 instance=ExtResource("3_plant_scene")]
-position = Vector2(1800, 940)
-plant_name = "Kemangi"
-plant_texture = ExtResource("12_daun_pandan")
-hint_description = "Daun hijau kecil beraroma wangi segar yang biasa dipetik langsung sebagai lalapan makan."
-is_skin_herbal = false
-edu_title = "Kegunaan Asli & Kenapa Bukan Ini"
-edu_body = "Kegunaan Asli: Tanaman dapur yang segar dimakan sebagai lalapan dan pengharum pepes atau hidangan ikan.
-
-Kenapa Bukan Ini: Kemangi adalah daun lalapan/bumbu dapur, bukan herbal utama untuk meredakan luka kulit."
-
 [node name="Hazards" type="Node2D" parent="WorldYSort" unique_id=1424013305]
 y_sort_enabled = true
 
 [node name="Semak1" parent="WorldYSort/Hazards" unique_id=168001263 instance=ExtResource("4_hazard_scene")]
-position = Vector2(440, 650)
-pulsing_thorns = true
-pulse_speed = 2.3
+position = Vector2(1240, 840)
 
 [node name="Semak2" parent="WorldYSort/Hazards" unique_id=2144479754 instance=ExtResource("4_hazard_scene")]
-position = Vector2(440, 955)
+position = Vector2(2600, 840)
 
 [node name="Semak3" parent="WorldYSort/Hazards" unique_id=1752954273 instance=ExtResource("4_hazard_scene")]
-position = Vector2(1090, 620)
-pulsing_thorns = true
-pulse_speed = 2.0
+position = Vector2(1240, 1720)
 
 [node name="Semak4" parent="WorldYSort/Hazards" unique_id=225471728 instance=ExtResource("4_hazard_scene")]
-position = Vector2(1470, 980)
-pulsing_thorns = true
-pulse_speed = 2.4
+position = Vector2(2600, 1720)
 
 [node name="Semak5" parent="WorldYSort/Hazards" unique_id=246437825 instance=ExtResource("4_hazard_scene")]
-position = Vector2(2110, 650)
+position = Vector2(760, 420)
 
 [node name="Semak6" parent="WorldYSort/Hazards" unique_id=751739474 instance=ExtResource("4_hazard_scene")]
-position = Vector2(2085, 991)
-pulsing_thorns = true
-pulse_speed = 2.1
+position = Vector2(3080, 420)
 
 [node name="Semak7" parent="WorldYSort/Hazards" unique_id=329568348 instance=ExtResource("4_hazard_scene")]
-position = Vector2(1480, 1210)
+position = Vector2(520, 1920)
 
 [node name="Semak8" parent="WorldYSort/Hazards" unique_id=1497106255 instance=ExtResource("4_hazard_scene")]
-position = Vector2(740, 260)
+position = Vector2(3320, 1920)
 
 [node name="Semak9" parent="WorldYSort/Hazards" unique_id=2075600595 instance=ExtResource("4_hazard_scene")]
-position = Vector2(1820, 260)
-pulsing_thorns = true
-pulse_speed = 2.5
+position = Vector2(1300, 2120)
 
 [node name="Semak10" parent="WorldYSort/Hazards" unique_id=1116905308 instance=ExtResource("4_hazard_scene")]
-position = Vector2(740, 1340)
+position = Vector2(2540, 2120)
 
 [node name="Semak11" parent="WorldYSort/Hazards" unique_id=1509080887 instance=ExtResource("4_hazard_scene")]
-position = Vector2(1820, 1340)
+position = Vector2(160, 1600)
+
+[node name="Semak12" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard_scene")]
+position = Vector2(3680, 1600)
 
 [node name="Player" parent="WorldYSort" unique_id=1302271854 instance=ExtResource("2_player_scene")]
-position = Vector2(1280, 800)
+position = Vector2(1920, 600)
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1970643952]
 
@@ -365,7 +296,7 @@ mouse_filter = 2
 
 [node name="PreviewCard" type="PanelContainer" parent="HUD/PreviewCenter" unique_id=2073953310]
 visible = false
-custom_minimum_size = Vector2(540, 0)
+custom_minimum_size = Vector2(680, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_popup")
 
@@ -433,7 +364,7 @@ mouse_filter = 2
 
 [node name="EduCard" type="PanelContainer" parent="HUD/EduCenter" unique_id=1025202578]
 visible = false
-custom_minimum_size = Vector2(580, 0)
+custom_minimum_size = Vector2(720, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_popup")
 
@@ -490,7 +421,7 @@ mouse_filter = 2
 
 [node name="AchievementPanel" type="PanelContainer" parent="HUD/AchievementCenter" unique_id=550384152]
 visible = false
-custom_minimum_size = Vector2(560, 0)
+custom_minimum_size = Vector2(700, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_popup")
 
@@ -544,7 +475,7 @@ mouse_filter = 2
 
 [node name="FinishPanel" type="PanelContainer" parent="HUD/FinishCenter" unique_id=1688912701]
 visible = false
-custom_minimum_size = Vector2(620, 0)
+custom_minimum_size = Vector2(700, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_popup")
 

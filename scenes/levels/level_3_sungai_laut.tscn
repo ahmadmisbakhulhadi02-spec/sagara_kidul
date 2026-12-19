@@ -15,7 +15,7 @@ seed = 77
 frequency = 0.015
 
 [sub_resource type="Gradient" id="Gradient_ground"]
-colors = PackedColorArray(0.24, 0.48, 0.25, 1, 0.34, 0.59, 0.31, 1)
+colors = PackedColorArray(0.14, 0.28, 0.16, 1, 0.22, 0.39, 0.22, 1)
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ground"]
 width = 512
@@ -88,24 +88,31 @@ z_index = 2
 
 [node name="MudZone1" parent="MapLayers/MudZones" instance=ExtResource("6_mud")]
 position = Vector2(880, 740)
+mud_type = "slippery"
 
 [node name="MudZone2" parent="MapLayers/MudZones" instance=ExtResource("6_mud")]
 position = Vector2(1240, 1920)
+mud_type = "slow"
 
 [node name="MudZone3" parent="MapLayers/MudZones" instance=ExtResource("6_mud")]
 position = Vector2(2000, 2600)
+mud_type = "slippery"
 
 [node name="MudZone4" parent="MapLayers/MudZones" instance=ExtResource("6_mud")]
 position = Vector2(2560, 3160)
+mud_type = "slow"
 
 [node name="MudZone5" parent="MapLayers/MudZones" instance=ExtResource("6_mud")]
 position = Vector2(3560, 3840)
+mud_type = "slippery"
 
 [node name="MudZone6" parent="MapLayers/MudZones" instance=ExtResource("6_mud")]
 position = Vector2(4720, 4380)
+mud_type = "slow"
 
 [node name="MudZone7" parent="MapLayers/MudZones" instance=ExtResource("6_mud")]
 position = Vector2(4720, 4940)
+mud_type = "slippery"
 
 [node name="CoastParticles" type="CPUParticles2D" parent="MapLayers"]
 z_index = 5
@@ -443,7 +450,7 @@ mouse_filter = 2
 
 [node name="AchievementPanel" type="PanelContainer" parent="HUD/AchievementCenter"]
 visible = false
-custom_minimum_size = Vector2(580, 0)
+custom_minimum_size = Vector2(700, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_popup")
 
@@ -497,7 +504,7 @@ mouse_filter = 2
 
 [node name="FinishPanel" type="PanelContainer" parent="HUD/FinishCenter"]
 visible = false
-custom_minimum_size = Vector2(560, 0)
+custom_minimum_size = Vector2(700, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_popup")
 
