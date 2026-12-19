@@ -1,0 +1,111 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/splash_screen.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/placeholder_emblem.svg" id="2_emblem"]
+
+[sub_resource type="Gradient" id="Gradient_splash"]
+offsets = PackedFloat32Array(0, 0.52, 1)
+colors = PackedColorArray(0.03, 0.14, 0.24, 1, 0.06, 0.28, 0.36, 1, 0.04, 0.12, 0.18, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_splash"]
+gradient = SubResource("Gradient_splash")
+width = 1280
+height = 720
+fill_from = Vector2(0.5, 0)
+fill_to = Vector2(0.5, 1)
+
+[node name="SplashScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Backdrop" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_splash")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="CustomSplashBg" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="CenterBox" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ContentVBox" type="VBoxContainer" parent="CenterBox"]
+custom_minimum_size = Vector2(720, 0)
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Emblem" type="TextureRect" parent="CenterBox/ContentVBox"]
+custom_minimum_size = Vector2(180, 180)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("2_emblem")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="CenterBox/ContentVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.87, 0.44, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.12, 0.18, 0.95)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 64
+text = "SAGARA KIDUL"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="CenterBox/ContentVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.96, 0.98, 0.95)
+theme_override_font_sizes/font_size = 22
+text = "Petualangan Edukasi Legenda Putri Kadita"
+horizontal_alignment = 1
+
+[node name="SkipHint" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -54.0
+offset_bottom = -22.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.86, 0.94, 0.96, 0.8)
+theme_override_font_sizes/font_size = 15
+text = "Klik atau tekan tombol apa saja untuk melanjutkan..."
+horizontal_alignment = 1
+
+[node name="FadeOverlay" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.06, 0.1, 0)

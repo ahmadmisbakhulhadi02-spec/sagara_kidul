@@ -339,7 +339,7 @@ func _on_read_story_pressed() -> void:
 	motion_comic.play_comic(
 		"KEPINGAN CERITA 1/3 — DEWI SRENGENGE & HASUTAN IBU TIRI",
 		GameManager.get_story_comic_panels(1),
-		"Lanjut ke Skor"
+		"Lihat Skor"
 	)
 
 

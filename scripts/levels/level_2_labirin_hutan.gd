@@ -356,7 +356,7 @@ func _on_read_story_pressed() -> void:
 	motion_comic.play_comic(
 		"KEPINGAN CERITA 2/3 — TUJUH HARI TUJUH MALAM KE SELATAN",
 		GameManager.get_story_comic_panels(2),
-		"Lanjut ke Skor"
+		"Lihat Skor"
 	)
 
 

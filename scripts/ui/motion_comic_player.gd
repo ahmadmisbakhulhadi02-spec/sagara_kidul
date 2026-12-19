@@ -15,22 +15,19 @@ var active_tween: Tween = null
 var is_transitioning: bool = false
 
 @onready var root_control: Control = $Root
-@onready var header_title: Label = $Root/Center/Card/Margin/VBox/Header/HeaderTitle
-@onready var page_label: Label = $Root/Center/Card/Margin/VBox/Header/PageLabel
-@onready var skip_button: Button = $Root/Center/Card/Margin/VBox/Header/SkipButton
+@onready var skip_button: Button = $Root/SkipButton
 
-@onready var stage_viewport: Control = $Root/Center/Card/Margin/VBox/StageFrame/StageViewport
-@onready var motion_layer: Control = $Root/Center/Card/Margin/VBox/StageFrame/StageViewport/MotionLayer
-@onready var atmosphere_backdrop: TextureRect = $Root/Center/Card/Margin/VBox/StageFrame/StageViewport/MotionLayer/AtmosphereBackdrop
-@onready var illustration_texture: TextureRect = $Root/Center/Card/Margin/VBox/StageFrame/StageViewport/MotionLayer/IllustrationTexture
-@onready var purple_mist: ColorRect = $Root/Center/Card/Margin/VBox/StageFrame/StageViewport/PurpleMist
-@onready var vignette_overlay: ColorRect = $Root/Center/Card/Margin/VBox/StageFrame/StageViewport/VignetteOverlay
-@onready var transition_fade: ColorRect = $Root/Center/Card/Margin/VBox/StageFrame/StageViewport/TransitionFade
+@onready var stage_viewport: Control = $Root/StageViewport
+@onready var motion_layer: Control = $Root/StageViewport/MotionLayer
+@onready var atmosphere_backdrop: TextureRect = $Root/StageViewport/MotionLayer/AtmosphereBackdrop
+@onready var illustration_texture: TextureRect = $Root/StageViewport/MotionLayer/IllustrationTexture
+@onready var purple_mist: ColorRect = $Root/StageViewport/PurpleMist
+@onready var vignette_overlay: ColorRect = $Root/StageViewport/VignetteOverlay
+@onready var transition_fade: ColorRect = $Root/StageViewport/TransitionFade
 
-@onready var panel_title_label: Label = $Root/Center/Card/Margin/VBox/PanelTitleLabel
-@onready var narrative_label: Label = $Root/Center/Card/Margin/VBox/NarrativeScroll/NarrativeLabel
-@onready var prev_button: Button = $Root/Center/Card/Margin/VBox/Footer/PrevButton
-@onready var next_button: Button = $Root/Center/Card/Margin/VBox/Footer/NextButton
+@onready var narrative_label: Label = $Root/BottomBar/Margin/VBox/NarrativeScroll/NarrativeLabel
+@onready var prev_button: Button = $Root/BottomBar/Margin/VBox/Footer/PrevButton
+@onready var next_button: Button = $Root/BottomBar/Margin/VBox/Footer/NextButton
 
 
 func _ready() -> void:
@@ -41,7 +38,7 @@ func _ready() -> void:
 
 
 ## Memutar rangkaian panel motion komik.
-func play_comic(comic_title: String, panel_list: Array[Dictionary], finish_text: String = "Selesai") -> void:
+func play_comic(_comic_title: String, panel_list: Array[Dictionary], finish_text: String = "Selesai") -> void:
 	if panel_list.is_empty():
 		comic_finished.emit()
 		return
@@ -49,7 +46,6 @@ func play_comic(comic_title: String, panel_list: Array[Dictionary], finish_text:
 	panels = panel_list
 	current_index = 0
 	finish_label_text = finish_text
-	header_title.text = comic_title
 	root_control.visible = true
 	transition_fade.color.a = 1.0
 	_apply_panel_content(0)
@@ -72,8 +68,6 @@ func _apply_panel_content(index: int) -> void:
 	current_index = clampi(index, 0, panels.size() - 1)
 	var data: Dictionary = panels[current_index]
 
-	page_label.text = "Panel %d / %d" % [current_index + 1, panels.size()]
-	panel_title_label.text = data.get("title", "")
 	narrative_label.text = data.get("text", "")
 
 	# Buat latar atmosfer gradien lembut sesuai suasana adegan panel.
@@ -83,8 +77,8 @@ func _apply_panel_content(index: int) -> void:
 	grad.colors = PackedColorArray([top_col, bottom_col])
 	var grad_tex := GradientTexture2D.new()
 	grad_tex.gradient = grad
-	grad_tex.width = 800
-	grad_tex.height = 360
+	grad_tex.width = 1280
+	grad_tex.height = 720
 	grad_tex.fill_from = Vector2(0.5, 0.0)
 	grad_tex.fill_to = Vector2(0.5, 1.0)
 	atmosphere_backdrop.texture = grad_tex

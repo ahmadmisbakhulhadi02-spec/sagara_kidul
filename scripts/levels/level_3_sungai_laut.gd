@@ -325,7 +325,7 @@ func _on_read_story_pressed() -> void:
 	AudioManager.play_sfx("click")
 	achievement_panel.visible = false
 	current_comic_mode = "story_3"
-	motion_comic.play_comic("KEPINGAN CERITA 3/3 — LAHIRNYA NYI RARA KIDUL", GameManager.get_story_comic_panels(3), "Selesai Menonton")
+	motion_comic.play_comic("KEPINGAN CERITA 3/3 — LAHIRNYA NYI RARA KIDUL", GameManager.get_story_comic_panels(3), "Lihat Skor")
 
 
 func _on_achievement_next_pressed() -> void:

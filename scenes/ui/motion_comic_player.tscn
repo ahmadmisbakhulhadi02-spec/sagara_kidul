@@ -1,40 +1,21 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/motion_comic_player.gd" id="1_script"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_comic_card"]
-bg_color = Color(0.06, 0.14, 0.19, 0.98)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.88, 0.76, 0.36, 0.92)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stage"]
-bg_color = Color(0.09, 0.18, 0.16, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.86, 0.74, 0.34, 0.8)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
 
 [sub_resource type="Gradient" id="Gradient_stage_default"]
 colors = PackedColorArray(0.14, 0.3, 0.24, 1, 0.26, 0.44, 0.3, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_stage_default"]
 gradient = SubResource("Gradient_stage_default")
-width = 800
-height = 360
+width = 1280
+height = 720
 fill_from = Vector2(0.5, 0)
 fill_to = Vector2(0.5, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bottom_bar"]
+bg_color = Color(0.02, 0.06, 0.1, 0.48)
+border_width_top = 1
+border_color = Color(0.88, 0.76, 0.36, 0.32)
 
 [node name="MotionComicPlayer" type="CanvasLayer"]
 layer = 25
@@ -49,74 +30,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="DimBg" type="ColorRect" parent="Root"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.02, 0.05, 0.08, 0.86)
-
-[node name="Center" type="CenterContainer" parent="Root"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Card" type="PanelContainer" parent="Root/Center"]
-custom_minimum_size = Vector2(880, 610)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_comic_card")
-
-[node name="Margin" type="MarginContainer" parent="Root/Center/Card"]
-layout_mode = 2
-theme_override_constants/margin_left = 28
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 28
-theme_override_constants/margin_bottom = 20
-
-[node name="VBox" type="VBoxContainer" parent="Root/Center/Card/Margin"]
-layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="Header" type="HBoxContainer" parent="Root/Center/Card/Margin/VBox"]
-layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="HeaderTitle" type="Label" parent="Root/Center/Card/Margin/VBox/Header"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.97, 0.87, 0.54, 1)
-theme_override_font_sizes/font_size = 21
-text = "MOTION KOMIK"
-vertical_alignment = 1
-
-[node name="PageLabel" type="Label" parent="Root/Center/Card/Margin/VBox/Header"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.82, 0.94, 0.96, 1)
-theme_override_font_sizes/font_size = 15
-text = "Panel 1 / 6"
-vertical_alignment = 1
-
-[node name="SkipButton" type="Button" parent="Root/Center/Card/Margin/VBox/Header"]
-custom_minimum_size = Vector2(90, 32)
-layout_mode = 2
-text = "Lewati"
-
-[node name="StageFrame" type="PanelContainer" parent="Root/Center/Card/Margin/VBox"]
+[node name="StageViewport" type="Control" parent="Root"]
 clip_contents = true
-custom_minimum_size = Vector2(0, 315)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_stage")
-
-[node name="StageViewport" type="Control" parent="Root/Center/Card/Margin/VBox/StageFrame"]
-layout_mode = 2
-clip_contents = true
-
-[node name="MotionLayer" type="Control" parent="Root/Center/Card/Margin/VBox/StageFrame/StageViewport"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -124,7 +39,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="AtmosphereBackdrop" type="TextureRect" parent="Root/Center/Card/Margin/VBox/StageFrame/StageViewport/MotionLayer"]
+[node name="MotionLayer" type="Control" parent="Root/StageViewport"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AtmosphereBackdrop" type="TextureRect" parent="Root/StageViewport/MotionLayer"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -135,7 +58,7 @@ texture = SubResource("GradientTexture2D_stage_default")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="IllustrationTexture" type="TextureRect" parent="Root/Center/Card/Margin/VBox/StageFrame/StageViewport/MotionLayer"]
+[node name="IllustrationTexture" type="TextureRect" parent="Root/StageViewport/MotionLayer"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -145,7 +68,7 @@ grow_vertical = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="PurpleMist" type="ColorRect" parent="Root/Center/Card/Margin/VBox/StageFrame/StageViewport"]
+[node name="PurpleMist" type="ColorRect" parent="Root/StageViewport"]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -154,9 +77,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.42, 0.14, 0.56, 0.0)
+color = Color(0.42, 0.14, 0.56, 0)
 
-[node name="VignetteOverlay" type="ColorRect" parent="Root/Center/Card/Margin/VBox/StageFrame/StageViewport"]
+[node name="VignetteOverlay" type="ColorRect" parent="Root/StageViewport"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -166,7 +89,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 0)
 
-[node name="TransitionFade" type="ColorRect" parent="Root/Center/Card/Margin/VBox/StageFrame/StageViewport"]
+[node name="TransitionFade" type="ColorRect" parent="Root/StageViewport"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -176,37 +99,74 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.03, 0.06, 0.09, 0)
 
-[node name="PanelTitleLabel" type="Label" parent="Root/Center/Card/Margin/VBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.98, 0.9, 0.6, 1)
-theme_override_font_sizes/font_size = 19
-text = "Judul Panel"
-horizontal_alignment = 1
+[node name="SkipButton" type="Button" parent="Root"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -124.0
+offset_top = 18.0
+offset_right = -22.0
+offset_bottom = 54.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.98, 0.96, 0.88, 0.92)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.48, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.05, 0.08, 0.95)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 18
+text = "Lewati"
+flat = true
 
-[node name="NarrativeScroll" type="ScrollContainer" parent="Root/Center/Card/Margin/VBox"]
+[node name="BottomBar" type="PanelContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -184.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bottom_bar")
+
+[node name="Margin" type="MarginContainer" parent="Root/BottomBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 54
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 54
+theme_override_constants/margin_bottom = 16
+
+[node name="VBox" type="VBoxContainer" parent="Root/BottomBar/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="NarrativeScroll" type="ScrollContainer" parent="Root/BottomBar/Margin/VBox"]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="NarrativeLabel" type="Label" parent="Root/Center/Card/Margin/VBox/NarrativeScroll"]
+[node name="NarrativeLabel" type="Label" parent="Root/BottomBar/Margin/VBox/NarrativeScroll"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.94, 0.97, 0.98, 1)
-theme_override_font_sizes/font_size = 15
-text = "Narasi panel."
+theme_override_colors/font_color = Color(0.97, 0.99, 1, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.05, 0.08, 0.95)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 19
+text = "Narasi cerita."
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="Footer" type="HBoxContainer" parent="Root/Center/Card/Margin/VBox"]
+[node name="Footer" type="HBoxContainer" parent="Root/BottomBar/Margin/VBox"]
 layout_mode = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 20
 alignment = 1
 
-[node name="PrevButton" type="Button" parent="Root/Center/Card/Margin/VBox/Footer"]
-custom_minimum_size = Vector2(150, 42)
+[node name="PrevButton" type="Button" parent="Root/BottomBar/Margin/VBox/Footer"]
+custom_minimum_size = Vector2(170, 44)
 layout_mode = 2
+theme_override_font_sizes/font_size = 16
 text = "< Sebelumnya"
 
-[node name="NextButton" type="Button" parent="Root/Center/Card/Margin/VBox/Footer"]
-custom_minimum_size = Vector2(180, 42)
+[node name="NextButton" type="Button" parent="Root/BottomBar/Margin/VBox/Footer"]
+custom_minimum_size = Vector2(190, 44)
 layout_mode = 2
+theme_override_font_sizes/font_size = 16
 text = "Lanjut >"

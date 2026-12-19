@@ -1,60 +1,87 @@
 extends Control
-## Menu Utama Sagara Kidul (sesuai GDD Storyboard Panel 1 & Panel 2).
-## Berisi 4 tombol: PLAY, PETUNJUK, PENGATURAN AUDIO, KELUAR,
-## serta pop-up Intro Pembuka (muncul otomatis saat pertama kali klik PLAY).
+## Menu Awal Full Layar Sagara Kidul (mengikuti komposisi gambar referensi):
+## - Sisi Kiri: Logo "Sagara Kidul" + 3 tombol berbingkai emas-toska (Main, Pengaturan, Keluar)
+## - Sisi Kanan: Ilustrasi Putri Kadita (bernapas/mengambang halus) + latar ombak & istana penuh layar
+## - Pop-up Pengaturan (Volume BGM/SFX + Toggle Fullscreen + tombol Petunjuk Permainan)
+## - Pop-up Konfirmasi Keluar ("Yakin Keluar" & "Lanjut Main")
 
-@onready var play_button: Button = $CenterContainer/MainCard/CardMargin/ContentBox/MenuButtons/PlayButton
-@onready var guide_button: Button = $CenterContainer/MainCard/CardMargin/ContentBox/MenuButtons/GuideButton
-@onready var audio_button: Button = $CenterContainer/MainCard/CardMargin/ContentBox/MenuButtons/AudioButton
-@onready var quit_button: Button = $CenterContainer/MainCard/CardMargin/ContentBox/MenuButtons/QuitButton
+@onready var play_button: Button = $LayoutMargin/MainHBox/LeftColumn/MenuButtons/PlayButton
+@onready var settings_button: Button = $LayoutMargin/MainHBox/LeftColumn/MenuButtons/SettingsButton
+@onready var quit_button: Button = $LayoutMargin/MainHBox/LeftColumn/MenuButtons/QuitButton
+@onready var kadita_hero: TextureRect = $LayoutMargin/MainHBox/RightHero/KaditaHero
 
-# Pop-up Petunjuk
+@onready var popup_dim: ColorRect = $PopupDim
+
+# Pop-up Pengaturan (Audio + Fullscreen + Petunjuk)
+@onready var settings_popup: PanelContainer = $PopupOverlay/SettingsPopup
+@onready var bgm_slider: HSlider = $PopupOverlay/SettingsPopup/Margin/VBox/BgmSlider
+@onready var sfx_slider: HSlider = $PopupOverlay/SettingsPopup/Margin/VBox/SfxSlider
+@onready var bgm_value_label: Label = $PopupOverlay/SettingsPopup/Margin/VBox/BgmLabel
+@onready var sfx_value_label: Label = $PopupOverlay/SettingsPopup/Margin/VBox/SfxLabel
+@onready var fullscreen_button: Button = $PopupOverlay/SettingsPopup/Margin/VBox/FullscreenButton
+@onready var open_guide_button: Button = $PopupOverlay/SettingsPopup/Margin/VBox/OpenGuideButton
+@onready var settings_close_button: Button = $PopupOverlay/SettingsPopup/Margin/VBox/CloseSettingsButton
+
+# Pop-up Petunjuk Permainan
 @onready var guide_popup: PanelContainer = $PopupOverlay/GuidePopup
 @onready var guide_close_button: Button = $PopupOverlay/GuidePopup/Margin/VBox/CloseGuideButton
 
-# Pop-up Pengaturan Audio
-@onready var audio_popup: PanelContainer = $PopupOverlay/AudioPopup
-@onready var bgm_slider: HSlider = $PopupOverlay/AudioPopup/Margin/VBox/BgmSlider
-@onready var sfx_slider: HSlider = $PopupOverlay/AudioPopup/Margin/VBox/SfxSlider
-@onready var bgm_value_label: Label = $PopupOverlay/AudioPopup/Margin/VBox/BgmLabel
-@onready var sfx_value_label: Label = $PopupOverlay/AudioPopup/Margin/VBox/SfxLabel
-@onready var audio_close_button: Button = $PopupOverlay/AudioPopup/Margin/VBox/CloseAudioButton
-
-# Pop-up Intro Pembuka (1 gambar/panel pengantar singkat sebelum Peta Level)
+# Pop-up Intro Pembuka
 @onready var intro_popup: PanelContainer = $PopupOverlay/IntroPopup
 @onready var intro_next_button: Button = $PopupOverlay/IntroPopup/Margin/VBox/IntroNextButton
+
+# Pop-up Konfirmasi Keluar (Yakin Keluar / Lanjut Main)
+@onready var quit_popup: PanelContainer = $PopupOverlay/QuitConfirmPopup
+@onready var confirm_quit_button: Button = $PopupOverlay/QuitConfirmPopup/Margin/VBox/Buttons/ConfirmQuitButton
+@onready var cancel_quit_button: Button = $PopupOverlay/QuitConfirmPopup/Margin/VBox/Buttons/CancelQuitButton
 
 
 func _ready() -> void:
 	_hide_all_popups()
 
 	play_button.pressed.connect(_on_play_pressed)
-	guide_button.pressed.connect(_on_guide_pressed)
-	audio_button.pressed.connect(_on_audio_pressed)
+	settings_button.pressed.connect(_on_settings_pressed)
 	quit_button.pressed.connect(_on_quit_pressed)
 
+	fullscreen_button.pressed.connect(_on_fullscreen_pressed)
+	open_guide_button.pressed.connect(_on_open_guide_pressed)
+	settings_close_button.pressed.connect(_hide_all_popups)
 	guide_close_button.pressed.connect(_hide_all_popups)
-	audio_close_button.pressed.connect(_hide_all_popups)
 	intro_next_button.pressed.connect(_on_intro_next_pressed)
+	confirm_quit_button.pressed.connect(_on_confirm_quit_pressed)
+	cancel_quit_button.pressed.connect(_on_cancel_quit_pressed)
 
 	bgm_slider.value = GameManager.bgm_volume
 	sfx_slider.value = GameManager.sfx_volume
 	_update_audio_labels()
+	_update_fullscreen_label()
 	bgm_slider.value_changed.connect(_on_bgm_changed)
 	sfx_slider.value_changed.connect(_on_sfx_changed)
 
+	# Animasi mengambang halus pada ilustrasi Putri Kadita di sisi kanan
+	var float_tween := create_tween().set_loops()
+	float_tween.tween_property(kadita_hero, "position:y", -10.0, 2.2).set_trans(Tween.TRANS_SINE)
+	float_tween.tween_property(kadita_hero, "position:y", 6.0, 2.2).set_trans(Tween.TRANS_SINE)
+
 
 func _hide_all_popups() -> void:
+	popup_dim.visible = false
+	settings_popup.visible = false
 	guide_popup.visible = false
-	audio_popup.visible = false
 	intro_popup.visible = false
+	quit_popup.visible = false
+
+
+func _show_popup(target: Control) -> void:
+	_hide_all_popups()
+	popup_dim.visible = true
+	target.visible = true
 
 
 func _on_play_pressed() -> void:
 	AudioManager.play_sfx("click")
 	if not GameManager.has_seen_intro:
-		_hide_all_popups()
-		intro_popup.visible = true
+		_show_popup(intro_popup)
 	else:
 		GameManager.go_to_scene("res://scenes/ui/level_select.tscn")
 
@@ -66,16 +93,25 @@ func _on_intro_next_pressed() -> void:
 	GameManager.go_to_scene("res://scenes/ui/level_select.tscn")
 
 
-func _on_guide_pressed() -> void:
+func _on_settings_pressed() -> void:
 	AudioManager.play_sfx("click")
-	_hide_all_popups()
-	guide_popup.visible = true
+	_update_fullscreen_label()
+	_show_popup(settings_popup)
 
 
-func _on_audio_pressed() -> void:
+func _on_open_guide_pressed() -> void:
 	AudioManager.play_sfx("click")
-	_hide_all_popups()
-	audio_popup.visible = true
+	_show_popup(guide_popup)
+
+
+func _on_fullscreen_pressed() -> void:
+	AudioManager.play_sfx("click")
+	GameManager.toggle_fullscreen()
+	_update_fullscreen_label()
+
+
+func _update_fullscreen_label() -> void:
+	fullscreen_button.text = "Mode Layar: Layar Penuh (F11)" if GameManager.is_fullscreen() else "Mode Layar: Jendela / Windowed (F11)"
 
 
 func _on_bgm_changed(new_value: float) -> void:
@@ -99,4 +135,15 @@ func _update_audio_labels() -> void:
 
 
 func _on_quit_pressed() -> void:
+	AudioManager.play_sfx("click")
+	_show_popup(quit_popup)
+
+
+func _on_cancel_quit_pressed() -> void:
+	AudioManager.play_sfx("click")
+	_hide_all_popups()
+
+
+func _on_confirm_quit_pressed() -> void:
+	AudioManager.play_sfx("click")
 	get_tree().quit()
