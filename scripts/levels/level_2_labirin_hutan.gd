@@ -22,6 +22,7 @@ var gate_warning_cooldown: bool = false
 @onready var player: Player = $WorldYSort/Player
 @onready var checkpoints_container: Node2D = $WorldYSort/Checkpoints
 @onready var hazards_container: Node2D = $WorldYSort/Hazards
+@onready var spore_clouds_container: Node2D = $WorldYSort/SporeClouds
 @onready var hint_zones_container: Node2D = $HintZones
 @onready var gameplay_overlay: GameplayOverlay = $GameplayOverlay
 @onready var motion_comic: MotionComicPlayer = $MotionComicPlayer
@@ -31,13 +32,14 @@ var gate_warning_cooldown: bool = false
 @onready var score_label: Label = $HUD/TopBar/TopBarMargin/TopBarHBox/ScoreLabel
 @onready var hint_button: Button = $HUD/TopBar/TopBarMargin/TopBarHBox/HintButton
 @onready var pause_button: Button = $HUD/TopBar/TopBarMargin/TopBarHBox/PauseButton
-@onready var feedback_label: Label = $HUD/FeedbackBar/FeedbackMargin/FeedbackLabel
 
 @onready var hint_banner: PanelContainer = $HUD/HintBannerWrap/HintBanner
 @onready var hint_banner_label: Label = $HUD/HintBannerWrap/HintBanner/Margin/BannerLabel
 
 @onready var compass_box: PanelContainer = $HUD/CompassBox
+@onready var compass_needle: Node2D = $HUD/CompassBox/Margin/VBox/CompassTexture/CompassNeedle
 @onready var compass_south_badge: Label = $HUD/CompassBox/Margin/VBox/SouthBadge
+@onready var compass_distance_badge: Label = $HUD/CompassBox/Margin/VBox/DistanceBadge
 
 @onready var achievement_panel: PanelContainer = $HUD/AchievementCenter/AchievementPanel
 @onready var read_story_button: Button = $HUD/AchievementCenter/AchievementPanel/Margin/VBox/Buttons/ReadStoryButton
@@ -47,6 +49,7 @@ var gate_warning_cooldown: bool = false
 @onready var finish_summary_label: Label = $HUD/FinishCenter/FinishPanel/Margin/VBox/SummaryLabel
 @onready var replay_button: Button = $HUD/FinishCenter/FinishPanel/Margin/VBox/Buttons/ReplayButton
 @onready var finish_map_button: Button = $HUD/FinishCenter/FinishPanel/Margin/VBox/Buttons/MapButton
+@onready var next_level_button: Button = $HUD/FinishCenter/FinishPanel/Margin/VBox/Buttons/NextLevelButton
 
 
 func _ready() -> void:
@@ -78,6 +81,10 @@ func _ready() -> void:
 		if child is ForestHazard:
 			child.hazard_hit.connect(_on_hazard_hit)
 
+	for child in spore_clouds_container.get_children():
+		if child is SporeCloud:
+			child.hazard_hit.connect(_on_hazard_hit)
+
 	for hz in hint_zones_container.get_children():
 		if hz is Area2D:
 			hz.body_entered.connect(_on_hint_zone_entered.bind(hz))
@@ -89,12 +96,48 @@ func _ready() -> void:
 	achievement_next_button.pressed.connect(_on_achievement_next_pressed)
 	replay_button.pressed.connect(func() -> void: get_tree().reload_current_scene())
 	finish_map_button.pressed.connect(_on_back_map_pressed)
+	next_level_button.pressed.connect(_on_next_level_pressed)
 
 	_update_hud()
 	_show_feedback("Hutan berkabut! Jelajahi jalur utara-barat untuk menemukan Gua Pertapaan dulu.", Color(0.9, 0.96, 0.98, 1))
 
 	current_comic_mode = "intro"
 	motion_comic.play_comic("LEVEL 2 — LABIRIN TENGAH HUTAN", GameManager.get_level2_intro_comic(), "Masuki Hutan")
+
+
+func _process(delta: float) -> void:
+	if has_found_cave and compass_box.visible:
+		_update_dynamic_compass(delta)
+
+
+func _update_dynamic_compass(delta: float) -> void:
+	var target_zone: CheckpointZone = _get_next_unclaimed_checkpoint()
+	if target_zone == null:
+		return
+
+	var to_target: Vector2 = target_zone.global_position - player.global_position
+	var target_angle: float = to_target.angle() + PI * 0.5
+	compass_needle.rotation = lerp_angle(compass_needle.rotation, target_angle, delta * 6.0)
+
+	var dist: float = to_target.length()
+	if dist < 700.0:
+		compass_distance_badge.text = "Tujuan: Sangat Dekat!"
+		compass_distance_badge.add_theme_color_override("font_color", Color(1.0, 0.92, 0.44, 1))
+	elif dist < 1800.0:
+		compass_distance_badge.text = "Tujuan: Mendekat"
+		compass_distance_badge.add_theme_color_override("font_color", Color(0.62, 0.96, 0.72, 1))
+	else:
+		compass_distance_badge.text = "Tujuan: Jauh"
+		compass_distance_badge.add_theme_color_override("font_color", Color(0.74, 0.94, 0.96, 1))
+
+
+func _get_next_unclaimed_checkpoint() -> CheckpointZone:
+	var order: Array[String] = ["Branch1Correct", "Branch2Correct", "Branch3River"]
+	for node_name in order:
+		var z := checkpoints_container.get_node_or_null(node_name)
+		if z is CheckpointZone and not z.is_completed:
+			return z
+	return null
 
 
 func _is_any_modal_open() -> bool:
@@ -145,11 +188,11 @@ func _on_hint_zone_entered(body: Node, zone_area: Area2D) -> void:
 	triggered_hint_zones.append(hz_name)
 	match hz_name:
 		"HintIntersection1":
-			_show_one_shot_banner("Perhatikan pintu masuk yang memiliki Batu Berlumut dan ikuti kompas ke Selatan!", 4.0)
+			_show_one_shot_banner("Di persimpangan ini ada tanda alam yang berbeda... aku harus memperhatikannya baik-baik.", 4.0)
 		"HintIntersection2":
-			_show_one_shot_banner("Tetap ikuti arah Selatan (S) dan batu berlumut, waspadai lorong buntu!", 4.0)
+			_show_one_shot_banner("Jarum kompas mulai bereaksi. Sebaiknya aku teliti memilih jalur agar tidak masuk lorong buntu.", 4.0)
 		"HintIntersection3":
-			_show_one_shot_banner("Suara air sungai di kiri bawah mulai terdengar! Ikuti batu berlumut terakhir.", 4.0)
+			_show_one_shot_banner("Suara gemericik air sudah mulai terdengar! Tepi sungai pasti sudah dekat.", 4.0)
 
 
 func _show_one_shot_banner(text_msg: String, hold_seconds: float = 3.8) -> void:
@@ -203,7 +246,10 @@ func _on_zone_triggered(zone: CheckpointZone) -> void:
 			_show_one_shot_banner(msg, 3.4)
 			_show_feedback(msg + " (-15)", Color(1.0, 0.72, 0.52, 1))
 			if zone.return_position != Vector2.ZERO:
-				gameplay_overlay.play_brief_fade(func() -> void: player.global_position = zone.return_position)
+				gameplay_overlay.play_brief_fade(func() -> void:
+					player.set_speed_multiplier(1.0)
+					player.global_position = zone.return_position
+				)
 
 	_update_hud()
 
@@ -260,18 +306,17 @@ func _update_hud() -> void:
 	if not has_found_cave:
 		onboarding_hud.set_mission(
 			"FASE 1: CARI GUA PERTAPAAN (0/4)",
-			"Jelajahi hutan berkabut ke arah Barat untuk menemukan Gua agar Kompas aktif & Gerbang Akar terbuka."
+			"Jelajahi hutan berkabut untuk menemukan Gua Pertapaan agar petunjuk arah terbuka."
 		)
 	else:
 		onboarding_hud.set_mission(
-			"FASE 2: MENUJU SUNGAI (%d/4)" % count,
-			"Ikuti Kompas (S = Bawah) dan Batu Berlumut menuju Sungai di pojok kiri bawah. Hindari jalan buntu!"
+			"FASE 2: TEMBUS LABIRIN (%d/4)" % count,
+			"Gunakan Kompas dan amati tanda alam di persimpangan untuk menemukan aliran sungai."
 		)
 
 
-func _show_feedback(message: String, text_color: Color) -> void:
-	feedback_label.text = message
-	feedback_label.add_theme_color_override("font_color", text_color)
+func _show_feedback(_message: String, _text_color: Color) -> void:
+	pass
 
 
 func _complete_level() -> void:
@@ -311,3 +356,8 @@ func _on_back_map_pressed() -> void:
 	AudioManager.play_sfx("click")
 	GameManager.current_level_id = 0
 	GameManager.go_to_scene("res://scenes/ui/level_select.tscn")
+
+
+func _on_next_level_pressed() -> void:
+	AudioManager.play_sfx("click")
+	GameManager.go_to_scene("res://scenes/levels/level_3_sungai_laut.tscn")

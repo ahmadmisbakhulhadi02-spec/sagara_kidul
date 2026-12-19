@@ -16,53 +16,54 @@ var walkable_grid: Array = []
 const CORRIDOR_CELLS: Array[Rect2i] = [
 	# === FASE 1: START (44, 5.5) -> MINI-LABIRIN UTARA -> GUA (16, 14) ===
 	Rect2i(43, 4, 2, 11),  # Turun dari Start (x: 3010..3150, y: 280..1050)
-	# Cabang Palsu Pra-Gua 1 (Timur lalu Utara)
+	# Cabang Palsu Pra-Gua 1 (Timur -> Utara -> Timur panjang!)
 	Rect2i(44, 10, 14, 2), # Timur dari jalur start
-	Rect2i(56, 3, 2, 9),   # Naik ke buntu Pra-Gua 1 (3990, 350)
-	# Jalur utama Pra-Gua ke Barat
+	Rect2i(56, 3, 2, 9),   # Naik ke utara
+	Rect2i(56, 3, 14, 2),  # Timur panjang ke barikade (4860, 280)
+	# Jalur utama Pra-Gua ke Barat + RUANG LUAS 1 (6x5 sel)
 	Rect2i(35, 13, 10, 2), # Barat
-	Rect2i(35, 13, 2, 5),  # Turun dikit
-	# Cabang Palsu Pra-Gua 2 (Selatan lalu Timur)
+	Rect2i(30, 14, 6, 5),  # Ruang Hutan Luas 1 (Pra-Gua: x: 2100..2520, y: 980..1330)
+	# Cabang Palsu Pra-Gua 2 (Selatan lalu Timur panjang!)
 	Rect2i(35, 16, 2, 7),  # Turun palsu
-	Rect2i(35, 21, 13, 2), # Timur buntu Pra-Gua 2 (3150, 1540)
+	Rect2i(35, 21, 16, 2), # Timur panjang ke barikade (3530, 1540)
 	# Masuk sisi timur loop kiri-atas
-	Rect2i(27, 16, 10, 2),
+	Rect2i(27, 16, 6, 2),
 
 	# Area Simpangan Lingkaran kiri-atas (Gua di sisi barat loop: 1120, 980)
 	Rect2i(15, 9, 14, 2),  # Atas loop
 	Rect2i(15, 9, 2, 15),  # Kiri loop (Gua di 1120, 980)
 	Rect2i(27, 9, 2, 15),  # Kanan loop
 	Rect2i(15, 22, 14, 2), # Bawah loop
-	# Cabang Palsu Pra-Gua 3 (Utara dari atas loop lalu Barat)
+	# Cabang Palsu Pra-Gua 3 (Utara dari atas loop lalu Barat panjang!)
 	Rect2i(21, 2, 2, 8),   # Naik dari atas loop
-	Rect2i(9, 2, 14, 2),   # Barat buntu Pra-Gua 3 (840, 210)
+	Rect2i(4, 2, 19, 2),   # Barat panjang ke barikade (320, 210)
 
 	# === FASE 2: GERBANG AKAR (22, 26) -> LABIRIN SELATAN MENUJU SUNGAI ===
 	Rect2i(21, 23, 2, 13), # Turun ke Simpangan Tengah-Kiri (1540, 2450)
 
-	# Cabang Buntu 1 (Kiri-Tengah panjang)
+	# Cabang Buntu 1 (Kiri-Tengah panjang!)
 	Rect2i(11, 34, 12, 2),
 	Rect2i(11, 34, 2, 16),
-	Rect2i(5, 48, 8, 2),
+	Rect2i(2, 48, 11, 2),  # Barat panjang ke barikade (180, 3430)
 
-	# Jalur Benar Simpangan 1 -> lengkungan besar tengah-kanan -> Simpangan Tengah-Kanan (4270, 2940)
+	# Jalur Benar Simpangan 1 -> lengkungan besar tengah-kanan + RUANG LUAS 2 -> Simpangan Tengah-Kanan (4270, 2940)
 	Rect2i(22, 34, 13, 2),
 	Rect2i(33, 34, 2, 9),  # Titik 2: (2380, 2870)
 	Rect2i(33, 41, 8, 2),
 	Rect2i(39, 29, 2, 14),
 	Rect2i(39, 29, 10, 2),
-	Rect2i(47, 26, 2, 5),
+	Rect2i(46, 25, 6, 5),  # Ruang Hutan Luas 2 (Lengkungan Tengah: x: 3220..3640, y: 1750..2100)
 	Rect2i(47, 26, 15, 2),
-	# Cabang Buntu Tambahan 4 (Utara dari puncak lengkungan tengah!)
+	# Cabang Buntu Tambahan 4 (Utara dari puncak lengkungan tengah + Timur panjang!)
 	Rect2i(53, 18, 2, 9),
-	Rect2i(53, 18, 12, 2), # Buntu utara-tengah (4410, 1330)
+	Rect2i(53, 18, 18, 2), # Timur panjang ke barikade (4930, 1330)
 	Rect2i(60, 26, 2, 17), # Turun ke Simpangan Tengah-Kanan (4270, 2940)
 
-	# Cabang Buntu 2 (Kanan-Jauh sangat panjang + kait Selatan)
+	# Cabang Buntu 2 (Kanan-Jauh sangat panjang + kait Selatan panjang!)
 	Rect2i(61, 41, 15, 2),
 	Rect2i(74, 38, 2, 5),
 	Rect2i(74, 38, 16, 2),
-	Rect2i(88, 38, 2, 14),
+	Rect2i(88, 38, 2, 20), # Selatan panjang ke barikade (6230, 4020)
 
 	# Jalur Benar Simpangan 2 -> turun berliku ke Simpangan Bawah-Tengah (2870, 4340)
 	Rect2i(54, 41, 8, 2),
@@ -71,18 +72,19 @@ const CORRIDOR_CELLS: Array[Rect2i] = [
 	Rect2i(46, 51, 2, 5),
 	Rect2i(40, 51, 8, 2),
 	Rect2i(40, 51, 2, 12), # Turun ke Simpangan Bawah-Tengah (2870, 4340)
-	# Cabang Buntu Tambahan 5 (Barat dari koridor tengah-bawah!)
-	Rect2i(26, 51, 15, 2), # Buntu barat-tengah (1960, 3640)
+	# Cabang Buntu Tambahan 5 (Barat panjang dari koridor tengah-bawah!)
+	Rect2i(21, 51, 20, 2), # Barat panjang ke barikade (1510, 3640)
 
-	# Cabang Buntu 3 (Kanan-Bawah panjang + kait Utara)
+	# Cabang Buntu 3 (Kanan-Bawah panjang + kait Utara panjang!)
 	Rect2i(41, 61, 14, 2),
 	Rect2i(53, 61, 2, 5),
 	Rect2i(53, 64, 16, 2),
-	Rect2i(67, 54, 2, 12),
+	Rect2i(67, 49, 2, 17), # Utara panjang ke barikade (4760, 3470)
 
-	# Jalur Benar Simpangan 3 -> menuju Sungai biru beriak di pojok kiri bawah!
+	# Jalur Benar Simpangan 3 + RUANG LUAS 3 -> menuju Sungai biru beriak di pojok kiri bawah!
 	Rect2i(33, 61, 9, 2),
 	Rect2i(33, 61, 2, 12),
+	Rect2i(21, 69, 6, 5),  # Ruang Hutan Luas 3 (Menjelang Sungai: x: 1470..1890, y: 4830..5180)
 	Rect2i(14, 71, 21, 2), # Lurus Barat menuju Tepi Sungai (Titik 4: 1085, 5040)
 ]
 
@@ -93,16 +95,16 @@ const MOSS_CLUE_SPOTS: Array[Vector2] = [
 	Vector2(2380, 4490), Vector2(2380, 4740), # Pintu masuk Jalur Benar 4 (menuju Sungai)
 ]
 
-# Barikade ranting kering di ujung semua 8 jalan buntu (3 Pra-Gua + 5 Pasca-Gua, tanpa lumut).
+# Barikade kayu tumbang & batu besar di ujung semua 8 jalan buntu (terlihat jelas ~220px sebelum trigger!).
 const DEAD_END_BARRICADES: Array[Vector2] = [
-	Vector2(3990, 250),  # Pra-Gua 1
-	Vector2(3310, 1540), # Pra-Gua 2
-	Vector2(670, 210),   # Pra-Gua 3
-	Vector2(390, 3430),  # Buntu 1 (kiri tengah)
-	Vector2(6230, 3590), # Buntu 2 (kanan jauh)
-	Vector2(4760, 3810), # Buntu 3 (kanan bawah)
-	Vector2(4500, 1330), # Buntu 4 (utara lengkungan)
-	Vector2(1860, 3640), # Buntu 5 (barat tengah)
+	Vector2(4860, 280),  # Pra-Gua 1
+	Vector2(3530, 1540), # Pra-Gua 2
+	Vector2(320, 210),   # Pra-Gua 3
+	Vector2(180, 3430),  # Buntu 1 (kiri tengah)
+	Vector2(6230, 4020), # Buntu 2 (kanan jauh)
+	Vector2(4760, 3470), # Buntu 3 (kanan bawah)
+	Vector2(4930, 1330), # Buntu 4 (utara lengkungan)
+	Vector2(1510, 3640), # Buntu 5 (barat tengah)
 ]
 
 
@@ -261,11 +263,15 @@ func _draw_moss_clues() -> void:
 
 
 func _draw_dead_end_barricades() -> void:
+	# Barikade batang kayu tumbang & batu besar (sangat jelas terlihat dari jarak ~220px!)
 	for dp in DEAD_END_BARRICADES:
-		draw_circle(dp, 32.0, Color(0.26, 0.20, 0.14, 0.92))
-		draw_circle(dp + Vector2(-12, -8), 22.0, Color(0.35, 0.27, 0.18, 0.95))
-		draw_line(dp + Vector2(-22, -14), dp + Vector2(22, 14), Color(0.48, 0.36, 0.22, 1.0), 5.0)
-		draw_line(dp + Vector2(-18, 14), dp + Vector2(20, -12), Color(0.44, 0.32, 0.19, 1.0), 4.5)
+		draw_circle(dp + Vector2(4, 10), 50.0, Color(0, 0, 0, 0.25))
+		draw_circle(dp, 46.0, Color(0.24, 0.18, 0.12, 0.96))
+		draw_circle(dp + Vector2(-22, -12), 28.0, Color(0.36, 0.34, 0.30, 0.98))
+		draw_circle(dp + Vector2(22, 12), 26.0, Color(0.32, 0.30, 0.27, 0.98))
+		draw_line(dp + Vector2(-42, -22), dp + Vector2(42, 22), Color(0.46, 0.32, 0.18, 1.0), 12.0, true)
+		draw_line(dp + Vector2(-38, 24), dp + Vector2(38, -24), Color(0.54, 0.38, 0.22, 1.0), 10.0, true)
+		draw_circle(dp + Vector2(-18, -14), 12.0, Color(0.52, 0.49, 0.44, 0.9))
 
 
 func _draw_sunbeams() -> void:

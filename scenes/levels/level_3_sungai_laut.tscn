@@ -396,16 +396,21 @@ layout_mode = 2
 text = "Petunjuk"
 
 [node name="PauseButton" type="Button" parent="HUD/TopBar/TopBarMargin/TopBarHBox"]
-custom_minimum_size = Vector2(90, 34)
+custom_minimum_size = Vector2(44, 34)
 layout_mode = 2
-text = "Jeda"
+tooltip_text = "Menu Jeda"
+theme_override_font_sizes/font_size = 20
+text = "☰"
 
 [node name="HintBannerWrap" type="CenterContainer" parent="HUD"]
-anchors_preset = 10
+anchors_preset = 12
+anchor_top = 1.0
 anchor_right = 1.0
-offset_top = 66.0
-offset_bottom = 114.0
+anchor_bottom = 1.0
+offset_top = -72.0
+offset_bottom = -18.0
 grow_horizontal = 2
+grow_vertical = 0
 mouse_filter = 2
 
 [node name="HintBanner" type="PanelContainer" parent="HUD/HintBannerWrap"]
@@ -427,30 +432,6 @@ theme_override_colors/font_color = Color(0.98, 0.95, 0.82, 1)
 theme_override_font_sizes/font_size = 15
 text = "Air sungai selalu mengalir dari tempat tinggi ke tempat yang lebih rendah—ikuti arah arusnya!"
 horizontal_alignment = 1
-
-[node name="FeedbackBar" type="PanelContainer" parent="HUD"]
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -50.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_styles/panel = SubResource("StyleBoxFlat_feedback")
-
-[node name="FeedbackMargin" type="MarginContainer" parent="HUD/FeedbackBar"]
-layout_mode = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 8
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 8
-
-[node name="FeedbackLabel" type="Label" parent="HUD/FeedbackBar/FeedbackMargin"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 15
-text = "Amati riak aliran air sungai dan tanda ekosistem pesisir menuju Pantai Selatan!"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="AchievementCenter" type="CenterContainer" parent="HUD"]
 anchors_preset = 15
@@ -566,9 +547,7 @@ text = "Peta Level"
 
 [node name="GameplayOverlay" parent="." instance=ExtResource("7_overlay")]
 level_hint_text = "LEVEL 3 — SUNGAI MENUJU LAUT:
-Ikuti 4 tanda alam menuju Pantai Selatan:
-1. Amati arah riak air yang mengalir turun & seberangi Jembatan Batu 1.
-2. Bedakan aliran utama sungai dari danau rawa diam yang keruh, lalu seberangi Jembatan Batu 2 ke Selatan dan ikuti arus ke Timur.
-3. Seberangi Jembatan Batu 3 di muara lalu ikuti deretan pohon bakau ke Selatan.
-4. Temukan tanah berpasir dan pohon kelapa di Pantai Selatan.
-Hati-hati lumpur licin (memperlambat jalan) dan tumbuhan liar berbahaya (-10)!"
+• Susuri tepi sungai dan seberangi jembatan batu dengan hati-hati.
+• Amati perbedaan antara air sungai yang terus mengalir dengan air rawa yang diam dan keruh.
+• Perhatikan perubahan tanaman dan tanah di sekitar muara sebagai tanda bahwa laut semakin dekat.
+• Waspadai genangan lumpur licin dan tumbuhan liar berbahaya di pinggir jalur!"

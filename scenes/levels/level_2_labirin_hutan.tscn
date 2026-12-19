@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3]
+[gd_scene load_steps=26 format=3]
 
 [ext_resource type="Script" path="res://scripts/levels/level_2_labirin_hutan.gd" id="1_script"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
@@ -10,6 +10,8 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/motion_comic_player.tscn" id="8_motion_comic"]
 [ext_resource type="Script" path="res://scripts/levels/forest_map_visuals.gd" id="9_forest_visuals"]
 [ext_resource type="PackedScene" path="res://scenes/ui/onboarding_hud.tscn" id="10_onboarding"]
+[ext_resource type="PackedScene" path="res://scenes/objects/spore_cloud.tscn" id="11_spore"]
+[ext_resource type="PackedScene" path="res://scenes/objects/mud_zone.tscn" id="12_mud"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_forest"]
 frequency = 0.022
@@ -116,6 +118,24 @@ stretch_mode = 6
 [node name="ForestMapVisuals" type="Node2D" parent="MapLayers"]
 script = ExtResource("9_forest_visuals")
 
+[node name="MudZones" type="Node2D" parent="MapLayers"]
+z_index = 2
+
+[node name="ForestMud1" parent="MapLayers/MudZones" instance=ExtResource("12_mud")]
+position = Vector2(2310, 1155)
+
+[node name="ForestMud2" parent="MapLayers/MudZones" instance=ExtResource("12_mud")]
+position = Vector2(3430, 1925)
+
+[node name="ForestMud3" parent="MapLayers/MudZones" instance=ExtResource("12_mud")]
+position = Vector2(3850, 3440)
+
+[node name="ForestMud4" parent="MapLayers/MudZones" instance=ExtResource("12_mud")]
+position = Vector2(2870, 4000)
+
+[node name="ForestMud5" parent="MapLayers/MudZones" instance=ExtResource("12_mud")]
+position = Vector2(1680, 5005)
+
 [node name="ForestFireflies" type="CPUParticles2D" parent="."]
 z_index = 16
 position = Vector2(3360, 2835)
@@ -190,6 +210,7 @@ position = Vector2(2870, 4340)
 shape = SubResource("CircleShape2D_hint")
 
 [node name="WorldYSort" type="Node2D" parent="."]
+z_index = 3
 y_sort_enabled = true
 
 [node name="Checkpoints" type="Node2D" parent="WorldYSort"]
@@ -234,7 +255,7 @@ requires_cave = true
 feedback_message = "Kamu berhasil keluar dari labirin hutan dan tiba di aliran Sungai!"
 
 [node name="PreDeadEnd1" parent="WorldYSort/Checkpoints" instance=ExtResource("3_zone")]
-position = Vector2(3990, 420)
+position = Vector2(4640, 280)
 zone_id = "lv2_pre_dead_1"
 zone_type = "dead_end"
 requires_cave = false
@@ -242,7 +263,7 @@ show_icon = false
 return_position = Vector2(3080, 770)
 
 [node name="PreDeadEnd2" parent="WorldYSort/Checkpoints" instance=ExtResource("3_zone")]
-position = Vector2(3150, 1540)
+position = Vector2(3310, 1540)
 zone_id = "lv2_pre_dead_2"
 zone_type = "dead_end"
 requires_cave = false
@@ -250,7 +271,7 @@ show_icon = false
 return_position = Vector2(2520, 1190)
 
 [node name="PreDeadEnd3" parent="WorldYSort/Checkpoints" instance=ExtResource("3_zone")]
-position = Vector2(840, 210)
+position = Vector2(540, 210)
 zone_id = "lv2_pre_dead_3"
 zone_type = "dead_end"
 requires_cave = false
@@ -258,7 +279,7 @@ show_icon = false
 return_position = Vector2(1540, 700)
 
 [node name="DeadEnd1MidLeft" parent="WorldYSort/Checkpoints" instance=ExtResource("3_zone")]
-position = Vector2(560, 3430)
+position = Vector2(400, 3430)
 zone_id = "lv2_dead_1"
 zone_type = "dead_end"
 requires_cave = true
@@ -266,7 +287,7 @@ show_icon = false
 return_position = Vector2(1540, 2450)
 
 [node name="DeadEnd2FarRight" parent="WorldYSort/Checkpoints" instance=ExtResource("3_zone")]
-position = Vector2(6230, 3360)
+position = Vector2(6230, 3800)
 zone_id = "lv2_dead_2"
 zone_type = "dead_end"
 requires_cave = true
@@ -274,7 +295,7 @@ show_icon = false
 return_position = Vector2(4270, 2940)
 
 [node name="DeadEnd3BottomRight" parent="WorldYSort/Checkpoints" instance=ExtResource("3_zone")]
-position = Vector2(4760, 3990)
+position = Vector2(4760, 3690)
 zone_id = "lv2_dead_3"
 zone_type = "dead_end"
 requires_cave = true
@@ -282,7 +303,7 @@ show_icon = false
 return_position = Vector2(2870, 4340)
 
 [node name="DeadEnd4NorthArch" parent="WorldYSort/Checkpoints" instance=ExtResource("3_zone")]
-position = Vector2(4340, 1330)
+position = Vector2(4710, 1330)
 zone_id = "lv2_dead_4"
 zone_type = "dead_end"
 requires_cave = true
@@ -290,7 +311,7 @@ show_icon = false
 return_position = Vector2(3780, 1890)
 
 [node name="DeadEnd5MidWest" parent="WorldYSort/Checkpoints" instance=ExtResource("3_zone")]
-position = Vector2(2030, 3640)
+position = Vector2(1730, 3640)
 zone_id = "lv2_dead_5"
 zone_type = "dead_end"
 requires_cave = true
@@ -309,8 +330,9 @@ position = Vector2(2840, 948)
 hazard_type = "pohon_rengas"
 
 [node name="ZigZag3" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard")]
-position = Vector2(2260, 1222)
+position = Vector2(2260, 1260)
 hazard_type = "sulur_rotan"
+pulsing_vine = true
 
 [node name="ZigZag4" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard")]
 position = Vector2(1740, 668)
@@ -323,6 +345,7 @@ hazard_type = "pohon_rengas"
 [node name="ZigZag6" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard")]
 position = Vector2(1508, 2240)
 hazard_type = "sulur_rotan"
+pulsing_vine = true
 
 [node name="ZigZag7" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard")]
 position = Vector2(2140, 2418)
@@ -347,6 +370,7 @@ hazard_type = "pohon_rengas"
 [node name="ZigZag12" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard")]
 position = Vector2(4302, 2320)
 hazard_type = "sulur_rotan"
+pulsing_vine = true
 
 [node name="ZigZag13" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard")]
 position = Vector2(4238, 2600)
@@ -371,6 +395,7 @@ hazard_type = "pohon_rengas"
 [node name="ZigZag18" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard")]
 position = Vector2(2040, 5008)
 hazard_type = "sulur_rotan"
+pulsing_vine = true
 
 [node name="ZigZag19" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard")]
 position = Vector2(1660, 5072)
@@ -387,6 +412,33 @@ hazard_type = "pohon_rengas"
 [node name="ZigZagDecoy3" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard")]
 position = Vector2(4220, 4518)
 hazard_type = "daun_jelatang"
+
+[node name="SporeClouds" type="Node2D" parent="WorldYSort"]
+y_sort_enabled = true
+
+[node name="Spore1" parent="WorldYSort/SporeClouds" instance=ExtResource("11_spore")]
+position = Vector2(2210, 1080)
+phase_offset = 0.0
+
+[node name="Spore2" parent="WorldYSort/SporeClouds" instance=ExtResource("11_spore")]
+position = Vector2(2410, 1230)
+phase_offset = 2.4
+
+[node name="Spore3" parent="WorldYSort/SporeClouds" instance=ExtResource("11_spore")]
+position = Vector2(3320, 1850)
+phase_offset = 1.1
+
+[node name="Spore4" parent="WorldYSort/SporeClouds" instance=ExtResource("11_spore")]
+position = Vector2(3540, 2000)
+phase_offset = 3.5
+
+[node name="Spore5" parent="WorldYSort/SporeClouds" instance=ExtResource("11_spore")]
+position = Vector2(1580, 4930)
+phase_offset = 0.6
+
+[node name="Spore6" parent="WorldYSort/SporeClouds" instance=ExtResource("11_spore")]
+position = Vector2(1780, 5080)
+phase_offset = 2.9
 
 [node name="Player" parent="WorldYSort" instance=ExtResource("2_player")]
 position = Vector2(3080, 385)
@@ -447,16 +499,21 @@ layout_mode = 2
 text = "Buku Petunjuk"
 
 [node name="PauseButton" type="Button" parent="HUD/TopBar/TopBarMargin/TopBarHBox"]
-custom_minimum_size = Vector2(90, 34)
+custom_minimum_size = Vector2(44, 34)
 layout_mode = 2
-text = "Jeda"
+tooltip_text = "Menu Jeda"
+theme_override_font_sizes/font_size = 20
+text = "☰"
 
 [node name="HintBannerWrap" type="CenterContainer" parent="HUD"]
-anchors_preset = 10
+anchors_preset = 12
+anchor_top = 1.0
 anchor_right = 1.0
-offset_top = 66.0
-offset_bottom = 114.0
+anchor_bottom = 1.0
+offset_top = -72.0
+offset_bottom = -18.0
 grow_horizontal = 2
+grow_vertical = 0
 mouse_filter = 2
 
 [node name="HintBanner" type="PanelContainer" parent="HUD/HintBannerWrap"]
@@ -487,8 +544,8 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -152.0
-offset_top = -204.0
+offset_left = -168.0
+offset_top = -224.0
 offset_right = -20.0
 offset_bottom = -60.0
 grow_horizontal = 0
@@ -504,45 +561,44 @@ theme_override_constants/margin_bottom = 8
 
 [node name="VBox" type="VBoxContainer" parent="HUD/CompassBox/Margin"]
 layout_mode = 2
-theme_override_constants/separation = 4
+theme_override_constants/separation = 3
 
 [node name="CompassTexture" type="TextureRect" parent="HUD/CompassBox/Margin/VBox"]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
+size_flags_horizontal = 4
 texture = ExtResource("6_compass_tex")
 expand_mode = 1
 stretch_mode = 5
 
+[node name="CompassNeedle" type="Node2D" parent="HUD/CompassBox/Margin/VBox/CompassTexture"]
+position = Vector2(48, 48)
+
+[node name="Pointer" type="Polygon2D" parent="HUD/CompassBox/Margin/VBox/CompassTexture/CompassNeedle"]
+color = Color(1, 0.34, 0.24, 1)
+polygon = PackedVector2Array(0, -34, 7, 2, 0, -4, -7, 2)
+
+[node name="Tail" type="Polygon2D" parent="HUD/CompassBox/Margin/VBox/CompassTexture/CompassNeedle"]
+color = Color(0.92, 0.88, 0.65, 0.9)
+polygon = PackedVector2Array(0, 26, 5, 2, 0, 6, -5, 2)
+
+[node name="Pin" type="Polygon2D" parent="HUD/CompassBox/Margin/VBox/CompassTexture/CompassNeedle"]
+color = Color(0.98, 0.86, 0.38, 1)
+polygon = PackedVector2Array(0, -5, 5, 0, 0, 5, -5, 0)
+
 [node name="SouthBadge" type="Label" parent="HUD/CompassBox/Margin/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.88, 0.44, 1)
-theme_override_font_sizes/font_size = 13
-text = "S (Selatan) ↓"
+theme_override_font_sizes/font_size = 12
+text = "Kompas Arah Tujuan"
 horizontal_alignment = 1
 
-[node name="FeedbackBar" type="PanelContainer" parent="HUD"]
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -50.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_styles/panel = SubResource("StyleBoxFlat_feedback")
-
-[node name="FeedbackMargin" type="MarginContainer" parent="HUD/FeedbackBar"]
+[node name="DistanceBadge" type="Label" parent="HUD/CompassBox/Margin/VBox"]
 layout_mode = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 8
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 8
-
-[node name="FeedbackLabel" type="Label" parent="HUD/FeedbackBar/FeedbackMargin"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 15
-text = "Hutan berkabut! Jelajahi jalur utara-barat untuk menemukan Gua Pertapaan dulu."
+theme_override_colors/font_color = Color(0.74, 0.94, 0.96, 1)
+theme_override_font_sizes/font_size = 12
+text = "Tujuan: Jauh"
 horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="AchievementCenter" type="CenterContainer" parent="HUD"]
 anchors_preset = 15
@@ -608,7 +664,7 @@ mouse_filter = 2
 
 [node name="FinishPanel" type="PanelContainer" parent="HUD/FinishCenter"]
 visible = false
-custom_minimum_size = Vector2(560, 0)
+custom_minimum_size = Vector2(620, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_popup")
 
@@ -643,20 +699,25 @@ theme_override_constants/separation = 16
 alignment = 1
 
 [node name="ReplayButton" type="Button" parent="HUD/FinishCenter/FinishPanel/Margin/VBox/Buttons"]
-custom_minimum_size = Vector2(160, 42)
+custom_minimum_size = Vector2(150, 42)
 layout_mode = 2
 text = "Ulangi Level"
 
 [node name="MapButton" type="Button" parent="HUD/FinishCenter/FinishPanel/Margin/VBox/Buttons"]
-custom_minimum_size = Vector2(160, 42)
+custom_minimum_size = Vector2(140, 42)
 layout_mode = 2
 text = "Peta Level"
 
+[node name="NextLevelButton" type="Button" parent="HUD/FinishCenter/FinishPanel/Margin/VBox/Buttons"]
+custom_minimum_size = Vector2(190, 42)
+layout_mode = 2
+text = "Level Berikutnya >"
+
 [node name="GameplayOverlay" parent="." instance=ExtResource("7_overlay_scene")]
 level_hint_text = "LEVEL 2 — LABIRIN TENGAH HUTAN:
-1. Fase 1: Jelajahi hutan berkabut ke arah Barat dan temukan Gua Pertapaan (+25) di area lingkaran agar kabut hilang, Kompas aktif, dan Gerbang Akar terbuka.
-2. Fase 2: Di setiap persimpangan, pilih jalur berbatu lumut ke arah Selatan menuju Sungai di pojok kiri bawah.
-3. Hati-hati bermanuver zig-zag melewati Daun Jelatang, Pohon Rengas, dan Sulur Rotan Berduri (-10) serta hindari jalan buntu (-15)."
+• Hutan sedang berkabut. Temukan Gua Pertapaan terlebih dahulu untuk mendapat petunjuk arah dan membuka jalan.
+• Setelah Kompas aktif, gunakan arah jarum kompas serta tanda alam di sekitar persimpangan untuk menghindari lorong buntu.
+• Amati pola rintangan hutan dan genangan lumpur sebelum melangkah agar tidak terkena penalti."
 
 [node name="MotionComicPlayer" parent="." instance=ExtResource("8_motion_comic")]
 

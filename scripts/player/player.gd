@@ -12,6 +12,7 @@ class_name Player
 @export var walk_scale: Vector2 = Vector2(0.35, 0.35)
 
 var can_move: bool = true
+var in_cutscene: bool = false
 var speed_multiplier: float = 1.0
 var last_direction: String = "depan"
 var walk_anim_time: float = 0.0
@@ -29,6 +30,10 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if in_cutscene:
+		velocity = Vector2.ZERO
+		return
+
 	if not can_move:
 		velocity = Vector2.ZERO
 		move_and_slide()
@@ -72,6 +77,18 @@ func _reset_walk_visual(delta: float) -> void:
 
 func set_speed_multiplier(mult: float) -> void:
 	speed_multiplier = clampf(mult, 0.35, 1.5)
+
+
+func play_cutscene_anim(state_prefix: String, direction_name: String) -> void:
+	last_direction = direction_name
+	_play_state(state_prefix, direction_name)
+
+
+func set_camera_zoom(target_zoom: Vector2, duration: float = 0.8) -> void:
+	if camera == null:
+		return
+	var tween := create_tween()
+	tween.tween_property(camera, "zoom", target_zoom, duration).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 
 func set_camera_limits(left: int, top: int, right: int, bottom: int) -> void:

@@ -1,0 +1,57 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/spore_cloud.gd" id="1_script"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_spore"]
+radius = 46.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_proximity"]
+radius = 135.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_name_pill"]
+bg_color = Color(0.2, 0.08, 0.24, 0.88)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.84, 0.56, 0.94, 0.85)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="SporeCloud" type="Area2D"]
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_spore")
+
+[node name="ProximityArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ProximityArea"]
+shape = SubResource("CircleShape2D_proximity")
+
+[node name="NamePill" type="PanelContainer" parent="."]
+visible = false
+z_index = 12
+offset_left = -78.0
+offset_top = -72.0
+offset_right = 78.0
+offset_bottom = -48.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_name_pill")
+
+[node name="Margin" type="MarginContainer" parent="NamePill"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 2
+
+[node name="Label" type="Label" parent="NamePill/Margin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.82, 1, 1)
+theme_override_font_sizes/font_size = 11
+text = "Kabut Spora Beracun"
+horizontal_alignment = 1

@@ -17,6 +17,7 @@ signal plant_interacted(plant: PlantSpot)
 var player_in_range: bool = false
 var mouse_hovered: bool = false
 var is_resolved: bool = false
+var last_choice_correct: bool = false
 var sway_phase: float = 0.0
 var base_scale: Vector2 = Vector2(0.125, 0.125)
 var scale_tween: Tween = null
@@ -53,7 +54,7 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if is_resolved or not player_in_range:
+	if not player_in_range:
 		return
 
 	if event.is_action_pressed("interact"):
@@ -62,8 +63,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _on_body_entered(body: Node) -> void:
-	if body is Player and not is_resolved:
+	if body is Player:
 		player_in_range = true
+		prompt_label.text = "[E] Lihat Hasil" if is_resolved else "[E] Periksa"
 		hover_panel.visible = true
 		_update_interact_highlight()
 
@@ -76,8 +78,6 @@ func _on_body_exited(body: Node) -> void:
 
 
 func _on_mouse_entered() -> void:
-	if is_resolved:
-		return
 	mouse_hovered = true
 	_update_interact_highlight()
 
@@ -89,8 +89,6 @@ func _on_mouse_exited() -> void:
 
 ## Efek visual: Sprite tanaman membesar halus (Tween skala 1.0 -> 1.1) saat dapat diinteraksi.
 func _update_interact_highlight() -> void:
-	if is_resolved:
-		return
 	var target_scale: Vector2 = base_scale * 1.1 if (player_in_range or mouse_hovered) else base_scale
 	if scale_tween != null and scale_tween.is_running():
 		scale_tween.kill()
@@ -99,9 +97,6 @@ func _update_interact_highlight() -> void:
 
 
 func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
-	if is_resolved:
-		return
-
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		plant_interacted.emit(self)
 
@@ -109,9 +104,9 @@ func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> voi
 ## Dipanggil saat tanaman benar dipilih (+25): efek kilau emas/hijau lalu tandai selesai.
 func mark_as_correct() -> void:
 	is_resolved = true
-	player_in_range = false
-	mouse_hovered = false
-	hover_panel.visible = false
+	last_choice_correct = true
+	prompt_label.text = "[E] Lihat Hasil"
+	hover_panel.visible = player_in_range
 	status_badge.text = plant_name + " ✓"
 	status_badge.add_theme_color_override("font_color", Color(0.55, 0.98, 0.65, 1))
 	status_panel.visible = true
@@ -126,9 +121,9 @@ func mark_as_correct() -> void:
 ## Dipanggil saat tanaman pengecoh dipilih (-15): tandai sudah dicoba agar tidak kena penalti 2x.
 func mark_as_tried_wrong() -> void:
 	is_resolved = true
-	player_in_range = false
-	mouse_hovered = false
-	hover_panel.visible = false
+	last_choice_correct = false
+	prompt_label.text = "[E] Lihat Hasil"
+	hover_panel.visible = player_in_range
 	status_badge.text = plant_name + " ✗"
 	status_badge.add_theme_color_override("font_color", Color(1.0, 0.72, 0.48, 1))
 	status_panel.visible = true

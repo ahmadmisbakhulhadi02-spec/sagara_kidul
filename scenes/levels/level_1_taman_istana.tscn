@@ -1,35 +1,33 @@
-[gd_scene load_steps=27 format=3]
+[gd_scene format=3 uid="uid://vwwxig4e277y"]
 
-[ext_resource type="Script" path="res://scripts/levels/level_1_taman_istana.gd" id="1_level1_script"]
+[ext_resource type="Script" uid="uid://cgrkv718xw660" path="res://scripts/levels/level_1_taman_istana.gd" id="1_level1_script"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player_scene"]
 [ext_resource type="PackedScene" path="res://scenes/objects/plant_spot.tscn" id="3_plant_scene"]
 [ext_resource type="PackedScene" path="res://scenes/objects/hazard_bush.tscn" id="4_hazard_scene"]
 [ext_resource type="PackedScene" path="res://scenes/ui/gameplay_overlay.tscn" id="5_overlay_scene"]
-[ext_resource type="Texture2D" path="res://assets/objects/lidah_buaya.png" id="6_lidah_buaya"]
-[ext_resource type="Texture2D" path="res://assets/objects/daun_jarak.png" id="7_daun_jarak"]
-[ext_resource type="Texture2D" path="res://assets/objects/kunyit.png" id="8_kunyit"]
-[ext_resource type="Texture2D" path="res://assets/objects/binahong.png" id="9_binahong"]
-[ext_resource type="Texture2D" path="res://assets/objects/jahe.png" id="10_jahe"]
-[ext_resource type="Texture2D" path="res://assets/objects/serai.png" id="11_serai"]
-[ext_resource type="Texture2D" path="res://assets/objects/daun_pandan.png" id="12_daun_pandan"]
+[ext_resource type="Texture2D" uid="uid://cl8b5tvhlf7y6" path="res://assets/objects/lidah_buaya.png" id="6_lidah_buaya"]
+[ext_resource type="Texture2D" uid="uid://d4k2v5afdhc0k" path="res://assets/objects/daun_jarak.png" id="7_daun_jarak"]
+[ext_resource type="Texture2D" uid="uid://h62ofrir74uu" path="res://assets/objects/kunyit.png" id="8_kunyit"]
+[ext_resource type="Texture2D" uid="uid://dl53hg3r3lbmb" path="res://assets/objects/binahong.png" id="9_binahong"]
+[ext_resource type="Texture2D" uid="uid://cugieatl266dt" path="res://assets/objects/jahe.png" id="10_jahe"]
+[ext_resource type="Texture2D" uid="uid://dqfo8i0i15x8g" path="res://assets/objects/serai.png" id="11_serai"]
+[ext_resource type="Texture2D" uid="uid://s3diufhjtmjm" path="res://assets/objects/daun_pandan.png" id="12_daun_pandan"]
 [ext_resource type="PackedScene" path="res://scenes/ui/motion_comic_player.tscn" id="13_motion_comic"]
-[ext_resource type="Script" path="res://scripts/levels/garden_map_visuals.gd" id="14_map_visuals"]
+[ext_resource type="Script" uid="uid://gko3peifg6n8" path="res://scripts/levels/garden_map_visuals.gd" id="14_map_visuals"]
 [ext_resource type="PackedScene" path="res://scenes/ui/onboarding_hud.tscn" id="15_onboarding"]
+
+[sub_resource type="Gradient" id="Gradient_grass"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(0.28, 0.43, 0.27, 1, 0.34, 0.5, 0.31, 1, 0.4, 0.56, 0.35, 1)
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_grass"]
 frequency = 0.025
 fractal_octaves = 3
 
-[sub_resource type="Gradient" id="Gradient_grass"]
-offsets = PackedFloat32Array(0, 0.55, 1)
-colors = PackedColorArray(0.28, 0.43, 0.27, 1, 0.34, 0.50, 0.31, 1, 0.40, 0.56, 0.35, 1)
-
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_grass"]
-width = 512
-height = 512
-seamless = true
-color_ramp = SubResource("Gradient_grass")
 noise = SubResource("FastNoiseLite_grass")
+color_ramp = SubResource("Gradient_grass")
+seamless = true
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_h"]
 size = Vector2(2560, 56)
@@ -47,7 +45,7 @@ size = Vector2(320, 48)
 size = Vector2(68, 92)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud"]
-bg_color = Color(0.06, 0.16, 0.22, 0.90)
+bg_color = Color(0.06, 0.16, 0.22, 0.9)
 border_width_bottom = 2
 border_color = Color(0.85, 0.71, 0.29, 0.78)
 
@@ -63,35 +61,30 @@ corner_radius_top_right = 14
 corner_radius_bottom_right = 14
 corner_radius_bottom_left = 14
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_feedback"]
-bg_color = Color(0.05, 0.13, 0.18, 0.90)
-border_width_top = 2
-border_color = Color(0.45, 0.75, 0.72, 0.65)
-
-[node name="Level1TamanIstana" type="Node2D"]
+[node name="Level1TamanIstana" type="Node2D" unique_id=1845345457]
 script = ExtResource("1_level1_script")
 
-[node name="MapLayers" type="Node2D" parent="."]
+[node name="MapLayers" type="Node2D" parent="." unique_id=1318250668]
 z_index = -10
 
-[node name="GrassBaseTexture" type="TextureRect" parent="MapLayers"]
+[node name="GrassBaseTexture" type="TextureRect" parent="MapLayers" unique_id=799500554]
 offset_right = 2560.0
 offset_bottom = 1600.0
 mouse_filter = 2
 texture = SubResource("NoiseTexture2D_grass")
 stretch_mode = 1
 
-[node name="CustomMapSlot" type="TextureRect" parent="MapLayers"]
+[node name="CustomMapSlot" type="TextureRect" parent="MapLayers" unique_id=967229373]
 offset_right = 2560.0
 offset_bottom = 1600.0
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 6
 
-[node name="GardenMapVisuals" type="Node2D" parent="MapLayers"]
+[node name="GardenMapVisuals" type="Node2D" parent="MapLayers" unique_id=1727240703]
 script = ExtResource("14_map_visuals")
 
-[node name="GardenPetals" type="CPUParticles2D" parent="."]
+[node name="GardenPetals" type="CPUParticles2D" parent="." unique_id=1363516763]
 z_index = 18
 position = Vector2(1280, 0)
 amount = 36
@@ -110,105 +103,97 @@ scale_amount_min = 4.0
 scale_amount_max = 8.0
 color = Color(1, 0.92, 0.82, 0.72)
 
-[node name="Walls" type="StaticBody2D" parent="."]
+[node name="Walls" type="StaticBody2D" parent="." unique_id=1829746928]
 
-[node name="WallTop" type="CollisionShape2D" parent="Walls"]
+[node name="WallTop" type="CollisionShape2D" parent="Walls" unique_id=1508105995]
 position = Vector2(1280, 28)
 shape = SubResource("RectangleShape2D_wall_h")
 
-[node name="WallBottom" type="CollisionShape2D" parent="Walls"]
+[node name="WallBottom" type="CollisionShape2D" parent="Walls" unique_id=987282476]
 position = Vector2(1280, 1572)
 shape = SubResource("RectangleShape2D_wall_h")
 
-[node name="WallLeft" type="CollisionShape2D" parent="Walls"]
+[node name="WallLeft" type="CollisionShape2D" parent="Walls" unique_id=25126]
 position = Vector2(28, 800)
 shape = SubResource("RectangleShape2D_wall_v")
 
-[node name="WallRight" type="CollisionShape2D" parent="Walls"]
+[node name="WallRight" type="CollisionShape2D" parent="Walls" unique_id=1023506494]
 position = Vector2(2532, 800)
 shape = SubResource("RectangleShape2D_wall_v")
 
-[node name="PondWestCol" type="CollisionShape2D" parent="Walls"]
+[node name="PondWestCol" type="CollisionShape2D" parent="Walls" unique_id=1597494387]
 position = Vector2(765, 490)
 shape = SubResource("RectangleShape2D_pond")
 
-[node name="PondEastCol" type="CollisionShape2D" parent="Walls"]
+[node name="PondEastCol" type="CollisionShape2D" parent="Walls" unique_id=217045171]
 position = Vector2(1795, 1110)
 shape = SubResource("RectangleShape2D_pond")
 
-[node name="HedgeWestLawnCol" type="CollisionShape2D" parent="Walls"]
+[node name="HedgeWestLawnCol" type="CollisionShape2D" parent="Walls" unique_id=185750656]
 position = Vector2(760, 1064)
 shape = SubResource("RectangleShape2D_lawn_hedge")
 
-[node name="HedgeEastLawnCol" type="CollisionShape2D" parent="Walls"]
+[node name="HedgeEastLawnCol" type="CollisionShape2D" parent="Walls" unique_id=1434746806]
 position = Vector2(1800, 536)
 shape = SubResource("RectangleShape2D_lawn_hedge")
 
-[node name="GatePillarLeftCol" type="CollisionShape2D" parent="Walls"]
+[node name="GatePillarLeftCol" type="CollisionShape2D" parent="Walls" unique_id=814549705]
 position = Vector2(1155, 60)
 shape = SubResource("RectangleShape2D_pillar")
 
-[node name="GatePillarRightCol" type="CollisionShape2D" parent="Walls"]
+[node name="GatePillarRightCol" type="CollisionShape2D" parent="Walls" unique_id=2042053937]
 position = Vector2(1405, 60)
 shape = SubResource("RectangleShape2D_pillar")
 
-[node name="WorldYSort" type="Node2D" parent="."]
+[node name="WorldYSort" type="Node2D" parent="." unique_id=1481836110]
 y_sort_enabled = true
 
-[node name="FirstPlantBeacon" type="Polygon2D" parent="WorldYSort"]
+[node name="FirstPlantBeacon" type="Polygon2D" parent="WorldYSort" unique_id=154091256]
 visible = false
 z_index = -2
 color = Color(1, 0.9, 0.42, 0.36)
 polygon = PackedVector2Array(-54, 0, -38, -22, 0, -30, 38, -22, 54, 0, 38, 22, 0, 30, -38, 22)
 
-[node name="Plants" type="Node2D" parent="WorldYSort"]
+[node name="Plants" type="Node2D" parent="WorldYSort" unique_id=410712617]
 y_sort_enabled = true
 
-[node name="LidahBuaya" parent="WorldYSort/Plants" instance=ExtResource("3_plant_scene")]
+[node name="LidahBuaya" parent="WorldYSort/Plants" unique_id=1014085230 instance=ExtResource("3_plant_scene")]
 position = Vector2(420, 390)
 plant_name = "Lidah Buaya"
 plant_texture = ExtResource("6_lidah_buaya")
 hint_description = "Daunnya tebal, berduri halus di tepi, dan di dalamnya terdapat gel bening yang terasa dingin."
-is_skin_herbal = true
-edu_title = "Manfaat & Cara Pakai"
 edu_body = "Manfaat: Gel bening di dalam daunnya membantu menyejukkan dan menenangkan kulit yang gatal atau perih.
 
 Cara Pakai: Belah daun lidah buaya, ambil gel beningnya, lalu oleskan lembut ke bagian kulit yang membutuhkan."
 
-[node name="DaunJarak" parent="WorldYSort/Plants" instance=ExtResource("3_plant_scene")]
+[node name="DaunJarak" parent="WorldYSort/Plants" unique_id=696450593 instance=ExtResource("3_plant_scene")]
 position = Vector2(2140, 1210)
 plant_name = "Daun Jarak"
 plant_texture = ExtResource("7_daun_jarak")
 hint_description = "Daunnya lebar menjari; bagian daunnya sering dipakai dari luar, sedangkan bijinya tidak boleh dimakan."
-is_skin_herbal = true
-edu_title = "Manfaat & Cara Pakai"
 edu_body = "Manfaat: Secara tradisional, daunnya sering dimanfaatkan untuk membantu merawat keluhan kulit ringan dari luar.
 
 Cara Pakai: Cuci bersih daunnya lalu tempelkan atau balurkan untuk pemakaian luar saja (ingat: biji jarak beracun dan tidak boleh dimakan)."
 
-[node name="Kunyit" parent="WorldYSort/Plants" instance=ExtResource("3_plant_scene")]
+[node name="Kunyit" parent="WorldYSort/Plants" unique_id=2024958982 instance=ExtResource("3_plant_scene")]
 position = Vector2(420, 1210)
 plant_name = "Kunyit"
 plant_texture = ExtResource("8_kunyit")
 hint_description = "Tanaman rimpang berwarna kuning oranye cerah yang sering dihaluskan untuk ramuan tradisional."
-is_skin_herbal = true
-edu_title = "Manfaat & Cara Pakai"
 edu_body = "Manfaat: Mengandung zat alami yang membantu menjaga kebersihan kulit dan meredakan kemerahan ringan.
 
 Cara Pakai: Parut atau haluskan kunyit secukupnya, lalu oleskan tipis ke bagian kulit luar."
 
-[node name="DaunBinahong" parent="WorldYSort/Plants" instance=ExtResource("3_plant_scene")]
+[node name="DaunBinahong" parent="WorldYSort/Plants" unique_id=1013921646 instance=ExtResource("3_plant_scene")]
 position = Vector2(2140, 390)
 plant_name = "Daun Binahong"
 plant_texture = ExtResource("9_binahong")
 hint_description = "Tanaman merambat berdaun hijau berbentuk hati yang kerap ditumbuk sebagai tanaman herbal."
-is_skin_herbal = true
-edu_title = "Manfaat & Cara Pakai"
 edu_body = "Manfaat: Dikenal sebagai tanaman herbal tradisional yang membantu mempercepat pemulihan luka ringan pada kulit.
 
 Cara Pakai: Cuci bersih beberapa lembar daun, tumbuk halus, lalu tempelkan pada bagian kulit luar."
 
-[node name="Jahe" parent="WorldYSort/Plants" instance=ExtResource("3_plant_scene")]
+[node name="Jahe" parent="WorldYSort/Plants" unique_id=491559029 instance=ExtResource("3_plant_scene")]
 position = Vector2(1010, 390)
 plant_name = "Jahe"
 plant_texture = ExtResource("10_jahe")
@@ -219,7 +204,7 @@ edu_body = "Kegunaan Asli: Rempah dapur yang sangat baik untuk menghangatkan tub
 
 Kenapa Bukan Ini: Rasa pedas dan hangat dari jahe justru bisa membuat kulit yang luka terasa perih."
 
-[node name="Serai" parent="WorldYSort/Plants" instance=ExtResource("3_plant_scene")]
+[node name="Serai" parent="WorldYSort/Plants" unique_id=199657804 instance=ExtResource("3_plant_scene")]
 position = Vector2(1550, 390)
 plant_name = "Serai"
 plant_texture = ExtResource("11_serai")
@@ -230,7 +215,7 @@ edu_body = "Kegunaan Asli: Tanaman dapur beraroma segar yang biasa dipakai sebag
 
 Kenapa Bukan Ini: Serai lebih cocok untuk penyedap makanan atau aroma alami, bukan obat utama untuk luka kulit Kadita."
 
-[node name="DaunPandan" parent="WorldYSort/Plants" instance=ExtResource("3_plant_scene")]
+[node name="DaunPandan" parent="WorldYSort/Plants" unique_id=1497320994 instance=ExtResource("3_plant_scene")]
 position = Vector2(1010, 1210)
 plant_name = "Daun Pandan"
 plant_texture = ExtResource("12_daun_pandan")
@@ -241,7 +226,7 @@ edu_body = "Kegunaan Asli: Daun beraroma harum yang sering digunakan sebagai pew
 
 Kenapa Bukan Ini: Manfaat utamanya untuk masakan dan minuman, bukan untuk menyembuhkan luka kulit."
 
-[node name="Lengkuas" parent="WorldYSort/Plants" instance=ExtResource("3_plant_scene")]
+[node name="Lengkuas" parent="WorldYSort/Plants" unique_id=635897804 instance=ExtResource("3_plant_scene")]
 position = Vector2(1550, 1210)
 plant_name = "Lengkuas"
 plant_texture = ExtResource("10_jahe")
@@ -252,7 +237,7 @@ edu_body = "Kegunaan Asli: Rempah dapur untuk menambah aroma gurih pada masakan 
 
 Kenapa Bukan Ini: Lengkuas lebih berfungsi sebagai bumbu dapur, bukan 4 herbal perawatan kulit target di Level 1."
 
-[node name="Kencur" parent="WorldYSort/Plants" instance=ExtResource("3_plant_scene")]
+[node name="Kencur" parent="WorldYSort/Plants" unique_id=2001583787 instance=ExtResource("3_plant_scene")]
 position = Vector2(760, 660)
 plant_name = "Kencur"
 plant_texture = ExtResource("9_binahong")
@@ -263,7 +248,7 @@ edu_body = "Kegunaan Asli: Bahan jamu beras kencur yang menyegarkan tenggorokan 
 
 Kenapa Bukan Ini: Kencur lebih sering diminum atau dipakai memasak, bukan target herbal oles kulit Kadita."
 
-[node name="Kemangi" parent="WorldYSort/Plants" instance=ExtResource("3_plant_scene")]
+[node name="Kemangi" parent="WorldYSort/Plants" unique_id=1218150322 instance=ExtResource("3_plant_scene")]
 position = Vector2(1800, 940)
 plant_name = "Kemangi"
 plant_texture = ExtResource("12_daun_pandan")
@@ -274,76 +259,76 @@ edu_body = "Kegunaan Asli: Tanaman dapur yang segar dimakan sebagai lalapan dan 
 
 Kenapa Bukan Ini: Kemangi adalah daun lalapan/bumbu dapur, bukan herbal utama untuk meredakan luka kulit."
 
-[node name="Hazards" type="Node2D" parent="WorldYSort"]
+[node name="Hazards" type="Node2D" parent="WorldYSort" unique_id=1424013305]
 y_sort_enabled = true
 
-[node name="Semak1" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard_scene")]
+[node name="Semak1" parent="WorldYSort/Hazards" unique_id=168001263 instance=ExtResource("4_hazard_scene")]
 position = Vector2(440, 650)
 pulsing_thorns = true
 pulse_speed = 2.3
 
-[node name="Semak2" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard_scene")]
+[node name="Semak2" parent="WorldYSort/Hazards" unique_id=2144479754 instance=ExtResource("4_hazard_scene")]
 position = Vector2(440, 955)
 
-[node name="Semak3" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard_scene")]
+[node name="Semak3" parent="WorldYSort/Hazards" unique_id=1752954273 instance=ExtResource("4_hazard_scene")]
 position = Vector2(1090, 620)
 pulsing_thorns = true
 pulse_speed = 2.0
 
-[node name="Semak4" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard_scene")]
+[node name="Semak4" parent="WorldYSort/Hazards" unique_id=225471728 instance=ExtResource("4_hazard_scene")]
 position = Vector2(1470, 980)
 pulsing_thorns = true
 pulse_speed = 2.4
 
-[node name="Semak5" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard_scene")]
+[node name="Semak5" parent="WorldYSort/Hazards" unique_id=246437825 instance=ExtResource("4_hazard_scene")]
 position = Vector2(2110, 650)
 
-[node name="Semak6" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard_scene")]
-position = Vector2(2110, 955)
+[node name="Semak6" parent="WorldYSort/Hazards" unique_id=751739474 instance=ExtResource("4_hazard_scene")]
+position = Vector2(2085, 991)
 pulsing_thorns = true
 pulse_speed = 2.1
 
-[node name="Semak7" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard_scene")]
+[node name="Semak7" parent="WorldYSort/Hazards" unique_id=329568348 instance=ExtResource("4_hazard_scene")]
 position = Vector2(1480, 1210)
 
-[node name="Semak8" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard_scene")]
+[node name="Semak8" parent="WorldYSort/Hazards" unique_id=1497106255 instance=ExtResource("4_hazard_scene")]
 position = Vector2(740, 260)
 
-[node name="Semak9" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard_scene")]
+[node name="Semak9" parent="WorldYSort/Hazards" unique_id=2075600595 instance=ExtResource("4_hazard_scene")]
 position = Vector2(1820, 260)
 pulsing_thorns = true
 pulse_speed = 2.5
 
-[node name="Semak10" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard_scene")]
+[node name="Semak10" parent="WorldYSort/Hazards" unique_id=1116905308 instance=ExtResource("4_hazard_scene")]
 position = Vector2(740, 1340)
 
-[node name="Semak11" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard_scene")]
+[node name="Semak11" parent="WorldYSort/Hazards" unique_id=1509080887 instance=ExtResource("4_hazard_scene")]
 position = Vector2(1820, 1340)
 
-[node name="Player" parent="WorldYSort" instance=ExtResource("2_player_scene")]
+[node name="Player" parent="WorldYSort" unique_id=1302271854 instance=ExtResource("2_player_scene")]
 position = Vector2(1280, 800)
 
-[node name="HUD" type="CanvasLayer" parent="."]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1970643952]
 
-[node name="TopBar" type="PanelContainer" parent="HUD"]
+[node name="TopBar" type="PanelContainer" parent="HUD" unique_id=1491423302]
 anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 56.0
 grow_horizontal = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hud")
 
-[node name="TopBarMargin" type="MarginContainer" parent="HUD/TopBar"]
+[node name="TopBarMargin" type="MarginContainer" parent="HUD/TopBar" unique_id=1183802900]
 layout_mode = 2
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 8
 
-[node name="TopBarHBox" type="HBoxContainer" parent="HUD/TopBar/TopBarMargin"]
+[node name="TopBarHBox" type="HBoxContainer" parent="HUD/TopBar/TopBarMargin" unique_id=1384202161]
 layout_mode = 2
 theme_override_constants/separation = 20
 
-[node name="MissionLabel" type="Label" parent="HUD/TopBar/TopBarMargin/TopBarHBox"]
+[node name="MissionLabel" type="Label" parent="HUD/TopBar/TopBarMargin/TopBarHBox" unique_id=1539368435]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.96, 0.88, 0.56, 1)
@@ -351,48 +336,26 @@ theme_override_font_sizes/font_size = 18
 text = "Level 1: Taman Istana  |  Herbal: 0/4"
 vertical_alignment = 1
 
-[node name="ScoreLabel" type="Label" parent="HUD/TopBar/TopBarMargin/TopBarHBox"]
+[node name="ScoreLabel" type="Label" parent="HUD/TopBar/TopBarMargin/TopBarHBox" unique_id=1595363877]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.85, 0.96, 0.96, 1)
 theme_override_font_sizes/font_size = 18
 text = "Skor: 0"
 vertical_alignment = 1
 
-[node name="HintButton" type="Button" parent="HUD/TopBar/TopBarMargin/TopBarHBox"]
+[node name="HintButton" type="Button" parent="HUD/TopBar/TopBarMargin/TopBarHBox" unique_id=272477805]
 custom_minimum_size = Vector2(120, 34)
 layout_mode = 2
 text = "Buku Petunjuk"
 
-[node name="PauseButton" type="Button" parent="HUD/TopBar/TopBarMargin/TopBarHBox"]
-custom_minimum_size = Vector2(90, 34)
+[node name="PauseButton" type="Button" parent="HUD/TopBar/TopBarMargin/TopBarHBox" unique_id=673643156]
+custom_minimum_size = Vector2(44, 34)
 layout_mode = 2
-text = "Jeda"
+tooltip_text = "Menu Jeda"
+theme_override_font_sizes/font_size = 20
+text = "☰"
 
-[node name="FeedbackBar" type="PanelContainer" parent="HUD"]
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -50.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_styles/panel = SubResource("StyleBoxFlat_feedback")
-
-[node name="FeedbackMargin" type="MarginContainer" parent="HUD/FeedbackBar"]
-layout_mode = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 8
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 8
-
-[node name="FeedbackLabel" type="Label" parent="HUD/FeedbackBar/FeedbackMargin"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 15
-text = "Dekati tanaman di petak kebun untuk melihat namanya, lalu tekan E atau Klik."
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="PreviewCenter" type="CenterContainer" parent="HUD"]
+[node name="PreviewCenter" type="CenterContainer" parent="HUD" unique_id=621155967]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -400,44 +363,44 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="PreviewCard" type="PanelContainer" parent="HUD/PreviewCenter"]
+[node name="PreviewCard" type="PanelContainer" parent="HUD/PreviewCenter" unique_id=2073953310]
 visible = false
 custom_minimum_size = Vector2(540, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_popup")
 
-[node name="Margin" type="MarginContainer" parent="HUD/PreviewCenter/PreviewCard"]
+[node name="Margin" type="MarginContainer" parent="HUD/PreviewCenter/PreviewCard" unique_id=1029108021]
 layout_mode = 2
 theme_override_constants/margin_left = 28
 theme_override_constants/margin_top = 22
 theme_override_constants/margin_right = 28
 theme_override_constants/margin_bottom = 22
 
-[node name="VBox" type="VBoxContainer" parent="HUD/PreviewCenter/PreviewCard/Margin"]
+[node name="VBox" type="VBoxContainer" parent="HUD/PreviewCenter/PreviewCard/Margin" unique_id=44763985]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Badge" type="Label" parent="HUD/PreviewCenter/PreviewCard/Margin/VBox"]
+[node name="Badge" type="Label" parent="HUD/PreviewCenter/PreviewCard/Margin/VBox" unique_id=950119697]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.76, 0.92, 0.96, 1)
 theme_override_font_sizes/font_size = 13
 text = "KARTU PETUNJUK SINGKAT (PRATINJAU)"
 horizontal_alignment = 1
 
-[node name="PreviewImage" type="TextureRect" parent="HUD/PreviewCenter/PreviewCard/Margin/VBox"]
+[node name="PreviewImage" type="TextureRect" parent="HUD/PreviewCenter/PreviewCard/Margin/VBox" unique_id=2027664432]
 custom_minimum_size = Vector2(140, 140)
 layout_mode = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="PreviewTitle" type="Label" parent="HUD/PreviewCenter/PreviewCard/Margin/VBox"]
+[node name="PreviewTitle" type="Label" parent="HUD/PreviewCenter/PreviewCard/Margin/VBox" unique_id=1519336948]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.97, 0.87, 0.54, 1)
 theme_override_font_sizes/font_size = 26
 text = "Nama Tanaman"
 horizontal_alignment = 1
 
-[node name="PreviewDesc" type="Label" parent="HUD/PreviewCenter/PreviewCard/Margin/VBox"]
+[node name="PreviewDesc" type="Label" parent="HUD/PreviewCenter/PreviewCard/Margin/VBox" unique_id=176586129]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.93, 0.97, 0.98, 1)
 theme_override_font_sizes/font_size = 16
@@ -445,22 +408,22 @@ text = "Ciri netral tanaman."
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="Buttons" type="HBoxContainer" parent="HUD/PreviewCenter/PreviewCard/Margin/VBox"]
+[node name="Buttons" type="HBoxContainer" parent="HUD/PreviewCenter/PreviewCard/Margin/VBox" unique_id=1005447804]
 layout_mode = 2
 theme_override_constants/separation = 18
 alignment = 1
 
-[node name="ChooseButton" type="Button" parent="HUD/PreviewCenter/PreviewCard/Margin/VBox/Buttons"]
+[node name="ChooseButton" type="Button" parent="HUD/PreviewCenter/PreviewCard/Margin/VBox/Buttons" unique_id=224984300]
 custom_minimum_size = Vector2(150, 44)
 layout_mode = 2
 text = "Pilih"
 
-[node name="CancelButton" type="Button" parent="HUD/PreviewCenter/PreviewCard/Margin/VBox/Buttons"]
+[node name="CancelButton" type="Button" parent="HUD/PreviewCenter/PreviewCard/Margin/VBox/Buttons" unique_id=771229516]
 custom_minimum_size = Vector2(150, 44)
 layout_mode = 2
 text = "Batal"
 
-[node name="EduCenter" type="CenterContainer" parent="HUD"]
+[node name="EduCenter" type="CenterContainer" parent="HUD" unique_id=1703240636]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -468,36 +431,36 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="EduCard" type="PanelContainer" parent="HUD/EduCenter"]
+[node name="EduCard" type="PanelContainer" parent="HUD/EduCenter" unique_id=1025202578]
 visible = false
 custom_minimum_size = Vector2(580, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_popup")
 
-[node name="Margin" type="MarginContainer" parent="HUD/EduCenter/EduCard"]
+[node name="Margin" type="MarginContainer" parent="HUD/EduCenter/EduCard" unique_id=1127837108]
 layout_mode = 2
 theme_override_constants/margin_left = 28
 theme_override_constants/margin_top = 22
 theme_override_constants/margin_right = 28
 theme_override_constants/margin_bottom = 22
 
-[node name="VBox" type="VBoxContainer" parent="HUD/EduCenter/EduCard/Margin"]
+[node name="VBox" type="VBoxContainer" parent="HUD/EduCenter/EduCard/Margin" unique_id=1964236200]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="EduBadge" type="Label" parent="HUD/EduCenter/EduCard/Margin/VBox"]
+[node name="EduBadge" type="Label" parent="HUD/EduCenter/EduCard/Margin/VBox" unique_id=1643484445]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
 text = "PILIHAN BENAR! (+25 POIN)"
 horizontal_alignment = 1
 
-[node name="EduImage" type="TextureRect" parent="HUD/EduCenter/EduCard/Margin/VBox"]
+[node name="EduImage" type="TextureRect" parent="HUD/EduCenter/EduCard/Margin/VBox" unique_id=21845716]
 custom_minimum_size = Vector2(120, 120)
 layout_mode = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="EduTitle" type="Label" parent="HUD/EduCenter/EduCard/Margin/VBox"]
+[node name="EduTitle" type="Label" parent="HUD/EduCenter/EduCard/Margin/VBox" unique_id=1275149618]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.98, 0.92, 0.65, 1)
 theme_override_font_sizes/font_size = 22
@@ -505,19 +468,19 @@ text = "Judul Edukasi"
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="EduBody" type="Label" parent="HUD/EduCenter/EduCard/Margin/VBox"]
+[node name="EduBody" type="Label" parent="HUD/EduCenter/EduCard/Margin/VBox" unique_id=671243939]
 layout_mode = 2
 theme_override_font_sizes/font_size = 15
 text = "Isi edukasi."
 autowrap_mode = 3
 
-[node name="EduCloseButton" type="Button" parent="HUD/EduCenter/EduCard/Margin/VBox"]
+[node name="EduCloseButton" type="Button" parent="HUD/EduCenter/EduCard/Margin/VBox" unique_id=1595812408]
 custom_minimum_size = Vector2(180, 42)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Lanjutkan"
 
-[node name="AchievementCenter" type="CenterContainer" parent="HUD"]
+[node name="AchievementCenter" type="CenterContainer" parent="HUD" unique_id=1683108046]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -525,53 +488,53 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="AchievementPanel" type="PanelContainer" parent="HUD/AchievementCenter"]
+[node name="AchievementPanel" type="PanelContainer" parent="HUD/AchievementCenter" unique_id=550384152]
 visible = false
 custom_minimum_size = Vector2(560, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_popup")
 
-[node name="Margin" type="MarginContainer" parent="HUD/AchievementCenter/AchievementPanel"]
+[node name="Margin" type="MarginContainer" parent="HUD/AchievementCenter/AchievementPanel" unique_id=682309095]
 layout_mode = 2
 theme_override_constants/margin_left = 30
 theme_override_constants/margin_top = 26
 theme_override_constants/margin_right = 30
 theme_override_constants/margin_bottom = 26
 
-[node name="VBox" type="VBoxContainer" parent="HUD/AchievementCenter/AchievementPanel/Margin"]
+[node name="VBox" type="VBoxContainer" parent="HUD/AchievementCenter/AchievementPanel/Margin" unique_id=2075942087]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Title" type="Label" parent="HUD/AchievementCenter/AchievementPanel/Margin/VBox"]
+[node name="Title" type="Label" parent="HUD/AchievementCenter/AchievementPanel/Margin/VBox" unique_id=1064245181]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.97, 0.87, 0.54, 1)
 theme_override_font_sizes/font_size = 26
 text = "KEPINGAN CERITA 1/3 TERBUKA!"
 horizontal_alignment = 1
 
-[node name="Body" type="Label" parent="HUD/AchievementCenter/AchievementPanel/Margin/VBox"]
+[node name="Body" type="Label" parent="HUD/AchievementCenter/AchievementPanel/Margin/VBox" unique_id=1529488372]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
 text = "Selamat! Kamu membuka \"Dewi Srengenge dan Hasutan Ibu Tiri\" (Legenda Putri Kadita Bagian 1/3) di menu Koleksi Cerita."
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="Buttons" type="HBoxContainer" parent="HUD/AchievementCenter/AchievementPanel/Margin/VBox"]
+[node name="Buttons" type="HBoxContainer" parent="HUD/AchievementCenter/AchievementPanel/Margin/VBox" unique_id=374166036]
 layout_mode = 2
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="ReadStoryButton" type="Button" parent="HUD/AchievementCenter/AchievementPanel/Margin/VBox/Buttons"]
+[node name="ReadStoryButton" type="Button" parent="HUD/AchievementCenter/AchievementPanel/Margin/VBox/Buttons" unique_id=1357893137]
 custom_minimum_size = Vector2(210, 42)
 layout_mode = 2
 text = "Putar Motion Komik (6 Panel)"
 
-[node name="NextButton" type="Button" parent="HUD/AchievementCenter/AchievementPanel/Margin/VBox/Buttons"]
+[node name="NextButton" type="Button" parent="HUD/AchievementCenter/AchievementPanel/Margin/VBox/Buttons" unique_id=493459883]
 custom_minimum_size = Vector2(160, 42)
 layout_mode = 2
 text = "Lanjut"
 
-[node name="FinishCenter" type="CenterContainer" parent="HUD"]
+[node name="FinishCenter" type="CenterContainer" parent="HUD" unique_id=2013417713]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -579,31 +542,31 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="FinishPanel" type="PanelContainer" parent="HUD/FinishCenter"]
+[node name="FinishPanel" type="PanelContainer" parent="HUD/FinishCenter" unique_id=1688912701]
 visible = false
-custom_minimum_size = Vector2(560, 0)
+custom_minimum_size = Vector2(620, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_popup")
 
-[node name="FinishMargin" type="MarginContainer" parent="HUD/FinishCenter/FinishPanel"]
+[node name="FinishMargin" type="MarginContainer" parent="HUD/FinishCenter/FinishPanel" unique_id=932513626]
 layout_mode = 2
 theme_override_constants/margin_left = 30
 theme_override_constants/margin_top = 26
 theme_override_constants/margin_right = 30
 theme_override_constants/margin_bottom = 26
 
-[node name="FinishVBox" type="VBoxContainer" parent="HUD/FinishCenter/FinishPanel/FinishMargin"]
+[node name="FinishVBox" type="VBoxContainer" parent="HUD/FinishCenter/FinishPanel/FinishMargin" unique_id=319365128]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="FinishTitleLabel" type="Label" parent="HUD/FinishCenter/FinishPanel/FinishMargin/FinishVBox"]
+[node name="FinishTitleLabel" type="Label" parent="HUD/FinishCenter/FinishPanel/FinishMargin/FinishVBox" unique_id=1900799474]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.97, 0.87, 0.54, 1)
 theme_override_font_sizes/font_size = 28
 text = "LEVEL 1 SELESAI!"
 horizontal_alignment = 1
 
-[node name="FinishSummaryLabel" type="Label" parent="HUD/FinishCenter/FinishPanel/FinishMargin/FinishVBox"]
+[node name="FinishSummaryLabel" type="Label" parent="HUD/FinishCenter/FinishPanel/FinishMargin/FinishVBox" unique_id=1477104085]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.92, 0.96, 0.97, 1)
 theme_override_font_sizes/font_size = 16
@@ -611,27 +574,33 @@ text = "Ringkasan skor dan bintang."
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="FinishButtons" type="HBoxContainer" parent="HUD/FinishCenter/FinishPanel/FinishMargin/FinishVBox"]
+[node name="FinishButtons" type="HBoxContainer" parent="HUD/FinishCenter/FinishPanel/FinishMargin/FinishVBox" unique_id=1383963368]
 layout_mode = 2
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="ReplayButton" type="Button" parent="HUD/FinishCenter/FinishPanel/FinishMargin/FinishVBox/FinishButtons"]
-custom_minimum_size = Vector2(160, 42)
+[node name="ReplayButton" type="Button" parent="HUD/FinishCenter/FinishPanel/FinishMargin/FinishVBox/FinishButtons" unique_id=782693806]
+custom_minimum_size = Vector2(150, 42)
 layout_mode = 2
 text = "Ulangi Level"
 
-[node name="FinishMenuButton" type="Button" parent="HUD/FinishCenter/FinishPanel/FinishMargin/FinishVBox/FinishButtons"]
-custom_minimum_size = Vector2(160, 42)
+[node name="FinishMenuButton" type="Button" parent="HUD/FinishCenter/FinishPanel/FinishMargin/FinishVBox/FinishButtons" unique_id=517860019]
+custom_minimum_size = Vector2(140, 42)
 layout_mode = 2
 text = "Peta Level"
 
-[node name="GameplayOverlay" parent="." instance=ExtResource("5_overlay_scene")]
+[node name="NextLevelButton" type="Button" parent="HUD/FinishCenter/FinishPanel/FinishMargin/FinishVBox/FinishButtons" unique_id=1016810249]
+custom_minimum_size = Vector2(190, 42)
+layout_mode = 2
+text = "Level Berikutnya >"
+
+[node name="GameplayOverlay" parent="." unique_id=94857070 instance=ExtResource("5_overlay_scene")]
 level_hint_text = "LEVEL 1 — TAMAN ISTANA:
-1. Dekati tanaman di petak kebun (posisinya diacak setiap bermain), lalu tekan E / Spasi / Klik untuk membuka Kartu Petunjuk.
-2. Pilih 4 tanaman herbal perawatan kulit (Lidah Buaya, Daun Jarak pemakaian luar, Kunyit, Daun Binahong).
-3. Klik Batal jika itu tanaman bumbu dapur pengecoh, dan perhatikan timing saat melewati semak berduri yang berdenyut!"
+• Dekati tanaman di petak kebun, lalu tekan E / Spasi / Klik untuk membaca Kartu Petunjuk.
+• Bedakan mana tanaman herbal untuk merawat penyakit kulit dan mana yang hanya bumbu atau pengharum masakan.
+• Klik \"Batal\" jika merasa tanaman itu bukan obat kulit (tidak mengurangi skor).
+• Hati-hati melewati semak berduri di jalur taman!"
 
-[node name="MotionComicPlayer" parent="." instance=ExtResource("13_motion_comic")]
+[node name="MotionComicPlayer" parent="." unique_id=905845122 instance=ExtResource("13_motion_comic")]
 
-[node name="OnboardingHUD" parent="." instance=ExtResource("15_onboarding")]
+[node name="OnboardingHUD" parent="." unique_id=1180527105 instance=ExtResource("15_onboarding")]

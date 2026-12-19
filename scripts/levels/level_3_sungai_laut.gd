@@ -13,6 +13,7 @@ extends Node2D
 var current_comic_mode: String = ""
 var triggered_hint_zones: Array[String] = []
 var banner_tween: Tween = null
+var is_playing_climax_cutscene: bool = false
 
 @onready var river_map_visuals: Node2D = $MapLayers/RiverMapVisuals
 @onready var walls_body: StaticBody2D = $Walls
@@ -29,7 +30,6 @@ var banner_tween: Tween = null
 @onready var score_label: Label = $HUD/TopBar/TopBarMargin/TopBarHBox/ScoreLabel
 @onready var hint_button: Button = $HUD/TopBar/TopBarMargin/TopBarHBox/HintButton
 @onready var pause_button: Button = $HUD/TopBar/TopBarMargin/TopBarHBox/PauseButton
-@onready var feedback_label: Label = $HUD/FeedbackBar/FeedbackMargin/FeedbackLabel
 
 @onready var hint_banner: PanelContainer = $HUD/HintBannerWrap/HintBanner
 @onready var hint_banner_label: Label = $HUD/HintBannerWrap/HintBanner/Margin/BannerLabel
@@ -88,7 +88,7 @@ func _ready() -> void:
 
 
 func _is_any_modal_open() -> bool:
-	return current_comic_mode != "" or achievement_panel.visible or finish_panel.visible
+	return is_playing_climax_cutscene or current_comic_mode != "" or achievement_panel.visible or finish_panel.visible
 
 
 func _on_comic_finished() -> void:
@@ -163,7 +163,7 @@ func _on_zone_triggered(zone: CheckpointZone) -> void:
 	_update_hud()
 
 	if ScoreManager.get_claimed_count() >= ScoreManager.MAX_CORRECT_POINTS:
-		_complete_level()
+		_play_sea_queen_climax_cutscene()
 
 
 func _on_hazard_hit(warning_message: String, hit_position: Vector2 = Vector2.ZERO) -> void:
@@ -203,20 +203,102 @@ func _update_hud() -> void:
 
 	match count:
 		0:
-			onboarding_hud.set_mission("MISI: IKUTI ARUS SUNGAI", "Seberangi jembatan batu & ikuti aliran air beriak (0/4).")
+			onboarding_hud.set_mission("MISI: SUSURI ALIRAN SUNGAI", "Amati arah aliran air dan seberangi jembatan batu (0/4).")
 		1:
-			onboarding_hud.set_mission("MISI: CARI ALIRAN UTAMA", "Hindari cabang rawa diam yang keruh & seberangi jembatan kedua (1/4).")
+			onboarding_hud.set_mission("MISI: PILIH ALIRAN UTAMA", "Bedakan sungai yang mengalir dari rawa yang diam (1/4).")
 		2:
-			onboarding_hud.set_mission("MISI: MENUJU MUARA BAKAU", "Susuri aliran utama ke Timur lalu cari deretan pohon bakau di muara (2/4).")
+			onboarding_hud.set_mission("MISI: CARI TANDA MUARA", "Perhatikan perubahan ekosistem di sekitar muara sungai (2/4).")
 		3:
-			onboarding_hud.set_mission("MISI: TIBA DI PANTAI SELATAN", "Ikuti tanah berpasir dan pohon kelapa menuju ombak Pantai Selatan (3/4).")
+			onboarding_hud.set_mission("MISI: MENUJU PANTAI SELATAN", "Ikuti tanda-tanda pesisir hingga tiba di tepi pantai (3/4).")
 		_:
 			onboarding_hud.set_mission("MISI SELESAI!", "Putri Kadita telah tiba di Pantai Selatan (4/4)!")
 
 
-func _show_feedback(message: String, text_color: Color) -> void:
-	feedback_label.text = message
-	feedback_label.add_theme_color_override("font_color", text_color)
+func _show_feedback(_message: String, _text_color: Color) -> void:
+	pass
+
+
+func _play_sea_queen_climax_cutscene() -> void:
+	if is_playing_climax_cutscene:
+		return
+	is_playing_climax_cutscene = true
+	player.can_move = false
+	player.in_cutscene = true
+	player.set_speed_multiplier(1.0)
+
+	# Nonaktifkan kolisi dinding laut sementara agar Kadita bisa melangkah masuk ke ombak.
+	for child in walls_body.get_children():
+		if child is CollisionShape2D:
+			child.set_deferred("disabled", true)
+
+	_show_one_shot_banner("Putri Kadita melangkah masuk ke dalam ombak Laut Selatan...", 2.4)
+	_show_feedback("Tiba di Pantai Selatan! Menyaksikan klimaks transformasi Putri Kadita...", Color(0.64, 0.98, 0.86, 1))
+
+	# Tahap 1: Kadita berjalan otomatis dari pasir pantai masuk ke ombak Laut Selatan.
+	var sea_target := Vector2(maxf(player.global_position.x, 5120.0), 5840.0)
+	player.play_cutscene_anim("walk", "depan")
+	var walk_tween := create_tween()
+	walk_tween.tween_property(player, "global_position", sea_target, 1.85).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	await walk_tween.finished
+
+	if not is_inside_tree():
+		return
+
+	# Tahap 2: Berhenti di dalam ombak, kamera zoom-in, & mulai cahaya transformasi!
+	player.play_cutscene_anim("idle", "depan")
+	player.set_camera_zoom(Vector2(1.38, 1.38), 1.0)
+
+	var aura := _SeaQueenAura.new()
+	aura.z_index = -1
+	player.add_child(aura)
+
+	var sparkles := CPUParticles2D.new()
+	sparkles.amount = 48
+	sparkles.lifetime = 1.6
+	sparkles.emission_shape = CPUParticles2D.EMISSION_SHAPE_SPHERE
+	sparkles.emission_sphere_radius = 48.0
+	sparkles.direction = Vector2(0, -1)
+	sparkles.spread = 35.0
+	sparkles.gravity = Vector2(0, -18)
+	sparkles.initial_velocity_min = 24.0
+	sparkles.initial_velocity_max = 62.0
+	sparkles.scale_amount_min = 4.0
+	sparkles.scale_amount_max = 8.0
+	sparkles.color = Color(0.45, 1.0, 0.78, 0.92)
+	sparkles.z_index = 6
+	player.add_child(sparkles)
+
+	# Kilatan cahaya kesembuhan lalu muncul Mahkota Emas & Aura Ratu Laut Selatan!
+	var flash_tween := create_tween()
+	flash_tween.tween_property(player.anim_sprite, "modulate", Color(1.6, 2.0, 1.75, 1.0), 0.55)
+	await flash_tween.finished
+
+	if not is_inside_tree():
+		return
+
+	AudioManager.play_sfx("achievement")
+	var crown := _SeaQueenCrown.new()
+	crown.position = Vector2(0, -68)
+	crown.z_index = 8
+	player.add_child(crown)
+
+	var settle_tween := create_tween()
+	settle_tween.tween_property(player.anim_sprite, "modulate", Color(0.86, 1.18, 1.02, 1.0), 0.65)
+
+	_show_one_shot_banner("Penyakit kulitnya sembuh seketika! Lahirlah Sang Ratu Laut Selatan (Nyi Rara Kidul)!", 3.2)
+	_show_feedback("Putri Kadita telah sembuh dan menjelma menjadi Ratu Laut Selatan!", Color(0.58, 1.0, 0.80, 1))
+	await get_tree().create_timer(2.8).timeout
+
+	if not is_inside_tree():
+		return
+
+	player.set_camera_zoom(Vector2.ONE, 0.5)
+	await get_tree().create_timer(0.55).timeout
+	if not is_inside_tree():
+		return
+
+	is_playing_climax_cutscene = false
+	_complete_level()
 
 
 func _complete_level() -> void:
@@ -253,3 +335,38 @@ func _on_achievement_next_pressed() -> void:
 func _on_back_map_pressed() -> void:
 	GameManager.current_level_id = 0
 	GameManager.go_to_scene("res://scenes/ui/level_select.tscn")
+
+
+class _SeaQueenAura extends Node2D:
+	var t: float = 0.0
+
+	func _process(delta: float) -> void:
+		t += delta
+		queue_redraw()
+
+	func _draw() -> void:
+		# Riak ombak & aura zamrud-emas berdenyut di sekitar Ratu Laut Selatan
+		var r1: float = 42.0 + fmod(t * 48.0, 56.0)
+		var a1: float = clampf(1.0 - (r1 - 42.0) / 56.0, 0.0, 1.0)
+		draw_arc(Vector2(0, 10), r1, 0.0, TAU, 36, Color(0.52, 0.98, 0.86, a1 * 0.85), 4.0)
+		var pulse: float = 1.0 + sin(t * 4.5) * 0.08
+		draw_circle(Vector2(0, -14), 56.0 * pulse, Color(0.14, 0.78, 0.58, 0.28))
+		draw_circle(Vector2(0, -14), 38.0 * pulse, Color(0.95, 0.86, 0.36, 0.22))
+		# Selendang pendar hijau zamrud berkibar halus
+		var wave: float = sin(t * 5.0) * 10.0
+		draw_line(Vector2(-24, -18), Vector2(-56, -4 + wave), Color(0.22, 0.92, 0.64, 0.85), 8.0, true)
+		draw_line(Vector2(24, -18), Vector2(56, -4 - wave), Color(0.22, 0.92, 0.64, 0.85), 8.0, true)
+
+
+class _SeaQueenCrown extends Node2D:
+	func _draw() -> void:
+		# Mahkota emas Ratu Laut Selatan dengan permata zamrud di tengah
+		var crown_poly := PackedVector2Array([
+			Vector2(-20, 8), Vector2(-24, -10), Vector2(-10, -2),
+			Vector2(0, -18), Vector2(10, -2), Vector2(24, -10), Vector2(20, 8)
+		])
+		draw_colored_polygon(crown_poly, Color(0.98, 0.84, 0.28, 1.0))
+		draw_polyline(crown_poly + PackedVector2Array([Vector2(-20, 8)]), Color(0.68, 0.46, 0.08, 1.0), 2.5, true)
+		draw_circle(Vector2(0, -2), 5.0, Color(0.16, 0.88, 0.56, 1.0))
+		draw_circle(Vector2(-12, 2), 3.0, Color(0.26, 0.94, 0.68, 1.0))
+		draw_circle(Vector2(12, 2), 3.0, Color(0.26, 0.94, 0.68, 1.0))

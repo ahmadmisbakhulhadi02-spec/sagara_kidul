@@ -23,7 +23,6 @@ var has_interacted_once: bool = false
 @onready var score_label: Label = $HUD/TopBar/TopBarMargin/TopBarHBox/ScoreLabel
 @onready var hint_button: Button = $HUD/TopBar/TopBarMargin/TopBarHBox/HintButton
 @onready var pause_button: Button = $HUD/TopBar/TopBarMargin/TopBarHBox/PauseButton
-@onready var feedback_label: Label = $HUD/FeedbackBar/FeedbackMargin/FeedbackLabel
 
 @onready var preview_card: PanelContainer = $HUD/PreviewCenter/PreviewCard
 @onready var preview_image: TextureRect = $HUD/PreviewCenter/PreviewCard/Margin/VBox/PreviewImage
@@ -47,6 +46,7 @@ var has_interacted_once: bool = false
 @onready var finish_summary_label: Label = $HUD/FinishCenter/FinishPanel/FinishMargin/FinishVBox/FinishSummaryLabel
 @onready var replay_button: Button = $HUD/FinishCenter/FinishPanel/FinishMargin/FinishVBox/FinishButtons/ReplayButton
 @onready var finish_map_button: Button = $HUD/FinishCenter/FinishPanel/FinishMargin/FinishVBox/FinishButtons/FinishMenuButton
+@onready var next_level_button: Button = $HUD/FinishCenter/FinishPanel/FinishMargin/FinishVBox/FinishButtons/NextLevelButton
 
 
 func _ready() -> void:
@@ -88,6 +88,7 @@ func _ready() -> void:
 	achievement_next_button.pressed.connect(_on_achievement_next_pressed)
 	replay_button.pressed.connect(_on_replay_pressed)
 	finish_map_button.pressed.connect(_on_back_map_pressed)
+	next_level_button.pressed.connect(_on_next_level_pressed)
 
 	_update_hud()
 	_show_feedback("Dekati tanaman di petak kebun (lihat penanda cahaya emas), lalu tekan E atau Klik.", Color(0.9, 0.96, 0.98, 1))
@@ -152,6 +153,11 @@ func _on_plant_interacted(plant: PlantSpot) -> void:
 	active_plant = plant
 	player.can_move = false
 
+	# Jika tanaman sudah pernah dipilih, buka kembali kartu hasil terakhir (Benar/Salah) tanpa mengubah skor.
+	if plant.is_resolved:
+		_open_edu_card(plant, plant.last_choice_correct, true)
+		return
+
 	preview_image.texture = plant.sprite.texture
 	preview_title.text = plant.plant_name
 	preview_desc.text = plant.hint_description
@@ -195,7 +201,7 @@ func _on_choose_button_pressed() -> void:
 		pending_level_complete = true
 
 
-func _open_edu_card(plant: PlantSpot, is_correct: bool) -> void:
+func _open_edu_card(plant: PlantSpot, is_correct: bool, is_review: bool = false) -> void:
 	edu_image.texture = plant.sprite.texture
 	edu_title.text = plant.plant_name + " — " + plant.edu_title
 	edu_body.text = plant.edu_body
@@ -213,14 +219,15 @@ func _open_edu_card(plant: PlantSpot, is_correct: bool) -> void:
 	if is_correct:
 		style.bg_color = Color(0.07, 0.24, 0.16, 0.97)
 		style.border_color = Color(0.46, 0.92, 0.6, 0.95)
-		edu_badge.text = "PILIHAN BENAR! (+25 POIN)"
+		edu_badge.text = "SUDAH DIPILIH — BENAR ✓ (+25 POIN)" if is_review else "PILIHAN BENAR! (+25 POIN)"
 		edu_badge.add_theme_color_override("font_color", Color(0.55, 1.0, 0.68, 1))
 	else:
 		style.bg_color = Color(0.27, 0.17, 0.08, 0.97)
 		style.border_color = Color(1.0, 0.72, 0.32, 0.95)
-		edu_badge.text = "BUKAN HERBAL KULIT (-15 POIN)"
+		edu_badge.text = "SUDAH DIPILIH — SALAH ✗ (-15 POIN)" if is_review else "BUKAN HERBAL KULIT (-15 POIN)"
 		edu_badge.add_theme_color_override("font_color", Color(1.0, 0.78, 0.42, 1))
 
+	edu_close_button.text = "Tutup" if is_review else "Lanjutkan"
 	edu_card.add_theme_stylebox_override("panel", style)
 	edu_card.visible = true
 
@@ -273,13 +280,12 @@ func _update_hud() -> void:
 	score_label.text = "Skor: %d" % ScoreManager.get_final_score()
 	onboarding_hud.set_mission(
 		"MISI TAMAN ISTANA (%d/%d)" % [count, ScoreManager.MAX_CORRECT_POINTS],
-		"Temukan 4 tanaman herbal kulit. Baca Kartu Petunjuk dulu, waspadai semak berduri!"
+		"Temukan 4 tanaman herbal pereda sakit kulit. Periksa ciri-cirinya lewat Kartu Petunjuk!"
 	)
 
 
-func _show_feedback(message: String, text_color: Color) -> void:
-	feedback_label.text = message
-	feedback_label.add_theme_color_override("font_color", text_color)
+func _show_feedback(_message: String, _text_color: Color) -> void:
+	pass
 
 
 func _complete_level() -> void:
@@ -324,3 +330,8 @@ func _on_back_map_pressed() -> void:
 	AudioManager.play_sfx("click")
 	GameManager.current_level_id = 0
 	GameManager.go_to_scene("res://scenes/ui/level_select.tscn")
+
+
+func _on_next_level_pressed() -> void:
+	AudioManager.play_sfx("click")
+	GameManager.go_to_scene("res://scenes/levels/level_2_labirin_hutan.tscn")
