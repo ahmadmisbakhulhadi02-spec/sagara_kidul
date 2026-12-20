@@ -1,10 +1,10 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/main_screen.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/ui/main_menu_bg_hd.png" id="2_menu_bg"]
 [ext_resource type="Texture2D" path="res://assets/ui/sagara_kidul_logo_hd.png" id="3_logo_hd"]
 [ext_resource type="Texture2D" path="res://assets/ui/ui_panel_frame_hd.png" id="4_panel_frame"]
-[ext_resource type="Texture2D" path="res://assets/ui/ui_story_book_icon_hd.png" id="5_book_icon"]
+[ext_resource type="PackedScene" path="res://scenes/ui/motion_comic_player.tscn" id="5_motion_comic"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
 
@@ -117,6 +117,22 @@ corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_credit_card"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.03, 0.16, 0.2, 0.72)
+border_width_left = 2
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.88, 0.74, 0.34, 0.65)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
 [node name="Main" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -218,6 +234,22 @@ theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 28
 theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "  Pengaturan"
+flat = true
+alignment = 0
+
+[node name="AboutButton" type="Button" parent="LayoutMargin/MainHBox/LeftColumn/MenuButtons"]
+custom_minimum_size = Vector2(240, 48)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 0.92)
+theme_override_colors/font_focus_color = Color(1, 0.82, 0.36, 1)
+theme_override_colors/font_hover_color = Color(1, 0.82, 0.36, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.68, 0.22, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.08, 0.12, 0.95)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 28
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = "  Tentang"
 flat = true
 alignment = 0
 
@@ -415,50 +447,178 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_royal_pressed")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "Tutup"
 
-[node name="IntroPopup" type="PanelContainer" parent="PopupOverlay"]
+[node name="AboutPopup" type="PanelContainer" parent="PopupOverlay"]
 visible = false
-custom_minimum_size = Vector2(820, 0)
+custom_minimum_size = Vector2(900, 600)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_popup")
 
-[node name="Margin" type="MarginContainer" parent="PopupOverlay/IntroPopup"]
+[node name="Margin" type="MarginContainer" parent="PopupOverlay/AboutPopup"]
 layout_mode = 2
 theme_override_constants/margin_left = 18
-theme_override_constants/margin_top = 8
+theme_override_constants/margin_top = 6
 theme_override_constants/margin_right = 18
-theme_override_constants/margin_bottom = 12
+theme_override_constants/margin_bottom = 10
 
-[node name="VBox" type="VBoxContainer" parent="PopupOverlay/IntroPopup/Margin"]
+[node name="VBox" type="VBoxContainer" parent="PopupOverlay/AboutPopup/Margin"]
 layout_mode = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 14
 
-[node name="IntroTitle" type="Label" parent="PopupOverlay/IntroPopup/Margin/VBox"]
+[node name="Title" type="Label" parent="PopupOverlay/AboutPopup/Margin/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.9, 0.5, 1)
 theme_override_colors/font_outline_color = Color(0.02, 0.1, 0.12, 0.95)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 28
-text = "KISAH PUTRI KADITA"
+text = "TENTANG & KREDIT"
 horizontal_alignment = 1
 
-[node name="IntroImage" type="TextureRect" parent="PopupOverlay/IntroPopup/Margin/VBox"]
-custom_minimum_size = Vector2(124, 124)
+[node name="AboutScroll" type="ScrollContainer" parent="PopupOverlay/AboutPopup/Margin/VBox"]
 layout_mode = 2
-size_flags_horizontal = 4
-texture = ExtResource("5_book_icon")
-expand_mode = 1
-stretch_mode = 5
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
 
-[node name="IntroText" type="Label" parent="PopupOverlay/IntroPopup/Margin/VBox"]
+[node name="ContentVBox" type="VBoxContainer" parent="PopupOverlay/AboutPopup/Margin/VBox/AboutScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="SecAboutHeader" type="Label" parent="PopupOverlay/AboutPopup/Margin/VBox/AboutScroll/ContentVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.46, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.08, 0.12, 0.95)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 20
+text = "✦  Tentang Sagara Kidul & Tujuan Edukasi"
+
+[node name="SecAboutBody" type="Label" parent="PopupOverlay/AboutPopup/Margin/VBox/AboutScroll/ContentVBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.97, 0.95, 1)
-theme_override_font_sizes/font_size = 18
-text = "Putri Kadita terkena kutukan penyakit kulit yang tidak mampu disembuhkan para tabib istana. Ia pun memulai perjalanan untuk mencari cara meringankan sakitnya hingga menemukan petunjuk menuju Laut Selatan."
-horizontal_alignment = 1
+theme_override_font_sizes/font_size = 16
+text = "Sagara Kidul adalah game edukasi petualangan 2D top-down yang dirancang ramah untuk anak SD usia 7–12 tahun, terinspirasi dari legenda rakyat Sunda tentang Putri Kadita (Nyi Rara Kidul).
+
+Melalui 3 tahap petualangan tanpa Game Over, pemain diajak belajar sambil bermain:
+• Level 1 (Taman Istana): Mengenal tanaman herbal tradisional pereda sakit kulit (lidah buaya, daun jarak, kunyit, binahong).
+• Level 2 (Labirin Tengah Hutan): Melatih orientasi arah mata angin dan kewaspadaan terhadap tanaman liar berbahaya (daun jelatang, pohon rengas, sulur rotan berduri).
+• Level 3 (Sungai Menuju Laut): Mengenali arah aliran sungai dan ciri ekosistem muara hingga pesisir Pantai Selatan (pohon bakau & kelapa), sekaligus menanamkan nilai ketabahan dan ketulusan hati."
 autowrap_mode = 3
 
-[node name="IntroNextButton" type="Button" parent="PopupOverlay/IntroPopup/Margin/VBox"]
-custom_minimum_size = Vector2(220, 48)
+[node name="Sep1" type="HSeparator" parent="PopupOverlay/AboutPopup/Margin/VBox/AboutScroll/ContentVBox"]
+layout_mode = 2
+
+[node name="SecTeamHeader" type="Label" parent="PopupOverlay/AboutPopup/Margin/VBox/AboutScroll/ContentVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.46, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.08, 0.12, 0.95)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 20
+text = "✦  Tim Pengembang"
+
+[node name="Member1Card" type="PanelContainer" parent="PopupOverlay/AboutPopup/Margin/VBox/AboutScroll/ContentVBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_credit_card")
+
+[node name="VBox" type="VBoxContainer" parent="PopupOverlay/AboutPopup/Margin/VBox/AboutScroll/ContentVBox/Member1Card"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Name" type="Label" parent="PopupOverlay/AboutPopup/Margin/VBox/AboutScroll/ContentVBox/Member1Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.58, 1)
+theme_override_font_sizes/font_size = 17
+text = "1. Ahmad Misbahul Hadi  (2024010004)"
+
+[node name="Role" type="Label" parent="PopupOverlay/AboutPopup/Margin/VBox/AboutScroll/ContentVBox/Member1Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.94, 0.88, 1)
+theme_override_font_sizes/font_size = 15
+text = "Game Designer / Project Manager"
+
+[node name="Desc" type="Label" parent="PopupOverlay/AboutPopup/Margin/VBox/AboutScroll/ContentVBox/Member1Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.96, 0.95, 0.95)
+theme_override_font_sizes/font_size = 15
+text = "Konsep, adaptasi cerita rakyat, GDD, flowchart, mekanisme, level, koordinasi jadwal."
+autowrap_mode = 3
+
+[node name="Member2Card" type="PanelContainer" parent="PopupOverlay/AboutPopup/Margin/VBox/AboutScroll/ContentVBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_credit_card")
+
+[node name="VBox" type="VBoxContainer" parent="PopupOverlay/AboutPopup/Margin/VBox/AboutScroll/ContentVBox/Member2Card"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Name" type="Label" parent="PopupOverlay/AboutPopup/Margin/VBox/AboutScroll/ContentVBox/Member2Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.58, 1)
+theme_override_font_sizes/font_size = 17
+text = "2. Muh Alaik Sabiq  (2024010017)"
+
+[node name="Role" type="Label" parent="PopupOverlay/AboutPopup/Margin/VBox/AboutScroll/ContentVBox/Member2Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.94, 0.88, 1)
+theme_override_font_sizes/font_size = 15
+text = "Game Programmer / Developer"
+
+[node name="Desc" type="Label" parent="PopupOverlay/AboutPopup/Margin/VBox/AboutScroll/ContentVBox/Member2Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.96, 0.95, 0.95)
+theme_override_font_sizes/font_size = 15
+text = "Setup project Godot 4.7.1, coding mekanisme inti, ScoreManager, 3 level, integrasi aset & build."
+autowrap_mode = 3
+
+[node name="Member3Card" type="PanelContainer" parent="PopupOverlay/AboutPopup/Margin/VBox/AboutScroll/ContentVBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_credit_card")
+
+[node name="VBox" type="VBoxContainer" parent="PopupOverlay/AboutPopup/Margin/VBox/AboutScroll/ContentVBox/Member3Card"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Name" type="Label" parent="PopupOverlay/AboutPopup/Margin/VBox/AboutScroll/ContentVBox/Member3Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.58, 1)
+theme_override_font_sizes/font_size = 17
+text = "3. Desy Wulandari  (2024010008)"
+
+[node name="Role" type="Label" parent="PopupOverlay/AboutPopup/Margin/VBox/AboutScroll/ContentVBox/Member3Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.94, 0.88, 1)
+theme_override_font_sizes/font_size = 15
+text = "UI/UX Designer / Asset Creator / Tester"
+
+[node name="Desc" type="Label" parent="PopupOverlay/AboutPopup/Margin/VBox/AboutScroll/ContentVBox/Member3Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.96, 0.95, 0.95)
+theme_override_font_sizes/font_size = 15
+text = "Desain UI/HUD, storyboard visual, aset karakter/tileset/audio, pengujian & pencatatan bug."
+autowrap_mode = 3
+
+[node name="Sep2" type="HSeparator" parent="PopupOverlay/AboutPopup/Margin/VBox/AboutScroll/ContentVBox"]
+layout_mode = 2
+
+[node name="SecRefHeader" type="Label" parent="PopupOverlay/AboutPopup/Margin/VBox/AboutScroll/ContentVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.46, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.08, 0.12, 0.95)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 20
+text = "✦  Sumber & Referensi Cerita Rakyat"
+
+[node name="SecRefBody" type="Label" parent="PopupOverlay/AboutPopup/Margin/VBox/AboutScroll/ContentVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.97, 0.95, 1)
+theme_override_font_sizes/font_size = 15
+text = "1. Anggraeni, Nita (2023). Dongeng Nusantara Jawa Barat: Putri Kandita — Asal Usul Nyai Roro Kidul. Hi-Kids (ISBN: 978-623-311-879-8).
+
+2. Rantissi, M. (Tim Bintang Indonesia) (2013). Nyi Roro Kidul = The Queen of The South Seas. Jakarta: Bintang Indonesia (ISBN: 978-602-2183-41-9).
+
+3. Indonesia Kaya (Portal Kebudayaan Indonesia). \"Cerita Rakyat Jawa Barat: Asal-usul Nyi Roro Kidul dan Kerajaannya yang Penuh Misteri\"."
+autowrap_mode = 3
+
+[node name="CloseAboutButton" type="Button" parent="PopupOverlay/AboutPopup/Margin/VBox"]
+custom_minimum_size = Vector2(200, 46)
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_default_cursor_shape = 2
@@ -468,7 +628,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_royal_normal")
 theme_override_styles/hover = SubResource("StyleBoxFlat_royal_hover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_royal_pressed")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
-text = "LANJUT >"
+text = "Tutup"
 
 [node name="QuitConfirmPopup" type="PanelContainer" parent="PopupOverlay"]
 visible = false
@@ -531,3 +691,5 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_royal_hover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_royal_pressed")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "Lanjut Main"
+
+[node name="MotionComicPlayer" parent="." instance=ExtResource("5_motion_comic")]

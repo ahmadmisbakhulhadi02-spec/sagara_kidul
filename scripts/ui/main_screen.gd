@@ -7,6 +7,7 @@ extends Control
 
 @onready var play_button: Button = $LayoutMargin/MainHBox/LeftColumn/MenuButtons/PlayButton
 @onready var settings_button: Button = $LayoutMargin/MainHBox/LeftColumn/MenuButtons/SettingsButton
+@onready var about_button: Button = $LayoutMargin/MainHBox/LeftColumn/MenuButtons/AboutButton
 @onready var quit_button: Button = $LayoutMargin/MainHBox/LeftColumn/MenuButtons/QuitButton
 
 @onready var popup_dim: ColorRect = $PopupDim
@@ -25,9 +26,13 @@ extends Control
 @onready var guide_popup: PanelContainer = $PopupOverlay/GuidePopup
 @onready var guide_close_button: Button = $PopupOverlay/GuidePopup/Margin/VBox/CloseGuideButton
 
-# Pop-up Intro Pembuka
-@onready var intro_popup: PanelContainer = $PopupOverlay/IntroPopup
-@onready var intro_next_button: Button = $PopupOverlay/IntroPopup/Margin/VBox/IntroNextButton
+# Pop-up Tentang & Kredit (1 Halaman Scrollable)
+@onready var about_popup: PanelContainer = $PopupOverlay/AboutPopup
+@onready var about_scroll: ScrollContainer = $PopupOverlay/AboutPopup/Margin/VBox/AboutScroll
+@onready var about_close_button: Button = $PopupOverlay/AboutPopup/Margin/VBox/CloseAboutButton
+
+# Pemutar Motion Komik Opening Cutscene (saat klik "Main" pertama kali)
+@onready var motion_comic: MotionComicPlayer = $MotionComicPlayer
 
 # Pop-up Konfirmasi Keluar (Yakin Keluar / Lanjut Main)
 @onready var quit_popup: PanelContainer = $PopupOverlay/QuitConfirmPopup
@@ -41,13 +46,15 @@ func _ready() -> void:
 
 	play_button.pressed.connect(_on_play_pressed)
 	settings_button.pressed.connect(_on_settings_pressed)
+	about_button.pressed.connect(_on_about_pressed)
 	quit_button.pressed.connect(_on_quit_pressed)
 
 	fullscreen_button.pressed.connect(_on_fullscreen_pressed)
 	open_guide_button.pressed.connect(_on_open_guide_pressed)
 	settings_close_button.pressed.connect(_hide_all_popups)
 	guide_close_button.pressed.connect(_hide_all_popups)
-	intro_next_button.pressed.connect(_on_intro_next_pressed)
+	about_close_button.pressed.connect(_hide_all_popups)
+	motion_comic.comic_finished.connect(_on_intro_comic_finished)
 	confirm_quit_button.pressed.connect(_on_confirm_quit_pressed)
 	cancel_quit_button.pressed.connect(_on_cancel_quit_pressed)
 
@@ -59,7 +66,7 @@ func _ready() -> void:
 	sfx_slider.value_changed.connect(_on_sfx_changed)
 
 	# Efek geser halus saat tombol teks di-hover (gaya Call of the Sea)
-	for btn: Button in [play_button, settings_button, quit_button]:
+	for btn: Button in [play_button, settings_button, about_button, quit_button]:
 		btn.mouse_entered.connect(func() -> void:
 			var t := create_tween()
 			t.tween_property(btn, "position:x", 10.0, 0.14).set_trans(Tween.TRANS_SINE)
@@ -70,11 +77,19 @@ func _ready() -> void:
 		)
 
 
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
+		if popup_dim.visible:
+			AudioManager.play_sfx("click")
+			_hide_all_popups()
+			get_viewport().set_input_as_handled()
+
+
 func _hide_all_popups() -> void:
 	popup_dim.visible = false
 	settings_popup.visible = false
 	guide_popup.visible = false
-	intro_popup.visible = false
+	about_popup.visible = false
 	quit_popup.visible = false
 
 
@@ -87,13 +102,17 @@ func _show_popup(target: Control) -> void:
 func _on_play_pressed() -> void:
 	AudioManager.play_sfx("click")
 	if not GameManager.has_seen_intro:
-		_show_popup(intro_popup)
+		_hide_all_popups()
+		motion_comic.play_comic(
+			"PROLOG — KISAH PUTRI KADITA",
+			GameManager.get_opening_intro_comic(),
+			"Mulai Petualangan ►"
+		)
 	else:
 		GameManager.go_to_scene("res://scenes/ui/level_select.tscn")
 
 
-func _on_intro_next_pressed() -> void:
-	AudioManager.play_sfx("click")
+func _on_intro_comic_finished() -> void:
 	GameManager.has_seen_intro = true
 	GameManager.save_progress()
 	GameManager.go_to_scene("res://scenes/ui/level_select.tscn")
@@ -103,6 +122,12 @@ func _on_settings_pressed() -> void:
 	AudioManager.play_sfx("click")
 	_update_fullscreen_label()
 	_show_popup(settings_popup)
+
+
+func _on_about_pressed() -> void:
+	AudioManager.play_sfx("click")
+	about_scroll.scroll_vertical = 0
+	_show_popup(about_popup)
 
 
 func _on_open_guide_pressed() -> void:

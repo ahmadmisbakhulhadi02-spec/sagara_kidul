@@ -21,6 +21,17 @@ const LEVELS: Array[Dictionary] = [
 	},
 ]
 
+# Data Prolog (Intro Pembuka) — selalu terbuka di Koleksi Cerita agar dapat diputar ulang kapan saja.
+const PROLOG_STORY: Dictionary = {
+	"id": 0,
+	"title": "Prolog: Kisah Awal Putri Kadita",
+	"summary_placeholder": (
+		"Dahulu kala di Kerajaan Pakuan Pajajaran, hiduplah Putri Kadita yang cantik, ramah, dan sangat dicintai oleh Prabu Munding Wangi serta seluruh rakyatnya.\n\n"
+		+ "Namun kebahagiaan itu tiba-tiba berubah. Akibat guna-guna, sekujur kulit Putri Kadita dipenuhi luka yang tidak mampu disembuhkan oleh para tabib istana.\n\n"
+		+ "Tanpa menyimpan dendam, Putri Kadita memulai perjalanan panjang untuk mencari cara meringankan sakitnya—hingga akhirnya menemukan petunjuk menuju Laut Selatan."
+	),
+}
+
 # Data 3 Kepingan Koleksi Cerita Rakyat (Legenda Putri Kadita / Nyi Rara Kidul Versi Sunda)
 # sesuai Naskah Koleksi Cerita resmi yang diberikan (utuh tanpa unsur mekanik game).
 const STORY_PIECES: Array[Dictionary] = [
@@ -216,10 +227,34 @@ func go_to_scene(scene_path: String) -> bool:
 	return true
 
 
+## Data Motion Komik Opening Cutscene (2 Panel Pembuka saat klik "Main" pertama kali & Prolog Koleksi Cerita).
+func get_opening_intro_comic() -> Array[Dictionary]:
+	return [
+		{
+			"title": "Panel 1 — Putri Kesayangan Kerajaan Sunda",
+			"text": "\"Dahulu kala di Kerajaan Pakuan Pajajaran, hiduplah Putri Kadita yang cantik, ramah, dan sangat dicintai oleh Prabu Munding Wangi serta seluruh rakyatnya.\"",
+			"motion": "slow_zoom_in",
+			"bg_top": Color(0.22, 0.42, 0.36, 1),
+			"bg_bottom": Color(0.10, 0.22, 0.20, 1),
+			"image_path": "res://assets/comics/comic_c1_pendopo.png",
+			"fallback_image": "res://assets/characters/Kadita_normal_depan.png",
+			"bgm_path": "res://assets/audio/Audio_Sagara_Kidul/bgm/bgm_komik.ogg",
+		},
+		{
+			"title": "Panel 2 — Datangnya Kutukan Penyakit Kulit",
+			"text": "\"Namun kebahagiaan itu sirna. Akibat guna-guna, kulit Putri Kadita dipenuhi luka yang tak mampu disembuhkan para tabib. Ia pun memulai perjalanan mencari obat hingga menemukan petunjuk menuju Laut Selatan.\"",
+			"motion": "cross_fade_purple",
+			"bg_top": Color(0.24, 0.16, 0.34, 1),
+			"bg_bottom": Color(0.10, 0.08, 0.18, 1),
+			"image_path": "res://assets/comics/comic_c1_bisik_kutukan.png",
+			"fallback_image": "res://assets/characters/Kadita_normal_depan.png",
+			"sfx": "wrong",
+		},
+	]
+
+
 ## Data Motion Komik Pengantar Awal Level 1 (1 Panel sebelum masuk peta taman).
 func get_level1_intro_comic() -> Array[Dictionary]:
-	# Arahan visual untuk ilustrator (comic_lv1_intro.png):
-	# Putri Kadita melangkah dari serambi istana menuju taman hijau penuh tanaman (slow pan kiri -> kanan).
 	return [
 		{
 			"title": "Pengantar Awal — Menuju Taman Istana",
@@ -227,7 +262,7 @@ func get_level1_intro_comic() -> Array[Dictionary]:
 			"motion": "slow_pan_lr",
 			"bg_top": Color(0.24, 0.45, 0.34, 1),
 			"bg_bottom": Color(0.14, 0.28, 0.19, 1),
-			"image_path": "res://assets/ui/comic_lv1_intro.png",
+			"image_path": "res://assets/comics/comic_lv1_intro.png",
 			"fallback_image": "res://assets/characters/kadita_normal_kanan.png",
 			"bgm_path": "res://assets/audio/Audio_Sagara_Kidul/bgm/bgm_komik.ogg",
 			"sfx": "click",
@@ -237,15 +272,14 @@ func get_level1_intro_comic() -> Array[Dictionary]:
 
 ## Data Motion Komik Pengantar Awal Level 2 (1 Panel sebelum masuk labirin hutan).
 func get_level2_intro_comic() -> Array[Dictionary]:
-	# Arahan visual (comic_lv2_intro.png): Siluet Kadita berdiri di mulut hutan lebat dengan pepohonan tinggi menjulang (slow zoom-out).
 	return [
 		{
 			"title": "Pengantar Awal — Memasuki Hutan Lebat",
 			"text": "\"Terpaksa meninggalkan istana, Kadita berjalan jauh hingga tersesat di tengah hutan lebat yang penuh persimpangan.\"",
-			"motion": "shrink_fade",
+			"motion": "slow_zoom_out",
 			"bg_top": Color(0.11, 0.25, 0.17, 1),
 			"bg_bottom": Color(0.06, 0.14, 0.10, 1),
-			"image_path": "res://assets/ui/comic_lv2_intro.png",
+			"image_path": "res://assets/comics/comic_lv2_intro.png",
 			"fallback_image": "res://assets/characters/Kadita_normal_belakang.png",
 			"bgm_path": "res://assets/audio/Audio_Sagara_Kidul/bgm/bgm_komik.ogg",
 			"sfx": "click",
@@ -255,7 +289,6 @@ func get_level2_intro_comic() -> Array[Dictionary]:
 
 ## Data Motion Komik Pengantar Awal Level 3 (1 Panel sebelum menyusuri sungai).
 func get_level3_intro_comic() -> Array[Dictionary]:
-	# Arahan visual (comic_lv3_intro.png): Kadita berdiri di tepi sungai jernih keluar dari hutan (slow pan mengikuti aliran).
 	return [
 		{
 			"title": "Pengantar Awal — Menyusuri Sungai Menuju Laut",
@@ -263,7 +296,7 @@ func get_level3_intro_comic() -> Array[Dictionary]:
 			"motion": "slow_pan_lr",
 			"bg_top": Color(0.14, 0.36, 0.42, 1),
 			"bg_bottom": Color(0.08, 0.22, 0.28, 1),
-			"image_path": "res://assets/ui/comic_lv3_intro.png",
+			"image_path": "res://assets/comics/comic_lv3_intro.png",
 			"fallback_image": "res://assets/characters/kadita_normal_kanan.png",
 			"bgm_path": "res://assets/audio/Audio_Sagara_Kidul/bgm/bgm_komik.ogg",
 			"sfx": "click",
@@ -271,207 +304,192 @@ func get_level3_intro_comic() -> Array[Dictionary]:
 	]
 
 
-## Data Motion Komik Akhir Level 3 (2 Panel Kesembuhan Kadita sebelum Achievement 3/3).
+## Data Motion Komik Akhir Level 3 (2 Panel Kesembuhan Kadita — Set A transisi before -> after).
 func get_level3_ending_comic() -> Array[Dictionary]:
 	return [
 		{
-			# Arahan visual (comic_lv3_end1.png): Pasir emas Pantai Selatan; Kadita melangkah masuk ke ombak biru sejuk.
 			"title": "Tiba di Pantai Selatan",
 			"text": "\"Akhirnya Kadita tiba di Pantai Selatan. Ia menceburkan diri ke ombak laut yang sejuk sesuai bisikan yang ia dengar.\"",
 			"motion": "slow_zoom_in",
 			"bg_top": Color(0.16, 0.48, 0.62, 1),
 			"bg_bottom": Color(0.09, 0.28, 0.42, 1),
-			"image_path": "res://assets/ui/comic_lv3_end1.png",
+			"image_path": "res://assets/comics/comic_lv3_end_01.png",
 			"fallback_image": "res://assets/characters/Kadita_normal_belakang.png",
+			"bgm_path": "res://assets/audio/Audio_Sagara_Kidul/bgm/bgm_komik.ogg",
 		},
 		{
-			# Arahan visual (comic_lv3_end2.png): Cahaya hangat menyinari Kadita yang kembali sehat, tersenyum damai di tepi laut.
 			"title": "Kesembuhan di Ombak Laut Selatan",
 			"text": "\"Seketika, seluruh luka di kulitnya menghilang. Putri Kadita kembali pulih di tepi Laut Selatan.\"",
-			"motion": "shrink_fade",
+			"motion": "radiant_glow",
 			"bg_top": Color(0.32, 0.56, 0.64, 1),
 			"bg_bottom": Color(0.14, 0.36, 0.46, 1),
-			"image_path": "res://assets/ui/comic_lv3_end2.png",
+			"image_path": "res://assets/comics/comic_lv3_end_02.png",
 			"fallback_image": "res://assets/characters/Kadita_normal_depan.png",
-			"sfx": "achievement",
+			"sfx": "magic_heal",
 		},
 	]
 
 
 ## Data Motion Komik Achievement Kepingan Cerita (bisa diputar ulang di Koleksi Cerita).
 func get_story_comic_panels(story_id: int) -> Array[Dictionary]:
-	if story_id == 1:
+	if story_id == 0:
+		return get_opening_intro_comic()
+	elif story_id == 1:
 		return [
 			{
-				# Arahan visual (comic_c1_p1.png): Istana Pakuan Pajajaran; Prabu Munding Wangi, Putri Kadita, Dewi Mutiara menggendong bayi.
 				"title": "Panel 1 — Putri Kesayangan Raja Sunda",
 				"text": "Dahulu kala di Kerajaan Pakuan Pajajaran, Raja Prabu Munding Wangi memiliki putri tunggal yang cantik dan baik hati bernama Putri Kadita, yang dijuluki Dewi Srengenge. Karena ingin memiliki putra penerus takhta, Raja menikah lagi dengan Dewi Mutiara hingga dikaruniai seorang putra.",
 				"motion": "slow_zoom_in",
 				"bg_top": Color(0.24, 0.38, 0.34, 1),
 				"bg_bottom": Color(0.12, 0.22, 0.22, 1),
-				"image_path": "res://assets/ui/comic_c1_p1.png",
+				"image_path": "res://assets/comics/comic_c1_pendopo.png",
 				"fallback_image": "res://assets/characters/Kadita_normal_depan.png",
 				"bgm_path": "res://assets/audio/Audio_Sagara_Kidul/bgm/bgm_komik.ogg",
 			},
 			{
-				# Arahan visual (comic_c1_p2.png): Ruang tahta; Dewi Mutiara menunjuk pintu, Prabu Munding Wangi marah menolak.
 				"title": "Panel 2 — Permintaan yang Ditolak Raja",
 				"text": "Dewi Mutiara: \"Baginda, usir Putri Kadita dari istana agar kelak putra kita menjadi satu-satunya pewaris takhta!\"\n\nPrabu Munding Wangi: \"Tidak! Aku tidak akan pernah membiarkan siapa pun menyakiti putriku!\"",
 				"motion": "slide_and_shake",
 				"bg_top": Color(0.36, 0.2, 0.16, 1),
 				"bg_bottom": Color(0.18, 0.1, 0.1, 1),
-				"image_path": "res://assets/ui/comic_c1_p2.png",
+				"image_path": "res://assets/comics/comic_c1_pendopo.png",
 				"fallback_image": "res://assets/characters/Kadita_normal_kiri.png",
 				"sfx": "wrong",
 			},
 			{
-				# Arahan visual (comic_c1_p3.png): Fajar gelap; Dewi Mutiara berbisik pada dayang menuju gubuk tukang tenung.
 				"title": "Panel 3 — Utusan ke Tukang Tenung",
 				"text": "Karena permintaannya ditolak, keesokan paginya sebelum matahari terbit, Dewi Mutiara diam-diam mengutus dayangnya memanggil tukang tenung untuk mengirim guna-guna kepada Putri Kadita.",
 				"motion": "cross_fade_purple",
 				"bg_top": Color(0.18, 0.13, 0.3, 1),
 				"bg_bottom": Color(0.08, 0.06, 0.14, 1),
-				"image_path": "res://assets/ui/comic_c1_p3.png",
+				"image_path": "res://assets/comics/comic_c1_bisik_kutukan.png",
 				"fallback_image": "res://assets/characters/Kadita_normal_belakang.png",
 			},
 			{
-				# Arahan visual (comic_c1_p4.png): Kamar istana; Putri Kadita menangis melihat luka kulitnya, para tabib menggeleng.
 				"title": "Panel 4 — Kutukan Penyakit Kulit",
 				"text": "Malam harinya, tubuh Putri Kadita gatal luar biasa, dipenuhi kudis, luka, dan berbau tidak sedap. Raja memanggil banyak tabib, tetapi semuanya gagal. Raja sadar, penyakit itu berasal dari guna-guna.",
 				"motion": "slow_pan_lr",
 				"bg_top": Color(0.2, 0.24, 0.32, 1),
 				"bg_bottom": Color(0.1, 0.12, 0.18, 1),
-				"image_path": "res://assets/ui/comic_c1_p4.png",
+				"image_path": "res://assets/comics/comic_c1_bisik_kutukan.png",
 				"fallback_image": "res://assets/characters/Kadita_normal_depan.png",
 			},
 			{
-				# Arahan visual (comic_c1_p5.png): Dewi Mutiara menghasut di samping Prabu Munding Wangi yang menunduk sedih.
 				"title": "Panel 5 — Hasutan Pengusiran",
 				"text": "Dewi Mutiara: \"Tabib saja tak sanggup menyembuhkannya, Baginda. Jika dibiarkan, penyakitnya akan membawa aib dan kesialan bagi kerajaan!\"\n\nTerdesak oleh hasutan Dewi Mutiara, dengan hati yang sangat berat Prabu Munding Wangi akhirnya terpaksa mengasingkan Putri Kadita dari istana.",
 				"motion": "vignette_zoom",
 				"bg_top": Color(0.26, 0.16, 0.2, 1),
 				"bg_bottom": Color(0.11, 0.08, 0.12, 1),
-				"image_path": "res://assets/ui/comic_c1_p5.png",
+				"image_path": "res://assets/comics/comic_c1_bisik_kutukan.png",
 				"fallback_image": "res://assets/characters/Kadita_normal_kiri.png",
 			},
 			{
-				# Arahan visual (comic_c1_p6.png): Putri Kadita melangkah keluar gerbang istana saat senja, menoleh sekali ke belakang.
 				"title": "Panel 6 — Meninggalkan Istana Tanpa Dendam",
 				"text": "Dengan hati hancur namun tanpa menyimpan dendam kepada ayah maupun ibu tirinya, Putri Kadita melangkah pergi meninggalkan Pakuan Pajajaran.\n\nPesan Cerita: \"Keserakahan dan iri hati memicu perbuatan jahat, sedangkan hati yang tulus tidak membalas keburukan dengan dendam.\"",
 				"motion": "shrink_fade",
 				"bg_top": Color(0.42, 0.24, 0.16, 1),
 				"bg_bottom": Color(0.14, 0.09, 0.1, 1),
-				"image_path": "res://assets/ui/comic_c1_p6.png",
+				"image_path": "res://assets/comics/comic_c1_keluar_gerbang.png",
 				"fallback_image": "res://assets/characters/Kadita_normal_belakang.png",
 			},
 		]
 	elif story_id == 2:
 		return [
 			{
-				# Arahan visual (comic_c2_p1.png): Putri Kadita berjalan seorang diri melintasi hutan lebat dan perbukitan.
 				"title": "Panel 1 — Pengembaraan Menuju Selatan",
 				"text": "Putri Kadita pergi mengembara tanpa arah ke wilayah selatan kerajaan, menembus hutan belantara dan mendaki perbukitan seorang diri.",
 				"motion": "slow_pan_lr",
 				"bg_top": Color(0.14, 0.30, 0.20, 1),
 				"bg_bottom": Color(0.08, 0.17, 0.12, 1),
-				"image_path": "res://assets/ui/comic_c2_p1.png",
+				"image_path": "res://assets/comics/comic_c2_hutan.png",
 				"fallback_image": "res://assets/characters/kadita_normal_kanan.png",
 				"bgm_path": "res://assets/audio/Audio_Sagara_Kidul/bgm/bgm_komik.ogg",
 			},
 			{
-				# Arahan visual (comic_c2_p2.png): Pergantian langit siang dan malam di atas siluet Kadita yang tetap melangkah tabah.
 				"title": "Panel 2 — Tujuh Hari Tujuh Malam",
 				"text": "Hampir tujuh hari tujuh malam ia berjalan menahan lelah, lapar, dan perih di sekujur tubuhnya, namun ia tidak pernah menyerah.",
 				"motion": "vignette_zoom",
 				"bg_top": Color(0.36, 0.24, 0.18, 1),
 				"bg_bottom": Color(0.10, 0.14, 0.26, 1),
-				"image_path": "res://assets/ui/comic_c2_p2.png",
+				"image_path": "res://assets/comics/comic_c2_tapa_gua.png",
 				"fallback_image": "res://assets/characters/Kadita_normal_depan.png",
 			},
 			{
-				# Arahan visual (comic_c2_p3.png): Tebing pesisir Pantai Selatan (Palabuhanratu) dengan bentangan Samudra Selatan.
 				"title": "Panel 3 — Tiba di Tepi Samudra Selatan",
 				"text": "Akhirnya, langkah panjang Putri Kadita sampai di tepi Samudra Selatan. Angin laut berembus tenang menyambut kedatangannya.",
 				"motion": "slow_pan_lr",
 				"bg_top": Color(0.18, 0.44, 0.56, 1),
 				"bg_bottom": Color(0.09, 0.26, 0.36, 1),
-				"image_path": "res://assets/ui/comic_c2_p3.png",
+				"image_path": "res://assets/comics/comic_c2_sungai.png",
 				"fallback_image": "res://assets/characters/Kadita_normal_belakang.png",
 			},
 			{
-				# Arahan visual (comic_c2_p4.png): Kadita memandang air Samudra Selatan yang jernih berkilau; suara gaib terdengar.
 				"title": "Panel 4 — Air Jernih dan Suara Gaib",
 				"text": "Suara Gaib: \"Terjunlah ke dalam air Laut Selatan, Kadita. Di sanalah semua lukamu akan sembuh.\"",
 				"motion": "slow_zoom_in",
 				"bg_top": Color(0.16, 0.50, 0.58, 1),
 				"bg_bottom": Color(0.07, 0.24, 0.34, 1),
-				"image_path": "res://assets/ui/comic_c2_p4.png",
+				"image_path": "res://assets/comics/comic_c3_muara.png",
 				"fallback_image": "res://assets/characters/Kadita_normal_depan.png",
-				"sfx": "correct",
+				"sfx": "cave_whisper",
 			},
 			{
-				# Arahan visual (comic_c2_p5.png): Kadita berdiri mantap di pinggir karang menatap gulungan ombak.
 				"title": "Panel 5 — Keberanian Menyambut Harapan",
 				"text": "Putri Kadita: \"Aku percaya... inilah jalan kesembuhanku.\"\n\nPesan Cerita: \"Ketabahan dan keberanian melangkah akan menuntun kita menemukan harapan baru.\"",
-				"motion": "shrink_fade",
+				"motion": "slow_zoom_out",
 				"bg_top": Color(0.22, 0.42, 0.52, 1),
 				"bg_bottom": Color(0.07, 0.19, 0.29, 1),
-				"image_path": "res://assets/ui/comic_c2_p5.png",
+				"image_path": "res://assets/comics/comic_c3_pantai_ombak.png",
 				"fallback_image": "res://assets/characters/Kadita_normal_depan.png",
 			},
 		]
 	elif story_id == 3:
 		return [
 			{
-				# Arahan visual (comic_c3_p1.png): Putri Kadita melompat dan berenang ke gulungan ombak Samudra Selatan.
 				"title": "Panel 1 — Melompat ke Samudra Selatan",
 				"text": "Tanpa ragu, Putri Kadita melompat ke dalam ombak Samudra Selatan dan membiarkan air laut membasuh seluruh tubuhnya.",
 				"motion": "slow_zoom_in",
 				"bg_top": Color(0.14, 0.46, 0.62, 1),
 				"bg_bottom": Color(0.06, 0.24, 0.38, 1),
-				"image_path": "res://assets/ui/comic_c3_p1.png",
+				"image_path": "res://assets/comics/comic_c3_pantai_ombak.png",
 				"fallback_image": "res://assets/characters/Kadita_normal_belakang.png",
 				"bgm_path": "res://assets/audio/Audio_Sagara_Kidul/bgm/bgm_komik.ogg",
 			},
 			{
-				# Arahan visual (comic_c3_p2.png): Cahaya keemasan melingkupi Kadita; seluruh kudis dan luka lenyap tanpa bekas.
 				"title": "Panel 2 — Mukjizat Kesembuhan",
 				"text": "Mukjizat pun terjadi! Begitu air Samudra Selatan menyentuh kulitnya, semua luka lenyap tanpa bekas, bahkan kecantikannya kembali bersinar lebih elok dari sebelumnya.",
-				"motion": "slow_zoom_in",
+				"motion": "radiant_glow",
 				"bg_top": Color(0.36, 0.58, 0.62, 1),
 				"bg_bottom": Color(0.14, 0.34, 0.44, 1),
-				"image_path": "res://assets/ui/comic_c3_p2.png",
+				"image_path": "res://assets/comics/comic_c3_kesembuhan.png",
 				"fallback_image": "res://assets/characters/Kadita_normal_depan.png",
-				"sfx": "correct",
+				"sfx": "magic_heal",
 			},
 			{
-				# Arahan visual (comic_c3_p3.png): Ombak Laut Selatan terbelah tenang di sekitar Kadita berbusana hijau zamrud.
 				"title": "Panel 3 — Kesaktian Penguasa Lautan",
 				"text": "Tidak hanya sembuh, Putri Kadita juga memperoleh kesaktian luar biasa untuk menguasai Samudra Selatan.",
 				"motion": "slow_pan_lr",
 				"bg_top": Color(0.10, 0.42, 0.46, 1),
 				"bg_bottom": Color(0.05, 0.22, 0.28, 1),
-				"image_path": "res://assets/ui/comic_c3_p3.png",
+				"image_path": "res://assets/comics/comic_c3_pulih_bintang.png",
 				"fallback_image": "res://assets/characters/Kadita_normal_depan.png",
 			},
 			{
-				# Arahan visual (comic_c3_p4.png): Siluet istana megah di kedalaman/tepi Laut Selatan.
 				"title": "Panel 4 — Menetap di Laut Selatan",
 				"text": "Merasa damai di tempat barunya, Putri Kadita memilih tidak kembali ke istana Pajajaran. Ia menetap dan membangun kerajaan di Laut Selatan.",
 				"motion": "slow_pan_lr",
 				"bg_top": Color(0.12, 0.34, 0.46, 1),
 				"bg_bottom": Color(0.05, 0.16, 0.26, 1),
-				"image_path": "res://assets/ui/comic_c3_p4.png",
+				"image_path": "res://assets/comics/comic_c3_legenda.png",
 				"fallback_image": "res://assets/characters/kadita_normal_kanan.png",
 			},
 			{
-				# Arahan visual (comic_c3_p5.png): Sosok anggun Ratu Pantai Selatan di bawah langit senja keemasan.
 				"title": "Panel 5 — Legenda Nyi Rara Kidul",
 				"text": "Sejak saat itu, kisah Putri Kadita hidup turun-temurun dalam cerita rakyat Sunda dan Jawa sebagai Nyi Rara Kidul (atau Nyi Roro Kidul), Sang Ratu Penguasa Pantai Selatan.\n\nPesan Cerita: \"Dari ujian terberat sekalipun, seseorang yang tetap sabar dan teguh dapat bangkit menjadi pribadi yang kuat dan dihormati.\"",
-				"motion": "shrink_fade",
+				"motion": "slow_zoom_out",
 				"bg_top": Color(0.46, 0.30, 0.20, 1),
 				"bg_bottom": Color(0.10, 0.22, 0.34, 1),
-				"image_path": "res://assets/ui/comic_c3_p5.png",
+				"image_path": "res://assets/comics/comic_c3_legenda.png",
 				"fallback_image": "res://assets/characters/Kadita_normal_depan.png",
 				"sfx": "achievement",
 			},
