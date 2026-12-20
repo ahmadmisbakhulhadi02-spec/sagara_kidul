@@ -157,15 +157,16 @@ func _play_panel_motion(motion_type: String) -> void:
 
 
 func _on_prev_pressed() -> void:
-	AudioManager.play_sfx("click")
+	AudioManager.play_sfx("page_turn")
 	_transition_to_panel(current_index - 1)
 
 
 func _on_next_pressed() -> void:
-	AudioManager.play_sfx("click")
 	if current_index >= panels.size() - 1:
+		AudioManager.play_sfx("click")
 		_finish_comic()
 	else:
+		AudioManager.play_sfx("page_turn")
 		_transition_to_panel(current_index + 1)
 
 

@@ -197,19 +197,8 @@ func populate_ysort_props(world_ysort: Node2D) -> void:
 	props_root.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	world_ysort.add_child(props_root)
 
-	# 1. Batu Berlumut Penunjuk Jalur Benar (HANYA di 3 cabang benar, rata tanah sehingga tidak menghalangi jalan)
-	for i in range(MOSS_CLUE_SPOTS.size()):
-		var mp: Vector2 = MOSS_CLUE_SPOTS[i]
-		var sp := Sprite2D.new()
-		sp.texture = TEX_MOSS_STONE
-		sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		sp.position = mp
-		sp.offset = Vector2(0, -10)
-		sp.scale = Vector2(0.84, 0.84)
-		sp.flip_h = (i % 2 == 1)
-		props_root.add_child(sp)
-
-	# 2. Barikade Kayu Tumbang & Batu Besar di 8 Jalan Buntu
+	# 1. Barikade Kayu Tumbang & Batu Besar di 8 Jalan Buntu
+	# (Catatan: Batu Berlumut MOSS_CLUE_SPOTS digambar rata tanah di _draw() agar tidak menimpa Kadita!)
 	for i in range(DEAD_END_BARRICADES.size()):
 		var dp: Vector2 = DEAD_END_BARRICADES[i]
 		var bar := Sprite2D.new()
@@ -272,33 +261,16 @@ func populate_ysort_props(world_ysort: Node2D) -> void:
 				continue
 
 			var h_hash: int = (gx * 31 + gy * 17) % 100
-			# Cek apakah sel dinding ini berada tepat di SELATAN koridor jalan:
-			# gunakan semak pakis atau pohon agak mundur ke selatan agar kanopi hanya menaungi
-			# bibir bawah jalur (~22 px) dan TIDAK menutupi rintangan/lumpur di dalam koridor!
+			# Aturan perspektif 3/4 Top-Down yang masuk akal:
+			# - Batang pohon HANYA terlihat jika sel tepat di SELATAN pohon adalah tanah/jalur terbuka
+			#   (has_walkable_south == true), karena kakinya menapak lantai hutan.
+			# - Jika sel di selatan pohon masih berupa hutan/kanopi lebat (has_walkable_south == false),
+			#   batangnya tertutup kanopi di depannya -> tampilkan tajuk daun rimbun tanpa batang!
 			var has_walkable_north: bool = (gy > 0 and walkable_grid[gy - 1][gx])
+			var has_walkable_south: bool = (gy + 1 < GRID_H and walkable_grid[gy + 1][gx])
 
-			if adj_1 and has_walkable_north:
-				if (gx + gy) % 2 == 0:
-					var bush := Sprite2D.new()
-					bush.texture = TEX_FERN_BUSH
-					bush.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-					bush.position = Vector2(world_cx + float((h_hash % 13) - 6), gy * CELL + 54.0)
-					bush.offset = Vector2(0, -56)
-					bush.scale = Vector2(0.50, 0.50)
-					bush.flip_h = (h_hash % 2 == 1)
-					props_root.add_child(bush)
-				else:
-					var stree := Sprite2D.new()
-					stree.texture = TEX_TREE_CANOPY if (h_hash % 3 == 0) else TEX_TREE_BANYAN
-					stree.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-					# Jangkar batang di bagian bawah sel dinding selatan sehingga puncak daun hanya menyentuh bibir koridor
-					stree.position = Vector2(world_cx + float((h_hash % 11) - 5), (gy + 1) * CELL + 14.0)
-					stree.offset = Vector2(0, -112)
-					stree.scale = Vector2(0.54, 0.54)
-					stree.flip_h = (h_hash % 2 == 0)
-					props_root.add_child(stree)
-			elif adj_1:
-				# Dinding Utara / Barat / Timur koridor: pohon utuh dengan batang & akar gantung terlihat jelas!
+			if adj_1 and has_walkable_south:
+				# Dinding UTARA koridor: batang & akar gantung menapak langsung di tepi tanah!
 				if (gx * 3 + gy) % 2 == 0:
 					var ntree := Sprite2D.new()
 					var use_banyan: bool = (h_hash % 5 < 3)
@@ -310,24 +282,50 @@ func populate_ysort_props(world_ysort: Node2D) -> void:
 					ntree.scale = Vector2(sc, sc)
 					ntree.flip_h = (h_hash % 2 == 1)
 					props_root.add_child(ntree)
-				elif h_hash < 55:
+				elif h_hash < 60:
 					var sbush := Sprite2D.new()
 					sbush.texture = TEX_FERN_BUSH
 					sbush.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 					sbush.position = Vector2(world_cx + float((h_hash % 11) - 5), gy * CELL + 52.0)
 					sbush.offset = Vector2(0, -58)
-					sbush.scale = Vector2(0.52, 0.52)
+					sbush.scale = Vector2(0.56, 0.56)
 					props_root.add_child(sbush)
+			elif adj_1 and has_walkable_north:
+				# Dinding SELATAN koridor: hanya tajuk daun rimbun (tanpa batang mengambang di atas kanopi!)
+				# Jangkar sedikit mundur agar puncak daun hanya menyentuh bibir bawah jalur (~22 px)
+				var crown := Sprite2D.new()
+				crown.texture = TEX_FERN_BUSH
+				crown.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+				crown.position = Vector2(world_cx + float((h_hash % 13) - 6), gy * CELL + 62.0)
+				crown.offset = Vector2(0, -58)
+				var sc_s: float = 0.66 if ((gx + gy) % 2 == 0) else 0.78
+				crown.scale = Vector2(sc_s, sc_s)
+				crown.flip_h = (h_hash % 2 == 1)
+				crown.modulate = Color(0.95, 0.98, 0.92, 1.0) if (h_hash % 3 == 0) else Color(0.86, 0.91, 0.84, 1.0)
+				props_root.add_child(crown)
+			elif adj_1:
+				# Dinding Barat / Timur koridor yang di selatannya masih hutan lebat: tajuk rimbun tanpa batang
+				var side_crown := Sprite2D.new()
+				side_crown.texture = TEX_FERN_BUSH
+				side_crown.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+				side_crown.position = Vector2(world_cx + float((h_hash % 13) - 6), gy * CELL + 58.0)
+				side_crown.offset = Vector2(0, -60)
+				var sc_side: float = 0.74 if (h_hash % 2 == 0) else 0.86
+				side_crown.scale = Vector2(sc_side, sc_side)
+				side_crown.flip_h = (h_hash % 2 == 1)
+				side_crown.modulate = Color(0.92, 0.96, 0.88, 1.0) if (h_hash % 2 == 0) else Color(0.84, 0.89, 0.82, 1.0)
+				props_root.add_child(side_crown)
 			elif adj_2 and ((gx + gy) % 2 == 0):
-				# Lapis kedua pepohonan hutan agar perbatasan ke kanopi dalam terlihat rapat dan berlapis
-				var btree := Sprite2D.new()
-				btree.texture = TEX_TREE_CANOPY if (h_hash % 2 == 0) else TEX_TREE_BANYAN
-				btree.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-				btree.position = Vector2(world_cx + float((h_hash % 17) - 8), gy * CELL + 60.0)
-				btree.offset = Vector2(0, -112)
-				btree.scale = Vector2(0.70, 0.70)
-				btree.flip_h = (h_hash % 3 == 0)
-				props_root.add_child(btree)
+				# Lapis kedua kanopi hutan: tajuk rimbun tanpa batang agar menyatu halus ke ubin kanopi dalam
+				var b_crown := Sprite2D.new()
+				b_crown.texture = TEX_FERN_BUSH
+				b_crown.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+				b_crown.position = Vector2(world_cx + float((h_hash % 17) - 8), gy * CELL + 60.0)
+				b_crown.offset = Vector2(0, -60)
+				b_crown.scale = Vector2(0.88, 0.88)
+				b_crown.flip_h = (h_hash % 3 == 0)
+				b_crown.modulate = Color(0.84, 0.90, 0.82, 1.0)
+				props_root.add_child(b_crown)
 
 
 func _is_near_point_list(pt: Vector2, list_pts: Array[Vector2], dist: float) -> bool:
@@ -341,8 +339,20 @@ func _is_near_point_list(pt: Vector2, list_pts: Array[Vector2], dist: float) -> 
 func _draw() -> void:
 	_draw_deep_forest_canopy()
 	_draw_trails()
+	_draw_moss_clues()
 	_draw_bottom_left_river()
 	_draw_sunbeams()
+
+
+func _draw_moss_clues() -> void:
+	# Batu Berlumut digambar rata tanah di layer bawah (z_index = -10) agar Kadita selalu melangkah DI ATASNYA!
+	var sz := Vector2(78.0, 65.0)
+	for i in range(MOSS_CLUE_SPOTS.size()):
+		var mp: Vector2 = MOSS_CLUE_SPOTS[i]
+		var rect := Rect2(mp - sz * 0.5, sz)
+		if i % 2 == 1:
+			rect = Rect2(mp.x + sz.x * 0.5, mp.y - sz.y * 0.5, -sz.x, sz.y)
+		draw_texture_rect(TEX_MOSS_STONE, rect, false)
 
 
 func _make_circle_poly(center: Vector2, radius: float, sides: int = 14) -> PackedVector2Array:

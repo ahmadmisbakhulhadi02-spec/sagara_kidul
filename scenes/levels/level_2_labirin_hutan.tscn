@@ -213,10 +213,10 @@ y_sort_enabled = true
 
 [node name="CaveHermitageSprite" type="Sprite2D" parent="WorldYSort"]
 texture_filter = 1
-position = Vector2(1075, 988)
+position = Vector2(1075, 960)
 scale = Vector2(0.72, 0.72)
 texture = ExtResource("5_cave_tex")
-offset = Vector2(0, -135)
+offset = Vector2(0, -96)
 
 [node name="Checkpoints" type="Node2D" parent="WorldYSort"]
 y_sort_enabled = true

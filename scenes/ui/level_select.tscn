@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/level_select.gd" id="1_script"]
 [ext_resource type="Script" path="res://scripts/ui/world_map_canvas.gd" id="2_map_canvas"]
@@ -7,81 +7,7 @@
 [ext_resource type="Texture2D" path="res://assets/ui/ui_star_empty_hd.png" id="5_star_empty"]
 [ext_resource type="Texture2D" path="res://assets/ui/ui_story_book_icon_hd.png" id="6_book_icon"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_royal_normal"]
-bg_color = Color(0.05, 0.28, 0.33, 0.94)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.92, 0.78, 0.34, 0.96)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
-shadow_color = Color(0.01, 0.06, 0.09, 0.45)
-shadow_size = 5
-shadow_offset = Vector2(0, 3)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_royal_hover"]
-bg_color = Color(0.09, 0.42, 0.46, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(1, 0.9, 0.5, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
-shadow_color = Color(0.01, 0.06, 0.09, 0.55)
-shadow_size = 6
-shadow_offset = Vector2(0, 3)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_royal_pressed"]
-bg_color = Color(0.04, 0.22, 0.26, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.84, 0.66, 0.24, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge"]
-bg_color = Color(0.04, 0.16, 0.2, 0.92)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.93, 0.78, 0.34, 0.95)
-corner_radius_top_left = 14
-corner_radius_top_right = 14
-corner_radius_bottom_right = 14
-corner_radius_bottom_left = 14
-shadow_color = Color(0.01, 0.05, 0.08, 0.55)
-shadow_size = 6
-shadow_offset = Vector2(0, 3)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bottom"]
-bg_color = Color(0.03, 0.12, 0.16, 0.84)
-border_width_top = 2
-border_color = Color(0.9, 0.76, 0.34, 0.78)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_title_pill"]
-bg_color = Color(0.03, 0.14, 0.18, 0.72)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.92, 0.78, 0.34, 0.85)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_clear"]
 
 [node name="LevelSelect" type="Control"]
 layout_mode = 3
@@ -126,13 +52,13 @@ offset_right = 330.0
 offset_bottom = 68.0
 grow_horizontal = 2
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_title_pill")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_clear")
 
 [node name="MapTitle" type="Label" parent="TitleBanner"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.91, 0.52, 1)
-theme_override_colors/font_outline_color = Color(0.02, 0.1, 0.14, 0.96)
-theme_override_constants/outline_size = 7
+theme_override_colors/font_color = Color(1, 0.92, 0.56, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.08, 0.12, 0.98)
+theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 30
 text = "PETA PETUALANGAN SAGARA KIDUL"
 horizontal_alignment = 1
@@ -143,7 +69,7 @@ layout_mode = 1
 anchors_preset = 0
 offset_left = 24.0
 offset_top = 18.0
-offset_right = 196.0
+offset_right = 210.0
 offset_bottom = 66.0
 
 [node name="BackButton" type="Button" parent="TopLeftBack"]
@@ -154,13 +80,19 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(1, 0.96, 0.86, 1)
-theme_override_font_sizes/font_size = 16
-theme_override_styles/normal = SubResource("StyleBoxFlat_royal_normal")
-theme_override_styles/hover = SubResource("StyleBoxFlat_royal_hover")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_royal_pressed")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+theme_override_colors/font_color = Color(1, 0.97, 0.88, 1)
+theme_override_colors/font_hover_color = Color(1, 0.88, 0.44, 1)
+theme_override_colors/font_pressed_color = Color(0.92, 0.76, 0.34, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.08, 0.12, 0.98)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxEmpty_clear")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_clear")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_clear")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_clear")
 text = "◄  Menu Utama"
+flat = true
+alignment = 0
 
 [node name="TopRightStory" type="VBoxContainer" parent="."]
 layout_mode = 1
@@ -181,7 +113,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 tooltip_text = "Buka Koleksi Cerita Rakyat"
 mouse_default_cursor_shape = 2
-theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_clear")
 icon = ExtResource("6_book_icon")
 flat = true
 icon_alignment = 1
@@ -284,36 +216,43 @@ theme_override_colors/font_hover_color = Color(1, 1, 0.9, 1)
 theme_override_colors/font_outline_color = Color(0.02, 0.14, 0.12, 0.98)
 theme_override_constants/outline_size = 7
 theme_override_font_sizes/font_size = 36
-theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_clear")
 text = "1"
 flat = true
 
 [node name="Badge" type="PanelContainer" parent="MapPins/Pin1"]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_clear")
 
 [node name="Margin" type="MarginContainer" parent="MapPins/Pin1/Badge"]
 layout_mode = 2
-theme_override_constants/margin_left = 14
-theme_override_constants/margin_top = 6
-theme_override_constants/margin_right = 14
-theme_override_constants/margin_bottom = 6
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 2
 
 [node name="VBox" type="VBoxContainer" parent="MapPins/Pin1/Badge/Margin"]
 layout_mode = 2
-theme_override_constants/separation = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
 
 [node name="Name" type="Label" parent="MapPins/Pin1/Badge/Margin/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.9, 0.5, 1)
-theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.92, 0.54, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.08, 0.12, 0.98)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 18
 text = "Taman Istana"
 horizontal_alignment = 1
 
 [node name="Stats" type="Label" parent="MapPins/Pin1/Badge/Margin/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.88, 0.98, 0.94, 1)
-theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.95, 0.99, 0.96, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.08, 0.12, 0.98)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 14
 text = "Klik untuk Main"
 horizontal_alignment = 1
 
@@ -396,36 +335,43 @@ theme_override_colors/font_hover_color = Color(1, 1, 0.9, 1)
 theme_override_colors/font_outline_color = Color(0.02, 0.14, 0.12, 0.98)
 theme_override_constants/outline_size = 7
 theme_override_font_sizes/font_size = 36
-theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_clear")
 text = "2"
 flat = true
 
 [node name="Badge" type="PanelContainer" parent="MapPins/Pin2"]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_clear")
 
 [node name="Margin" type="MarginContainer" parent="MapPins/Pin2/Badge"]
 layout_mode = 2
-theme_override_constants/margin_left = 14
-theme_override_constants/margin_top = 6
-theme_override_constants/margin_right = 14
-theme_override_constants/margin_bottom = 6
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 2
 
 [node name="VBox" type="VBoxContainer" parent="MapPins/Pin2/Badge/Margin"]
 layout_mode = 2
-theme_override_constants/separation = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
 
 [node name="Name" type="Label" parent="MapPins/Pin2/Badge/Margin/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.9, 0.5, 1)
-theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.92, 0.54, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.08, 0.12, 0.98)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 18
 text = "Labirin Tengah Hutan"
 horizontal_alignment = 1
 
 [node name="Stats" type="Label" parent="MapPins/Pin2/Badge/Margin/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.88, 0.98, 0.94, 1)
-theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.95, 0.99, 0.96, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.08, 0.12, 0.98)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 14
 text = "Terkunci"
 horizontal_alignment = 1
 
@@ -508,36 +454,43 @@ theme_override_colors/font_hover_color = Color(1, 1, 0.9, 1)
 theme_override_colors/font_outline_color = Color(0.02, 0.14, 0.12, 0.98)
 theme_override_constants/outline_size = 7
 theme_override_font_sizes/font_size = 36
-theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_clear")
 text = "3"
 flat = true
 
 [node name="Badge" type="PanelContainer" parent="MapPins/Pin3"]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_clear")
 
 [node name="Margin" type="MarginContainer" parent="MapPins/Pin3/Badge"]
 layout_mode = 2
-theme_override_constants/margin_left = 14
-theme_override_constants/margin_top = 6
-theme_override_constants/margin_right = 14
-theme_override_constants/margin_bottom = 6
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 2
 
 [node name="VBox" type="VBoxContainer" parent="MapPins/Pin3/Badge/Margin"]
 layout_mode = 2
-theme_override_constants/separation = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
 
 [node name="Name" type="Label" parent="MapPins/Pin3/Badge/Margin/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.9, 0.5, 1)
-theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.92, 0.54, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.08, 0.12, 0.98)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 18
 text = "Sungai Menuju Laut"
 horizontal_alignment = 1
 
 [node name="Stats" type="Label" parent="MapPins/Pin3/Badge/Margin/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.88, 0.98, 0.94, 1)
-theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.95, 0.99, 0.96, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.08, 0.12, 0.98)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 14
 text = "Terkunci"
 horizontal_alignment = 1
 
@@ -550,10 +503,12 @@ anchor_bottom = 1.0
 offset_top = -56.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_styles/panel = SubResource("StyleBoxFlat_bottom")
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_clear")
 
 [node name="Margin" type="MarginContainer" parent="BottomBar"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/margin_left = 26
 theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 26
@@ -561,24 +516,32 @@ theme_override_constants/margin_bottom = 8
 
 [node name="HBox" type="HBoxContainer" parent="BottomBar/Margin"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 16
 
 [node name="InfoLabel" type="Label" parent="BottomBar/Margin/HBox"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.95, 0.97, 0.94, 1)
+theme_override_colors/font_color = Color(0.98, 0.98, 0.94, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.08, 0.12, 0.98)
+theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 15
 text = "Klik medali lokasi pada peta untuk memulai petualangan, atau klik buku di kanan atas untuk Koleksi Cerita."
 vertical_alignment = 1
 
 [node name="ResetButton" type="Button" parent="BottomBar/Margin/HBox"]
-custom_minimum_size = Vector2(160, 38)
+custom_minimum_size = Vector2(150, 38)
 layout_mode = 2
 mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(1, 0.95, 0.84, 1)
-theme_override_font_sizes/font_size = 14
-theme_override_styles/normal = SubResource("StyleBoxFlat_royal_normal")
-theme_override_styles/hover = SubResource("StyleBoxFlat_royal_hover")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_royal_pressed")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_colors/font_hover_color = Color(1, 0.86, 0.4, 1)
+theme_override_colors/font_pressed_color = Color(0.92, 0.72, 0.28, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.08, 0.12, 0.98)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxEmpty_clear")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_clear")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_clear")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_clear")
 text = "Reset Progres"
+flat = true

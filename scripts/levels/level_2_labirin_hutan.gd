@@ -89,7 +89,10 @@ func _ready() -> void:
 			hz.body_entered.connect(_on_hint_zone_entered.bind(hz))
 
 	motion_comic.comic_finished.connect(_on_comic_finished)
-	hint_button.pressed.connect(func() -> void: gameplay_overlay.open_hint())
+	hint_button.pressed.connect(func() -> void:
+		AudioManager.play_sfx("page_turn")
+		gameplay_overlay.open_hint()
+	)
 	pause_button.pressed.connect(func() -> void: gameplay_overlay.open_pause())
 	read_story_button.pressed.connect(_on_read_story_pressed)
 	achievement_next_button.pressed.connect(_on_achievement_next_pressed)
@@ -167,6 +170,7 @@ func _on_comic_finished() -> void:
 	current_comic_mode = ""
 	if finished_mode == "intro":
 		player.can_move = true
+		AudioManager.play_bgm_key("level1_2")
 		_show_one_shot_banner("Hutan ini berkabut dan lebat... aku harus mencari Gua Pertapaan terlebih dahulu.", 4.2)
 	elif finished_mode == "story_2":
 		finish_panel.visible = true
@@ -238,7 +242,8 @@ func _on_zone_triggered(zone: CheckpointZone) -> void:
 	match zone.zone_type:
 		"cave":
 			if ScoreManager.add_correct_point(zone.zone_id):
-				AudioManager.play_sfx("correct")
+				AudioManager.play_sfx("cave_whisper")
+				AudioManager.play_voice("bisikan_gua")
 				has_found_cave = true
 				zone.mark_completed()
 				_unlock_south_gate_and_clear_fog()

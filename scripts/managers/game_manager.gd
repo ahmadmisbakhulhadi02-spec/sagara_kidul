@@ -229,7 +229,7 @@ func get_level1_intro_comic() -> Array[Dictionary]:
 			"bg_bottom": Color(0.14, 0.28, 0.19, 1),
 			"image_path": "res://assets/ui/comic_lv1_intro.png",
 			"fallback_image": "res://assets/characters/kadita_normal_kanan.png",
-			"bgm_path": "res://assets/audio/bgm_taman.ogg",
+			"bgm_path": "res://assets/audio/Audio_Sagara_Kidul/bgm/bgm_komik.ogg",
 			"sfx": "click",
 		}
 	]
@@ -247,7 +247,7 @@ func get_level2_intro_comic() -> Array[Dictionary]:
 			"bg_bottom": Color(0.06, 0.14, 0.10, 1),
 			"image_path": "res://assets/ui/comic_lv2_intro.png",
 			"fallback_image": "res://assets/characters/Kadita_normal_belakang.png",
-			"bgm_path": "res://assets/audio/bgm_hutan.ogg",
+			"bgm_path": "res://assets/audio/Audio_Sagara_Kidul/bgm/bgm_komik.ogg",
 			"sfx": "click",
 		}
 	]
@@ -265,7 +265,7 @@ func get_level3_intro_comic() -> Array[Dictionary]:
 			"bg_bottom": Color(0.08, 0.22, 0.28, 1),
 			"image_path": "res://assets/ui/comic_lv3_intro.png",
 			"fallback_image": "res://assets/characters/kadita_normal_kanan.png",
-			"bgm_path": "res://assets/audio/bgm_sungai.ogg",
+			"bgm_path": "res://assets/audio/Audio_Sagara_Kidul/bgm/bgm_komik.ogg",
 			"sfx": "click",
 		}
 	]
@@ -311,7 +311,7 @@ func get_story_comic_panels(story_id: int) -> Array[Dictionary]:
 				"bg_bottom": Color(0.12, 0.22, 0.22, 1),
 				"image_path": "res://assets/ui/comic_c1_p1.png",
 				"fallback_image": "res://assets/characters/Kadita_normal_depan.png",
-				"bgm_path": "res://assets/audio/bgm_cerita.ogg",
+				"bgm_path": "res://assets/audio/Audio_Sagara_Kidul/bgm/bgm_komik.ogg",
 			},
 			{
 				# Arahan visual (comic_c1_p2.png): Ruang tahta; Dewi Mutiara menunjuk pintu, Prabu Munding Wangi marah menolak.
@@ -376,7 +376,7 @@ func get_story_comic_panels(story_id: int) -> Array[Dictionary]:
 				"bg_bottom": Color(0.08, 0.17, 0.12, 1),
 				"image_path": "res://assets/ui/comic_c2_p1.png",
 				"fallback_image": "res://assets/characters/kadita_normal_kanan.png",
-				"bgm_path": "res://assets/audio/bgm_cerita.ogg",
+				"bgm_path": "res://assets/audio/Audio_Sagara_Kidul/bgm/bgm_komik.ogg",
 			},
 			{
 				# Arahan visual (comic_c2_p2.png): Pergantian langit siang dan malam di atas siluet Kadita yang tetap melangkah tabah.
@@ -431,7 +431,7 @@ func get_story_comic_panels(story_id: int) -> Array[Dictionary]:
 				"bg_bottom": Color(0.06, 0.24, 0.38, 1),
 				"image_path": "res://assets/ui/comic_c3_p1.png",
 				"fallback_image": "res://assets/characters/Kadita_normal_belakang.png",
-				"bgm_path": "res://assets/audio/bgm_cerita.ogg",
+				"bgm_path": "res://assets/audio/Audio_Sagara_Kidul/bgm/bgm_komik.ogg",
 			},
 			{
 				# Arahan visual (comic_c3_p2.png): Cahaya keemasan melingkupi Kadita; seluruh kudis dan luka lenyap tanpa bekas.

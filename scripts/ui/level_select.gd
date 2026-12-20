@@ -38,6 +38,7 @@ const TEX_STAR_EMPTY := preload("res://assets/ui/ui_star_empty_hd.png")
 
 
 func _ready() -> void:
+	AudioManager.play_bgm_key("menu")
 	back_button.pressed.connect(func() -> void:
 		AudioManager.play_sfx("click")
 		GameManager.go_to_scene("res://scenes/main/main.tscn")

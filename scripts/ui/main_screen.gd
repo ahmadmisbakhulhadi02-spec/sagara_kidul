@@ -37,6 +37,7 @@ extends Control
 
 func _ready() -> void:
 	_hide_all_popups()
+	AudioManager.play_bgm_key("menu")
 
 	play_button.pressed.connect(_on_play_pressed)
 	settings_button.pressed.connect(_on_settings_pressed)

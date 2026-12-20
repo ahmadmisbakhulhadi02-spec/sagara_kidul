@@ -91,7 +91,10 @@ func _ready() -> void:
 	choose_button.pressed.connect(_on_choose_button_pressed)
 	cancel_button.pressed.connect(_on_cancel_button_pressed)
 	edu_close_button.pressed.connect(_on_edu_close_pressed)
-	hint_button.pressed.connect(func() -> void: gameplay_overlay.open_hint())
+	hint_button.pressed.connect(func() -> void:
+		AudioManager.play_sfx("page_turn")
+		gameplay_overlay.open_hint()
+	)
 	pause_button.pressed.connect(func() -> void: gameplay_overlay.open_pause())
 	read_story_button.pressed.connect(_on_read_story_pressed)
 	achievement_next_button.pressed.connect(_on_achievement_next_pressed)
@@ -172,6 +175,7 @@ func _on_comic_finished() -> void:
 	current_comic_mode = ""
 	if finished_mode == "intro":
 		player.can_move = true
+		AudioManager.play_bgm_key("level1_2")
 	elif finished_mode == "story_1":
 		finish_panel.visible = true
 

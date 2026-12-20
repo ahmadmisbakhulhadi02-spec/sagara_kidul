@@ -1,20 +1,37 @@
 extends Node
 ## AudioManager (Autoload)
-## Mengelola musik latar (BGM) dan efek suara (SFX) untuk Sagara Kidul.
-## Jika file audio asli (.ogg / .wav) sudah ditaruh di assets/audio/, otomatis dipakai.
-## Jika belum ada, AudioManager memakai nada SFX sementara agar pengujian Beta tetap bersuara.
+## Mengelola musik latar (BGM), efek suara (SFX), dan sulih suara (Voice Over) untuk Sagara Kidul.
+## Menggunakan paket audio di res://assets/audio/Audio_Sagara_Kidul/.
+## Jika file belum ditemukan, memakai nada SFX sementara agar tetap bersuara.
+
+const BGM_PATHS: Dictionary = {
+	"menu": "res://assets/audio/Audio_Sagara_Kidul/bgm/bgm_menu.ogg",
+	"level1_2": "res://assets/audio/Audio_Sagara_Kidul/bgm/bgm_level1_2.ogg",
+	"level3": "res://assets/audio/Audio_Sagara_Kidul/bgm/bgm_level3.ogg",
+	"komik": "res://assets/audio/Audio_Sagara_Kidul/bgm/bgm_komik.ogg",
+}
 
 const SFX_FILES: Dictionary = {
-	"click": "res://assets/audio/sfx_click.wav",
-	"correct": "res://assets/audio/sfx_correct.wav",
-	"wrong": "res://assets/audio/sfx_wrong.wav",
-	"hazard": "res://assets/audio/sfx_hazard.wav",
-	"achievement": "res://assets/audio/sfx_achievement.wav",
+	"click": "res://assets/audio/Audio_Sagara_Kidul/sfx/sfx_ui_click.wav",
+	"page_turn": "res://assets/audio/Audio_Sagara_Kidul/sfx/sfx_page_turn.wav",
+	"correct": "res://assets/audio/Audio_Sagara_Kidul/sfx/sfx_pilih_benar.wav",
+	"wrong": "res://assets/audio/Audio_Sagara_Kidul/sfx/sfx_pilih_salah.wav",
+	"hazard": "res://assets/audio/Audio_Sagara_Kidul/sfx/sfx_kena_rintangan.wav",
+	"cave_whisper": "res://assets/audio/Audio_Sagara_Kidul/sfx/sfx_gua_bisikan.wav",
+	"magic_heal": "res://assets/audio/Audio_Sagara_Kidul/sfx/sfx_magic_heal.wav",
+	"level_clear": "res://assets/audio/Audio_Sagara_Kidul/sfx/sfx_level_clear.wav",
+	"achievement": "res://assets/audio/Audio_Sagara_Kidul/sfx/sfx_level_clear.wav",
+}
+
+const VOICE_FILES: Dictionary = {
+	"bisikan_gua": "res://assets/audio/Audio_Sagara_Kidul/voice/vo_bisikan_gua.wav",
 }
 
 var bgm_player: AudioStreamPlayer
 var sfx_player: AudioStreamPlayer
+var voice_player: AudioStreamPlayer
 var fallback_tones: Dictionary = {}
+var current_bgm_path: String = ""
 
 
 func _ready() -> void:
@@ -27,34 +44,64 @@ func _ready() -> void:
 	sfx_player = AudioStreamPlayer.new()
 	add_child(sfx_player)
 
+	voice_player = AudioStreamPlayer.new()
+	add_child(voice_player)
+
 	_build_fallback_tones()
 	apply_volumes()
 
 
-## Menerapkan volume BGM dan SFX dari pengaturan di GameManager.
+## Menerapkan volume BGM, SFX, dan Voice dari pengaturan di GameManager.
 func apply_volumes() -> void:
 	bgm_player.volume_db = _linear_to_safe_db(GameManager.bgm_volume)
 	sfx_player.volume_db = _linear_to_safe_db(GameManager.sfx_volume)
+	voice_player.volume_db = _linear_to_safe_db(GameManager.sfx_volume)
 
 
-## Memutar musik latar jika file BGM tersedia di folder assets/audio/.
+## Memutar musik latar berdasarkan kata kunci ("menu", "level1_2", "level3", "komik").
+func play_bgm_key(bgm_key: String) -> void:
+	var path: String = BGM_PATHS.get(bgm_key, "")
+	if path != "":
+		play_bgm(path)
+
+
+## Memutar musik latar jika file BGM tersedia dan otomatis mengaktifkan loop.
 func play_bgm(bgm_path: String) -> void:
 	if not ResourceLoader.exists(bgm_path):
+		return
+
+	if current_bgm_path == bgm_path and bgm_player.playing:
 		return
 
 	var stream: AudioStream = load(bgm_path)
 	if stream == null:
 		return
 
-	if bgm_player.stream == stream and bgm_player.playing:
-		return
+	if stream is AudioStreamOggVorbis:
+		stream.loop = true
 
+	current_bgm_path = bgm_path
 	bgm_player.stream = stream
 	apply_volumes()
 	bgm_player.play()
 
 
-## Memutar efek suara: "click", "correct", "wrong", "hazard", atau "achievement".
+## Memutar sulih suara (Voice Over), misalnya "bisikan_gua".
+func play_voice(voice_name: String) -> void:
+	if GameManager.sfx_volume <= 0.01:
+		return
+	var voice_path: String = VOICE_FILES.get(voice_name, "")
+	if voice_path == "" or not ResourceLoader.exists(voice_path):
+		return
+	var stream: AudioStream = load(voice_path)
+	if stream == null:
+		return
+	apply_volumes()
+	voice_player.stream = stream
+	voice_player.play()
+
+
+## Memutar efek suara: "click", "page_turn", "correct", "wrong", "hazard", "cave_whisper", "magic_heal", "level_clear", "achievement".
 func play_sfx(sfx_name: String) -> void:
 	if GameManager.sfx_volume <= 0.01:
 		return
@@ -83,10 +130,14 @@ func _linear_to_safe_db(value: float) -> float:
 ## Membuat nada singkat sementara (AudioStreamWAV) sebagai placeholder SFX.
 func _build_fallback_tones() -> void:
 	fallback_tones["click"] = _create_tone(520.0, 0.06, 0.22)
+	fallback_tones["page_turn"] = _create_tone(440.0, 0.07, 0.18)
 	fallback_tones["correct"] = _create_two_tone(587.3, 880.0, 0.11, 0.28)
 	fallback_tones["wrong"] = _create_two_tone(320.0, 230.0, 0.14, 0.28)
 	fallback_tones["hazard"] = _create_tone(180.0, 0.2, 0.32)
-	fallback_tones["achievement"] = _create_two_tone(659.2, 987.8, 0.18, 0.3)
+	fallback_tones["cave_whisper"] = _create_two_tone(392.0, 523.2, 0.16, 0.26)
+	fallback_tones["magic_heal"] = _create_two_tone(523.2, 1046.5, 0.2, 0.28)
+	fallback_tones["level_clear"] = _create_two_tone(659.2, 987.8, 0.18, 0.3)
+	fallback_tones["achievement"] = fallback_tones["level_clear"]
 
 
 func _create_tone(freq_hz: float, duration_sec: float, amplitude: float) -> AudioStreamWAV:

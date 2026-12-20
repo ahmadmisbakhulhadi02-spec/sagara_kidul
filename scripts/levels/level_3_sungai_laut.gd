@@ -73,7 +73,10 @@ func _ready() -> void:
 			hz.body_entered.connect(_on_hint_zone_entered.bind(hz))
 
 	motion_comic.comic_finished.connect(_on_comic_finished)
-	hint_button.pressed.connect(func() -> void: gameplay_overlay.open_hint())
+	hint_button.pressed.connect(func() -> void:
+		AudioManager.play_sfx("page_turn")
+		gameplay_overlay.open_hint()
+	)
 	pause_button.pressed.connect(func() -> void: gameplay_overlay.open_pause())
 	read_story_button.pressed.connect(_on_read_story_pressed)
 	achievement_next_button.pressed.connect(_on_achievement_next_pressed)
@@ -96,6 +99,7 @@ func _on_comic_finished() -> void:
 	current_comic_mode = ""
 	if finished_mode == "intro":
 		player.can_move = true
+		AudioManager.play_bgm_key("level3")
 		_show_one_shot_banner("Amati arah riak aliran sungai dan seberangi jembatan batu menuju Pantai Selatan!", 4.0)
 	elif finished_mode == "ending":
 		AudioManager.play_sfx("achievement")
@@ -271,6 +275,7 @@ func _play_sea_queen_climax_cutscene() -> void:
 	player.add_child(sparkles)
 
 	# Kilatan cahaya kesembuhan lalu muncul Mahkota Emas & Aura Ratu Laut Selatan!
+	AudioManager.play_sfx("magic_heal")
 	var flash_tween := create_tween()
 	flash_tween.tween_property(player.anim_sprite, "modulate", Color(1.6, 2.0, 1.75, 1.0), 0.55)
 	await flash_tween.finished

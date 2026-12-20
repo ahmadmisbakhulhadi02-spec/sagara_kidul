@@ -19,6 +19,10 @@ var selected_story_id: int = 0
 
 
 func _ready() -> void:
+	AudioManager.play_bgm_key("menu")
+	motion_comic.comic_finished.connect(func() -> void:
+		AudioManager.play_bgm_key("menu")
+	)
 	back_button.pressed.connect(func() -> void:
 		AudioManager.play_sfx("click")
 		GameManager.go_to_scene("res://scenes/ui/level_select.tscn")
@@ -69,7 +73,7 @@ func _select_story(story_id: int) -> void:
 		story_body_label.text = "Selesaikan Level %d terlebih dahulu untuk membuka kepingan cerita ini." % story_id
 		return
 
-	AudioManager.play_sfx("click")
+	AudioManager.play_sfx("page_turn")
 	var comic_panels: Array[Dictionary] = GameManager.get_story_comic_panels(story_id)
 	play_comic_button.visible = not comic_panels.is_empty()
 
@@ -84,5 +88,5 @@ func _on_play_comic_pressed() -> void:
 	var comic_panels: Array[Dictionary] = GameManager.get_story_comic_panels(selected_story_id)
 	if comic_panels.is_empty():
 		return
-	AudioManager.play_sfx("click")
+	AudioManager.play_sfx("page_turn")
 	motion_comic.play_comic(story_title_label.text, comic_panels, "Tutup Komik")
