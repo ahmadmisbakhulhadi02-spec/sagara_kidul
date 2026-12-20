@@ -16,6 +16,7 @@ signal zone_triggered(zone: CheckpointZone)
 @export var requires_cave: bool = false
 @export var custom_icon: Texture2D
 @export var show_icon: bool = true
+@export var auto_hide_completed_seconds: float = 0.0
 @export_multiline var feedback_message: String = ""
 @export var return_position: Vector2 = Vector2.ZERO
 
@@ -66,8 +67,14 @@ func mark_completed() -> void:
 	is_completed = true
 	label.text = completed_label if completed_label != "" else (zone_label + " ✓")
 	label.add_theme_color_override("font_color", Color(0.58, 0.98, 0.68, 1))
+	status_panel.modulate.a = 1.0
 	status_panel.visible = true
 	if sprite.visible:
 		var tween := create_tween()
 		tween.tween_property(sprite, "modulate", Color(1.3, 1.4, 0.9, 1.0), 0.18)
 		tween.tween_property(sprite, "modulate", Color(0.75, 0.96, 0.78, 0.85), 0.25)
+	if auto_hide_completed_seconds > 0.0:
+		var hide_tween := create_tween()
+		hide_tween.tween_interval(auto_hide_completed_seconds)
+		hide_tween.tween_property(status_panel, "modulate:a", 0.0, 0.4)
+		hide_tween.tween_callback(func() -> void: status_panel.visible = false)

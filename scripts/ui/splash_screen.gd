@@ -5,24 +5,22 @@ extends Control
 
 var is_leaving: bool = false
 
-@onready var content_box: VBoxContainer = $CenterBox/ContentVBox
+@onready var custom_splash_bg: TextureRect = $CustomSplashBg
 @onready var skip_hint: Label = $SkipHint
 @onready var fade_overlay: ColorRect = $FadeOverlay
 
 
 func _ready() -> void:
 	fade_overlay.color = Color(0.02, 0.06, 0.10, 1.0)
-	content_box.modulate.a = 0.0
-	content_box.scale = Vector2(0.92, 0.92)
-	content_box.pivot_offset = Vector2(360, 180)
 	skip_hint.modulate.a = 0.0
+	custom_splash_bg.pivot_offset = get_viewport_rect().size * 0.5
+	custom_splash_bg.scale = Vector2(1.0, 1.0)
 
 	var intro := create_tween()
-	intro.tween_property(fade_overlay, "color:a", 0.0, 0.45)
-	intro.parallel().tween_property(content_box, "modulate:a", 1.0, 0.75).set_trans(Tween.TRANS_SINE)
-	intro.parallel().tween_property(content_box, "scale", Vector2(1.0, 1.0), 1.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	intro.parallel().tween_property(skip_hint, "modulate:a", 0.85, 0.9)
-	intro.tween_interval(1.4)
+	intro.tween_property(fade_overlay, "color:a", 0.0, 0.55)
+	intro.parallel().tween_property(custom_splash_bg, "scale", Vector2(1.04, 1.04), 2.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	intro.parallel().tween_property(skip_hint, "modulate:a", 0.9, 0.9)
+	intro.tween_interval(0.35)
 	intro.tween_callback(_go_to_main_menu)
 
 

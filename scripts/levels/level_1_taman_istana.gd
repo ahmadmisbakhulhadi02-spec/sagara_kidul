@@ -8,6 +8,8 @@ extends Node2D
 
 var active_plant: PlantSpot = null
 var pending_level_complete: bool = false
+var pending_score_text: String = ""
+var pending_score_color: Color = Color.WHITE
 var current_comic_mode: String = ""
 var has_interacted_once: bool = false
 
@@ -66,7 +68,7 @@ func _ready() -> void:
 
 	onboarding_hud.require_interact_to_hide_tooltip = true
 	onboarding_hud.set_controls_hint("Kontrol: WASD / Panah = Jalan\nE / Spasi / Klik = Periksa Tanaman")
-	_setup_first_plant_beacon()
+	first_plant_beacon.visible = false
 
 	motion_comic.comic_finished.connect(_on_comic_finished)
 	current_comic_mode = "intro"
@@ -212,16 +214,16 @@ func _on_choose_button_pressed() -> void:
 		if claimed:
 			AudioManager.play_sfx("correct")
 			plant.mark_as_correct()
-			_spawn_floating_text(plant.global_position + Vector2(0, -60), "+25", Color(0.45, 1.0, 0.58, 1))
-			_show_feedback("Benar (+25)! " + plant.plant_name + " berhasil dikumpulkan.", Color(0.58, 0.95, 0.68, 1))
+			pending_score_text = "+25"
+			pending_score_color = Color(0.45, 1.0, 0.58, 1)
 			_open_edu_card(plant, true)
 	else:
 		AudioManager.play_sfx("wrong")
 		plant.mark_as_tried_wrong()
 		player.shake_camera(6.5, 0.22)
 		ScoreManager.add_wrong_choice_penalty()
-		_spawn_floating_text(plant.global_position + Vector2(0, -60), "-15", Color(1.0, 0.62, 0.35, 1))
-		_show_feedback("Kurang tepat (-15). " + plant.plant_name + " bukan herbal perawatan kulit.", Color(1.0, 0.72, 0.52, 1))
+		pending_score_text = "-15"
+		pending_score_color = Color(1.0, 0.62, 0.35, 1)
 		_open_edu_card(plant, false)
 
 	_update_hud()
@@ -247,12 +249,12 @@ func _open_edu_card(plant: PlantSpot, is_correct: bool, is_review: bool = false)
 	if is_correct:
 		style.bg_color = Color(0.07, 0.24, 0.16, 0.97)
 		style.border_color = Color(0.46, 0.92, 0.6, 0.95)
-		edu_badge.text = "SUDAH DIPILIH — BENAR ✓ (+25 POIN)" if is_review else "PILIHAN BENAR! (+25 POIN)"
+		edu_badge.text = "SUDAH DIPILIH — BENAR ✓" if is_review else "PILIHAN BENAR! ✓"
 		edu_badge.add_theme_color_override("font_color", Color(0.55, 1.0, 0.68, 1))
 	else:
 		style.bg_color = Color(0.27, 0.17, 0.08, 0.97)
 		style.border_color = Color(1.0, 0.72, 0.32, 0.95)
-		edu_badge.text = "SUDAH DIPILIH — SALAH ✗ (-15 POIN)" if is_review else "BUKAN HERBAL KULIT (-15 POIN)"
+		edu_badge.text = "SUDAH DIPILIH — SALAH ✗" if is_review else "BUKAN HERBAL KULIT ✗"
 		edu_badge.add_theme_color_override("font_color", Color(1.0, 0.78, 0.42, 1))
 
 	edu_close_button.text = "Tutup" if is_review else "Lanjutkan"
@@ -264,6 +266,10 @@ func _on_edu_close_pressed() -> void:
 	AudioManager.play_sfx("click")
 	edu_card.visible = false
 	active_plant = null
+
+	if pending_score_text != "":
+		_spawn_floating_text(player.global_position + Vector2(0, -55), pending_score_text, pending_score_color)
+		pending_score_text = ""
 
 	if pending_level_complete:
 		pending_level_complete = false

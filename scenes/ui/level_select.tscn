@@ -1,18 +1,87 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/level_select.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/ui/world_map_canvas.gd" id="2_map_canvas"]
+[ext_resource type="Texture2D" path="res://assets/ui/world_map_bg_hd.png" id="3_world_map"]
+[ext_resource type="Texture2D" path="res://assets/ui/ui_map_pin_medallion_hd.png" id="4_medallion"]
+[ext_resource type="Texture2D" path="res://assets/ui/ui_star_empty_hd.png" id="5_star_empty"]
+[ext_resource type="Texture2D" path="res://assets/ui/ui_story_book_icon_hd.png" id="6_book_icon"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_level_card"]
-bg_color = Color(0.09, 0.22, 0.3, 0.94)
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_royal_normal"]
+bg_color = Color(0.05, 0.28, 0.33, 0.94)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.85, 0.71, 0.29, 0.85)
+border_color = Color(0.92, 0.78, 0.34, 0.96)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0.01, 0.06, 0.09, 0.45)
+shadow_size = 5
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_royal_hover"]
+bg_color = Color(0.09, 0.42, 0.46, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.9, 0.5, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0.01, 0.06, 0.09, 0.55)
+shadow_size = 6
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_royal_pressed"]
+bg_color = Color(0.04, 0.22, 0.26, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.84, 0.66, 0.24, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge"]
+bg_color = Color(0.04, 0.16, 0.2, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.93, 0.78, 0.34, 0.95)
 corner_radius_top_left = 14
 corner_radius_top_right = 14
 corner_radius_bottom_right = 14
 corner_radius_bottom_left = 14
+shadow_color = Color(0.01, 0.05, 0.08, 0.55)
+shadow_size = 6
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bottom"]
+bg_color = Color(0.03, 0.12, 0.16, 0.84)
+border_width_top = 2
+border_color = Color(0.9, 0.76, 0.34, 0.78)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_title_pill"]
+bg_color = Color(0.03, 0.14, 0.18, 0.72)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.92, 0.78, 0.34, 0.85)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
 
 [node name="LevelSelect" type="Control"]
 layout_mode = 3
@@ -23,205 +92,493 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="WorldMapCanvas" type="Control" parent="."]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.055, 0.149, 0.212, 1)
+mouse_filter = 2
+script = ExtResource("2_map_canvas")
 
-[node name="Margin" type="MarginContainer" parent="."]
+[node name="CustomMapBg" type="TextureRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 40
-theme_override_constants/margin_top = 30
-theme_override_constants/margin_right = 40
-theme_override_constants/margin_bottom = 30
+mouse_filter = 2
+texture = ExtResource("3_world_map")
+expand_mode = 1
+stretch_mode = 6
 
-[node name="MainVBox" type="VBoxContainer" parent="Margin"]
-layout_mode = 2
-theme_override_constants/separation = 24
+[node name="TitleBanner" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -330.0
+offset_top = 16.0
+offset_right = 330.0
+offset_bottom = 68.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_title_pill")
 
-[node name="Header" type="HBoxContainer" parent="Margin/MainVBox"]
+[node name="MapTitle" type="Label" parent="TitleBanner"]
 layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="BackButton" type="Button" parent="Margin/MainVBox/Header"]
-custom_minimum_size = Vector2(150, 44)
-layout_mode = 2
-text = "< KEMBALI"
-
-[node name="Title" type="Label" parent="Margin/MainVBox/Header"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.96, 0.86, 0.53, 1)
-theme_override_font_sizes/font_size = 34
-text = "PETA LEVEL SAGARA KIDUL"
+theme_override_colors/font_color = Color(1, 0.91, 0.52, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.1, 0.14, 0.96)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 30
+text = "PETA PETUALANGAN SAGARA KIDUL"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="StoryButton" type="Button" parent="Margin/MainVBox/Header"]
-custom_minimum_size = Vector2(220, 44)
-layout_mode = 2
-text = "KOLEKSI CERITA (0/3)"
+[node name="TopLeftBack" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 24.0
+offset_top = 18.0
+offset_right = 196.0
+offset_bottom = 66.0
 
-[node name="LevelsHBox" type="HBoxContainer" parent="Margin/MainVBox"]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/separation = 24
+[node name="BackButton" type="Button" parent="TopLeftBack"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.86, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_royal_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_royal_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_royal_pressed")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = "◄  Menu Utama"
+
+[node name="TopRightStory" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -182.0
+offset_top = 12.0
+offset_right = -20.0
+offset_bottom = 142.0
+grow_horizontal = 0
+theme_override_constants/separation = 2
 alignment = 1
 
-[node name="Level1Card" type="PanelContainer" parent="Margin/MainVBox/LevelsHBox"]
+[node name="StoryIconButton" type="Button" parent="TopRightStory"]
+custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
-size_flags_horizontal = 3
-theme_override_styles/panel = SubResource("StyleBoxFlat_level_card")
+size_flags_horizontal = 4
+tooltip_text = "Buka Koleksi Cerita Rakyat"
+mouse_default_cursor_shape = 2
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+icon = ExtResource("6_book_icon")
+flat = true
+icon_alignment = 1
+expand_icon = true
 
-[node name="Margin" type="MarginContainer" parent="Margin/MainVBox/LevelsHBox/Level1Card"]
+[node name="StoryCountLabel" type="Label" parent="TopRightStory"]
 layout_mode = 2
-theme_override_constants/margin_left = 22
-theme_override_constants/margin_top = 24
-theme_override_constants/margin_right = 22
-theme_override_constants/margin_bottom = 24
-
-[node name="VBox" type="VBoxContainer" parent="Margin/MainVBox/LevelsHBox/Level1Card/Margin"]
-layout_mode = 2
-theme_override_constants/separation = 14
-
-[node name="Title" type="Label" parent="Margin/MainVBox/LevelsHBox/Level1Card/Margin/VBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.97, 0.87, 0.54, 1)
-theme_override_font_sizes/font_size = 22
-text = "LEVEL 1
-Taman Istana"
-horizontal_alignment = 1
-
-[node name="Desc" type="Label" parent="Margin/MainVBox/LevelsHBox/Level1Card/Margin/VBox"]
-layout_mode = 2
-size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 0.92, 0.56, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.09, 0.14, 0.98)
+theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 15
-text = "Kenali 4 tanaman herbal kulit tradisional Indonesia dan bedakan dari tanaman bumbu dapur pengecoh."
-horizontal_alignment = 1
-autowrap_mode = 3
-
-[node name="Level1Stats" type="Label" parent="Margin/MainVBox/LevelsHBox/Level1Card/Margin/VBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.75, 0.95, 0.84, 1)
-theme_override_font_sizes/font_size = 15
-text = "Terbuka"
+text = "Koleksi Cerita (0/3)"
 horizontal_alignment = 1
 
-[node name="PlayLevel1Button" type="Button" parent="Margin/MainVBox/LevelsHBox/Level1Card/Margin/VBox"]
-custom_minimum_size = Vector2(0, 44)
-layout_mode = 2
-text = "Mainkan Level 1"
+[node name="MapPins" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
-[node name="Level2Card" type="PanelContainer" parent="Margin/MainVBox/LevelsHBox"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_styles/panel = SubResource("StyleBoxFlat_level_card")
+[node name="Pin1" type="VBoxContainer" parent="MapPins"]
+layout_mode = 1
+anchor_left = 0.19
+anchor_top = 0.28
+anchor_right = 0.19
+anchor_bottom = 0.28
+offset_left = -120.0
+offset_top = -84.0
+offset_right = 120.0
+offset_bottom = 122.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 4
+alignment = 1
 
-[node name="Margin" type="MarginContainer" parent="Margin/MainVBox/LevelsHBox/Level2Card"]
+[node name="StarsRow" type="HBoxContainer" parent="MapPins/Pin1"]
 layout_mode = 2
-theme_override_constants/margin_left = 22
-theme_override_constants/margin_top = 24
-theme_override_constants/margin_right = 22
-theme_override_constants/margin_bottom = 24
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
 
-[node name="VBox" type="VBoxContainer" parent="Margin/MainVBox/LevelsHBox/Level2Card/Margin"]
+[node name="Star1" type="TextureRect" parent="MapPins/Pin1/StarsRow"]
+custom_minimum_size = Vector2(30, 30)
 layout_mode = 2
-theme_override_constants/separation = 14
+size_flags_vertical = 8
+mouse_filter = 2
+texture = ExtResource("5_star_empty")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="Title" type="Label" parent="Margin/MainVBox/LevelsHBox/Level2Card/Margin/VBox"]
+[node name="Star2" type="TextureRect" parent="MapPins/Pin1/StarsRow"]
+custom_minimum_size = Vector2(36, 36)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.97, 0.87, 0.54, 1)
-theme_override_font_sizes/font_size = 22
-text = "LEVEL 2
-Labirin Tengah Hutan"
+size_flags_vertical = 0
+mouse_filter = 2
+texture = ExtResource("5_star_empty")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star3" type="TextureRect" parent="MapPins/Pin1/StarsRow"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+texture = ExtResource("5_star_empty")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MedallionWrap" type="Control" parent="MapPins/Pin1"]
+custom_minimum_size = Vector2(102, 102)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="MedallionTex" type="TextureRect" parent="MapPins/Pin1/MedallionWrap"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_medallion")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PinButton" type="Button" parent="MapPins/Pin1/MedallionWrap"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.78, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 0.9, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.14, 0.12, 0.98)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 36
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = "1"
+flat = true
+
+[node name="Badge" type="PanelContainer" parent="MapPins/Pin1"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
+
+[node name="Margin" type="MarginContainer" parent="MapPins/Pin1/Badge"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 6
+
+[node name="VBox" type="VBoxContainer" parent="MapPins/Pin1/Badge/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Name" type="Label" parent="MapPins/Pin1/Badge/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.5, 1)
+theme_override_font_sizes/font_size = 16
+text = "Taman Istana"
 horizontal_alignment = 1
 
-[node name="Desc" type="Label" parent="Margin/MainVBox/LevelsHBox/Level2Card/Margin/VBox"]
+[node name="Stats" type="Label" parent="MapPins/Pin1/Badge/Margin/VBox"]
 layout_mode = 2
-size_flags_vertical = 3
-theme_override_font_sizes/font_size = 15
-text = "Temukan Gua untuk membuka kompas, amati batu berlumut, dan hindari tumbuhan liar berbahaya."
+theme_override_colors/font_color = Color(0.88, 0.98, 0.94, 1)
+theme_override_font_sizes/font_size = 13
+text = "Klik untuk Main"
 horizontal_alignment = 1
-autowrap_mode = 3
 
-[node name="Level2Stats" type="Label" parent="Margin/MainVBox/LevelsHBox/Level2Card/Margin/VBox"]
+[node name="Pin2" type="VBoxContainer" parent="MapPins"]
+layout_mode = 1
+anchor_left = 0.54
+anchor_top = 0.44
+anchor_right = 0.54
+anchor_bottom = 0.44
+offset_left = -128.0
+offset_top = -84.0
+offset_right = 128.0
+offset_bottom = 122.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="StarsRow" type="HBoxContainer" parent="MapPins/Pin2"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.75, 0.95, 0.84, 1)
-theme_override_font_sizes/font_size = 15
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Star1" type="TextureRect" parent="MapPins/Pin2/StarsRow"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+texture = ExtResource("5_star_empty")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star2" type="TextureRect" parent="MapPins/Pin2/StarsRow"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+texture = ExtResource("5_star_empty")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star3" type="TextureRect" parent="MapPins/Pin2/StarsRow"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+texture = ExtResource("5_star_empty")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MedallionWrap" type="Control" parent="MapPins/Pin2"]
+custom_minimum_size = Vector2(102, 102)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="MedallionTex" type="TextureRect" parent="MapPins/Pin2/MedallionWrap"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_medallion")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PinButton" type="Button" parent="MapPins/Pin2/MedallionWrap"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.78, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 0.9, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.14, 0.12, 0.98)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 36
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = "2"
+flat = true
+
+[node name="Badge" type="PanelContainer" parent="MapPins/Pin2"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
+
+[node name="Margin" type="MarginContainer" parent="MapPins/Pin2/Badge"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 6
+
+[node name="VBox" type="VBoxContainer" parent="MapPins/Pin2/Badge/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Name" type="Label" parent="MapPins/Pin2/Badge/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.5, 1)
+theme_override_font_sizes/font_size = 16
+text = "Labirin Tengah Hutan"
+horizontal_alignment = 1
+
+[node name="Stats" type="Label" parent="MapPins/Pin2/Badge/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.98, 0.94, 1)
+theme_override_font_sizes/font_size = 13
 text = "Terkunci"
 horizontal_alignment = 1
 
-[node name="PlayLevel2Button" type="Button" parent="Margin/MainVBox/LevelsHBox/Level2Card/Margin/VBox"]
-custom_minimum_size = Vector2(0, 44)
-layout_mode = 2
-text = "Terkunci"
+[node name="Pin3" type="VBoxContainer" parent="MapPins"]
+layout_mode = 1
+anchor_left = 0.77
+anchor_top = 0.7
+anchor_right = 0.77
+anchor_bottom = 0.7
+offset_left = -128.0
+offset_top = -84.0
+offset_right = 128.0
+offset_bottom = 122.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 4
+alignment = 1
 
-[node name="Level3Card" type="PanelContainer" parent="Margin/MainVBox/LevelsHBox"]
+[node name="StarsRow" type="HBoxContainer" parent="MapPins/Pin3"]
 layout_mode = 2
-size_flags_horizontal = 3
-theme_override_styles/panel = SubResource("StyleBoxFlat_level_card")
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
 
-[node name="Margin" type="MarginContainer" parent="Margin/MainVBox/LevelsHBox/Level3Card"]
+[node name="Star1" type="TextureRect" parent="MapPins/Pin3/StarsRow"]
+custom_minimum_size = Vector2(30, 30)
 layout_mode = 2
-theme_override_constants/margin_left = 22
-theme_override_constants/margin_top = 24
-theme_override_constants/margin_right = 22
-theme_override_constants/margin_bottom = 24
+size_flags_vertical = 8
+mouse_filter = 2
+texture = ExtResource("5_star_empty")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="VBox" type="VBoxContainer" parent="Margin/MainVBox/LevelsHBox/Level3Card/Margin"]
+[node name="Star2" type="TextureRect" parent="MapPins/Pin3/StarsRow"]
+custom_minimum_size = Vector2(36, 36)
 layout_mode = 2
-theme_override_constants/separation = 14
+size_flags_vertical = 0
+mouse_filter = 2
+texture = ExtResource("5_star_empty")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="Title" type="Label" parent="Margin/MainVBox/LevelsHBox/Level3Card/Margin/VBox"]
+[node name="Star3" type="TextureRect" parent="MapPins/Pin3/StarsRow"]
+custom_minimum_size = Vector2(30, 30)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.97, 0.87, 0.54, 1)
-theme_override_font_sizes/font_size = 22
-text = "LEVEL 3
-Sungai Menuju Laut"
+size_flags_vertical = 8
+mouse_filter = 2
+texture = ExtResource("5_star_empty")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MedallionWrap" type="Control" parent="MapPins/Pin3"]
+custom_minimum_size = Vector2(102, 102)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="MedallionTex" type="TextureRect" parent="MapPins/Pin3/MedallionWrap"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_medallion")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PinButton" type="Button" parent="MapPins/Pin3/MedallionWrap"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.78, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 0.9, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.14, 0.12, 0.98)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 36
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = "3"
+flat = true
+
+[node name="Badge" type="PanelContainer" parent="MapPins/Pin3"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
+
+[node name="Margin" type="MarginContainer" parent="MapPins/Pin3/Badge"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 6
+
+[node name="VBox" type="VBoxContainer" parent="MapPins/Pin3/Badge/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Name" type="Label" parent="MapPins/Pin3/Badge/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.5, 1)
+theme_override_font_sizes/font_size = 16
+text = "Sungai Menuju Laut"
 horizontal_alignment = 1
 
-[node name="Desc" type="Label" parent="Margin/MainVBox/LevelsHBox/Level3Card/Margin/VBox"]
+[node name="Stats" type="Label" parent="MapPins/Pin3/Badge/Margin/VBox"]
 layout_mode = 2
-size_flags_vertical = 3
-theme_override_font_sizes/font_size = 15
-text = "Ikuti riak aliran air sungai, kenali pohon bakau & pasir pantai, dan capai Pantai Selatan."
-horizontal_alignment = 1
-autowrap_mode = 3
-
-[node name="Level3Stats" type="Label" parent="Margin/MainVBox/LevelsHBox/Level3Card/Margin/VBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.75, 0.95, 0.84, 1)
-theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.88, 0.98, 0.94, 1)
+theme_override_font_sizes/font_size = 13
 text = "Terkunci"
 horizontal_alignment = 1
 
-[node name="PlayLevel3Button" type="Button" parent="Margin/MainVBox/LevelsHBox/Level3Card/Margin/VBox"]
-custom_minimum_size = Vector2(0, 44)
-layout_mode = 2
-text = "Terkunci"
+[node name="BottomBar" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -56.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bottom")
 
-[node name="Footer" type="HBoxContainer" parent="Margin/MainVBox"]
+[node name="Margin" type="MarginContainer" parent="BottomBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 8
+
+[node name="HBox" type="HBoxContainer" parent="BottomBar/Margin"]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="InfoLabel" type="Label" parent="Margin/MainVBox/Footer"]
+[node name="InfoLabel" type="Label" parent="BottomBar/Margin/HBox"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.9, 0.95, 0.97, 1)
-theme_override_font_sizes/font_size = 16
-text = "Pilih level yang sudah terbuka untuk mulai bermain, atau buka Koleksi Cerita."
+theme_override_colors/font_color = Color(0.95, 0.97, 0.94, 1)
+theme_override_font_sizes/font_size = 15
+text = "Klik medali lokasi pada peta untuk memulai petualangan, atau klik buku di kanan atas untuk Koleksi Cerita."
 vertical_alignment = 1
 
-[node name="ResetButton" type="Button" parent="Margin/MainVBox/Footer"]
-custom_minimum_size = Vector2(170, 40)
+[node name="ResetButton" type="Button" parent="BottomBar/Margin/HBox"]
+custom_minimum_size = Vector2(160, 38)
 layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.84, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_royal_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_royal_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_royal_pressed")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "Reset Progres"

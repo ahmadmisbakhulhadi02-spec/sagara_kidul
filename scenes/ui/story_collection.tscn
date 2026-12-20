@@ -1,15 +1,81 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/story_collection.gd" id="1_script"]
 [ext_resource type="PackedScene" path="res://scenes/ui/motion_comic_player.tscn" id="2_motion_comic"]
+[ext_resource type="Texture2D" path="res://assets/ui/story_collection_bg_hd.png" id="3_story_bg"]
+[ext_resource type="Texture2D" path="res://assets/ui/ui_panel_frame_hd.png" id="4_panel_frame"]
+[ext_resource type="Texture2D" path="res://assets/ui/ui_story_book_icon_hd.png" id="5_book_icon"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_book"]
-bg_color = Color(0.09, 0.21, 0.29, 0.95)
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_book"]
+texture = ExtResource("4_panel_frame")
+texture_margin_left = 88.0
+texture_margin_top = 88.0
+texture_margin_right = 88.0
+texture_margin_bottom = 88.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_royal_normal"]
+bg_color = Color(0.05, 0.3, 0.35, 0.95)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.85, 0.71, 0.29, 0.85)
+border_color = Color(0.92, 0.78, 0.34, 0.95)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0.01, 0.06, 0.09, 0.45)
+shadow_size = 4
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_royal_hover"]
+bg_color = Color(0.09, 0.45, 0.48, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.9, 0.48, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0.01, 0.06, 0.09, 0.55)
+shadow_size = 6
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_royal_pressed"]
+bg_color = Color(0.04, 0.22, 0.26, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.84, 0.66, 0.24, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_title_pill"]
+bg_color = Color(0.03, 0.14, 0.18, 0.78)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.92, 0.78, 0.34, 0.88)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_comic_btn"]
+bg_color = Color(0.76, 0.54, 0.14, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.92, 0.54, 1)
 corner_radius_top_left = 14
 corner_radius_top_right = 14
 corner_radius_bottom_right = 14
@@ -24,14 +90,27 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="TextureRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.055, 0.149, 0.212, 1)
+mouse_filter = 2
+texture = ExtResource("3_story_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="AtmosphereDim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.08, 0.11, 0.34)
 
 [node name="Margin" type="MarginContainer" parent="."]
 layout_mode = 1
@@ -40,96 +119,150 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 40
-theme_override_constants/margin_top = 30
-theme_override_constants/margin_right = 40
-theme_override_constants/margin_bottom = 30
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 26
 
 [node name="MainVBox" type="VBoxContainer" parent="Margin"]
 layout_mode = 2
-theme_override_constants/separation = 22
+theme_override_constants/separation = 18
 
 [node name="Header" type="HBoxContainer" parent="Margin/MainVBox"]
 layout_mode = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 18
 
 [node name="BackButton" type="Button" parent="Margin/MainVBox/Header"]
-custom_minimum_size = Vector2(150, 44)
+custom_minimum_size = Vector2(168, 48)
 layout_mode = 2
-text = "< KEMBALI"
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.86, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_royal_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_royal_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_royal_pressed")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = "◄  Kembali"
 
-[node name="TitleLabel" type="Label" parent="Margin/MainVBox/Header"]
+[node name="TitlePill" type="PanelContainer" parent="Margin/MainVBox/Header"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.96, 0.86, 0.53, 1)
-theme_override_font_sizes/font_size = 34
+theme_override_styles/panel = SubResource("StyleBoxFlat_title_pill")
+
+[node name="TitleHBox" type="HBoxContainer" parent="Margin/MainVBox/Header/TitlePill"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="BookIcon" type="TextureRect" parent="Margin/MainVBox/Header/TitlePill/TitleHBox"]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+texture = ExtResource("5_book_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="Margin/MainVBox/Header/TitlePill/TitleHBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.91, 0.52, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.1, 0.14, 0.96)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 30
 text = "KOLEKSI CERITA (0/3)"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="RightBalance" type="Control" parent="Margin/MainVBox/Header"]
+custom_minimum_size = Vector2(168, 0)
+layout_mode = 2
+
 [node name="ContentHBox" type="HBoxContainer" parent="Margin/MainVBox"]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/separation = 24
+theme_override_constants/separation = 22
 
 [node name="LeftPanel" type="PanelContainer" parent="Margin/MainVBox/ContentHBox"]
-custom_minimum_size = Vector2(340, 0)
+custom_minimum_size = Vector2(410, 0)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_book")
+theme_override_styles/panel = SubResource("StyleBoxTexture_book")
 
 [node name="Margin" type="MarginContainer" parent="Margin/MainVBox/ContentHBox/LeftPanel"]
 layout_mode = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 24
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 24
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
 
 [node name="VBox" type="VBoxContainer" parent="Margin/MainVBox/ContentHBox/LeftPanel/Margin"]
 layout_mode = 2
-theme_override_constants/separation = 14
+theme_override_constants/separation = 16
 
 [node name="ListTitle" type="Label" parent="Margin/MainVBox/ContentHBox/LeftPanel/Margin/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.96, 0.86, 0.53, 1)
-theme_override_font_sizes/font_size = 20
-text = "Daftar Kepingan Cerita"
+theme_override_colors/font_color = Color(1, 0.9, 0.5, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.1, 0.12, 0.95)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 21
+text = "Kepingan Legenda"
 horizontal_alignment = 1
 
 [node name="Piece1Button" type="Button" parent="Margin/MainVBox/ContentHBox/LeftPanel/Margin/VBox"]
-custom_minimum_size = Vector2(0, 54)
+custom_minimum_size = Vector2(0, 62)
 layout_mode = 2
-text = "Bagian 1: Istana (Terkunci)"
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.97, 0.88, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_royal_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_royal_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_royal_pressed")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = "1/3: Dewi Srengenge"
 
 [node name="Piece2Button" type="Button" parent="Margin/MainVBox/ContentHBox/LeftPanel/Margin/VBox"]
-custom_minimum_size = Vector2(0, 54)
+custom_minimum_size = Vector2(0, 62)
 layout_mode = 2
-text = "Bagian 2: Hutan & Gua (Terkunci)"
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.97, 0.88, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_royal_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_royal_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_royal_pressed")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = "2/3: 7 Hari ke Selatan"
 
 [node name="Piece3Button" type="Button" parent="Margin/MainVBox/ContentHBox/LeftPanel/Margin/VBox"]
-custom_minimum_size = Vector2(0, 54)
+custom_minimum_size = Vector2(0, 62)
 layout_mode = 2
-text = "Bagian 3: Laut Selatan (Terkunci)"
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.97, 0.88, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_royal_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_royal_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_royal_pressed")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = "3/3: Nyi Rara Kidul"
 
 [node name="RightPanel" type="PanelContainer" parent="Margin/MainVBox/ContentHBox"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_styles/panel = SubResource("StyleBoxFlat_book")
+theme_override_styles/panel = SubResource("StyleBoxTexture_book")
 
 [node name="Margin" type="MarginContainer" parent="Margin/MainVBox/ContentHBox/RightPanel"]
 layout_mode = 2
-theme_override_constants/margin_left = 30
-theme_override_constants/margin_top = 26
-theme_override_constants/margin_right = 30
-theme_override_constants/margin_bottom = 26
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
 
 [node name="VBox" type="VBoxContainer" parent="Margin/MainVBox/ContentHBox/RightPanel/Margin"]
 layout_mode = 2
-theme_override_constants/separation = 18
+theme_override_constants/separation = 16
 
 [node name="StoryTitleLabel" type="Label" parent="Margin/MainVBox/ContentHBox/RightPanel/Margin/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.97, 0.87, 0.54, 1)
-theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 0.9, 0.5, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.1, 0.12, 0.95)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 25
 text = "Judul Bagian Cerita"
 autowrap_mode = 3
 
@@ -143,15 +276,25 @@ size_flags_vertical = 3
 [node name="StoryBodyLabel" type="Label" parent="Margin/MainVBox/ContentHBox/RightPanel/Margin/VBox/StoryScroll"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.96, 0.97, 0.94, 1)
+theme_override_font_sizes/font_size = 18
 text = "Teks cerita rakyat akan tampil di sini."
 autowrap_mode = 3
 
 [node name="PlayComicButton" type="Button" parent="Margin/MainVBox/ContentHBox/RightPanel/Margin/VBox"]
 visible = false
-custom_minimum_size = Vector2(240, 44)
+custom_minimum_size = Vector2(270, 50)
 layout_mode = 2
 size_flags_horizontal = 4
-text = "Putar Motion Komik"
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.98, 0.92, 1)
+theme_override_colors/font_outline_color = Color(0.18, 0.1, 0.02, 0.9)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_comic_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_royal_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_royal_pressed")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = "▶  Putar Motion Komik"
 
 [node name="MotionComicPlayer" parent="." instance=ExtResource("2_motion_comic")]

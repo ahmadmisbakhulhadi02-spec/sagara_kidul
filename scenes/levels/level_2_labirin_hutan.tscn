@@ -242,6 +242,8 @@ zone_label = "Persimpangan 1"
 completed_label = "Jalur Benar ✓"
 zone_type = "correct_branch"
 requires_cave = true
+show_icon = false
+auto_hide_completed_seconds = 2.0
 feedback_message = "Tepat! Pintu masuk berbatu lumut membawa kamu ke lengkungan jalur utama."
 
 [node name="Branch2Correct" parent="WorldYSort/Checkpoints" instance=ExtResource("3_zone")]
@@ -251,6 +253,8 @@ zone_label = "Persimpangan 2"
 completed_label = "Jalur Benar ✓"
 zone_type = "correct_branch"
 requires_cave = true
+show_icon = false
+auto_hide_completed_seconds = 2.0
 feedback_message = "Bagus! Jalur Selatan berbatu lumut menghindari jalan buntu di timur."
 
 [node name="Branch3River" parent="WorldYSort/Checkpoints" instance=ExtResource("3_zone")]
@@ -260,6 +264,8 @@ zone_label = "Tepi Sungai"
 completed_label = "Tepi Sungai ✓"
 zone_type = "correct_branch"
 requires_cave = true
+show_icon = false
+auto_hide_completed_seconds = 2.0
 feedback_message = "Kamu berhasil keluar dari labirin hutan dan tiba di aliran Sungai!"
 
 [node name="PreDeadEnd1" parent="WorldYSort/Checkpoints" instance=ExtResource("3_zone")]

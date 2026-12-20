@@ -179,6 +179,24 @@ func populate_wall_collisions(walls_body: StaticBody2D) -> void:
 				walls_body.add_child(col)
 				run_start = -1
 
+	# Kolisi solid untuk semua pohon berbunga & rumpun bambu agar tidak bisa ditembus!
+	for fp in FLOWER_TREES:
+		var t_shape := CircleShape2D.new()
+		t_shape.radius = 36.0
+		var t_col := CollisionShape2D.new()
+		t_col.shape = t_shape
+		t_col.position = fp + Vector2(0, 6)
+		walls_body.add_child(t_col)
+
+	for bx in [115.0, 3725.0]:
+		for by in [620.0, 1260.0, 1880.0, 2280.0]:
+			var b_shape := CircleShape2D.new()
+			b_shape.radius = 30.0
+			var b_col := CollisionShape2D.new()
+			b_col.shape = b_shape
+			b_col.position = Vector2(bx, by)
+			walls_body.add_child(b_col)
+
 
 func _draw() -> void:
 	_draw_stone_paths_and_plaza()

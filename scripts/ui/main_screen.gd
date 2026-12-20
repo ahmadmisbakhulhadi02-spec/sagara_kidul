@@ -8,7 +8,6 @@ extends Control
 @onready var play_button: Button = $LayoutMargin/MainHBox/LeftColumn/MenuButtons/PlayButton
 @onready var settings_button: Button = $LayoutMargin/MainHBox/LeftColumn/MenuButtons/SettingsButton
 @onready var quit_button: Button = $LayoutMargin/MainHBox/LeftColumn/MenuButtons/QuitButton
-@onready var kadita_hero: TextureRect = $LayoutMargin/MainHBox/RightHero/KaditaHero
 
 @onready var popup_dim: ColorRect = $PopupDim
 
@@ -58,10 +57,16 @@ func _ready() -> void:
 	bgm_slider.value_changed.connect(_on_bgm_changed)
 	sfx_slider.value_changed.connect(_on_sfx_changed)
 
-	# Animasi mengambang halus pada ilustrasi Putri Kadita di sisi kanan
-	var float_tween := create_tween().set_loops()
-	float_tween.tween_property(kadita_hero, "position:y", -10.0, 2.2).set_trans(Tween.TRANS_SINE)
-	float_tween.tween_property(kadita_hero, "position:y", 6.0, 2.2).set_trans(Tween.TRANS_SINE)
+	# Efek geser halus saat tombol teks di-hover (gaya Call of the Sea)
+	for btn: Button in [play_button, settings_button, quit_button]:
+		btn.mouse_entered.connect(func() -> void:
+			var t := create_tween()
+			t.tween_property(btn, "position:x", 10.0, 0.14).set_trans(Tween.TRANS_SINE)
+		)
+		btn.mouse_exited.connect(func() -> void:
+			var t := create_tween()
+			t.tween_property(btn, "position:x", 0.0, 0.14).set_trans(Tween.TRANS_SINE)
+		)
 
 
 func _hide_all_popups() -> void:

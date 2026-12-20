@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/motion_comic_player.tscn" id="13_motion_comic"]
 [ext_resource type="Script" uid="uid://gko3peifg6n8" path="res://scripts/levels/garden_map_visuals.gd" id="14_map_visuals"]
 [ext_resource type="PackedScene" path="res://scenes/ui/onboarding_hud.tscn" id="15_onboarding"]
+[ext_resource type="PackedScene" path="res://scenes/objects/safe_bush.tscn" id="16_safe_bush"]
 
 [sub_resource type="Gradient" id="Gradient_grass"]
 offsets = PackedFloat32Array(0, 0.55, 1)
@@ -28,21 +29,6 @@ fractal_octaves = 3
 noise = SubResource("FastNoiseLite_grass")
 color_ramp = SubResource("Gradient_grass")
 seamless = true
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_h"]
-size = Vector2(2560, 56)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_v"]
-size = Vector2(56, 1600)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_pond"]
-size = Vector2(250, 160)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_lawn_hedge"]
-size = Vector2(320, 48)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_pillar"]
-size = Vector2(68, 92)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud"]
 bg_color = Color(0.06, 0.16, 0.22, 0.9)
@@ -233,8 +219,161 @@ position = Vector2(2540, 2120)
 [node name="Semak11" parent="WorldYSort/Hazards" unique_id=1509080887 instance=ExtResource("4_hazard_scene")]
 position = Vector2(160, 1600)
 
-[node name="Semak12" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard_scene")]
+[node name="Semak12" parent="WorldYSort/Hazards" unique_id=1247811152 instance=ExtResource("4_hazard_scene")]
 position = Vector2(3680, 1600)
+
+[node name="Semak13" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard_scene")]
+position = Vector2(560, 1100)
+
+[node name="Semak14" parent="WorldYSort/Hazards" instance=ExtResource("4_hazard_scene")]
+position = Vector2(3280, 1100)
+
+[node name="SafeBushes" type="Node2D" parent="WorldYSort" unique_id=816116601]
+y_sort_enabled = true
+
+[node name="LawnNorthL1" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(1180, 770)
+
+[node name="LawnNorthL2" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(1380, 790)
+
+[node name="LawnNorthL3" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(1680, 790)
+
+[node name="LawnNorthR1" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(2660, 770)
+
+[node name="LawnNorthR2" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(2460, 790)
+
+[node name="LawnNorthR3" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(2160, 790)
+
+[node name="LawnSouthL1" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(1180, 1790)
+
+[node name="LawnSouthL2" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(1380, 1770)
+
+[node name="LawnSouthL3" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(1680, 1770)
+
+[node name="LawnSouthR1" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(2660, 1790)
+
+[node name="LawnSouthR2" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(2460, 1770)
+
+[node name="LawnSouthR3" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(2160, 1770)
+
+[node name="GuardBed0A" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(1160, 920)
+
+[node name="GuardBed0B" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(1320, 1080)
+
+[node name="GuardBed1A" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(2680, 920)
+
+[node name="GuardBed1B" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(2520, 1080)
+
+[node name="GuardBed2A" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(1160, 1640)
+
+[node name="GuardBed2B" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(1320, 1480)
+
+[node name="GuardBed3A" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(2680, 1640)
+
+[node name="GuardBed3B" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(2520, 1480)
+
+[node name="GuardBed4A" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(640, 340)
+
+[node name="GuardBed4B" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(880, 220)
+
+[node name="TopWingL1" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(560, 160)
+
+[node name="TopWingL2" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(910, 380)
+
+[node name="GuardBed5A" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(3200, 340)
+
+[node name="GuardBed5B" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(2960, 220)
+
+[node name="TopWingR1" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(3280, 160)
+
+[node name="TopWingR2" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(2930, 380)
+
+[node name="GuardBed6A" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(440, 2000)
+
+[node name="GuardBed6B" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(600, 2150)
+
+[node name="GuardBed7A" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(3400, 2000)
+
+[node name="GuardBed7B" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(3240, 2150)
+
+[node name="OuterL1" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(160, 820)
+
+[node name="OuterL2" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(160, 1440)
+
+[node name="OuterL3" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(160, 1760)
+
+[node name="OuterL4" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(160, 2080)
+
+[node name="OuterR1" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(3680, 820)
+
+[node name="OuterR2" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(3680, 1440)
+
+[node name="OuterR3" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(3680, 1760)
+
+[node name="OuterR4" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(3680, 2080)
+
+[node name="MidWingL1" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(520, 960)
+
+[node name="MidWingL2" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(520, 1460)
+
+[node name="MidWingR1" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(3320, 960)
+
+[node name="MidWingR2" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(3320, 1460)
+
+[node name="GateLawnL1" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(1020, 2060)
+
+[node name="GateLawnL2" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(1020, 2180)
+
+[node name="GateLawnR1" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(2820, 2060)
+
+[node name="GateLawnR2" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
+position = Vector2(2820, 2180)
 
 [node name="Player" parent="WorldYSort" unique_id=1302271854 instance=ExtResource("2_player_scene")]
 position = Vector2(1920, 600)
