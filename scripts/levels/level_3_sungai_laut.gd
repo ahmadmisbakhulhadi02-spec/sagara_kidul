@@ -10,7 +10,11 @@ extends Node2D
 ## - Alur lengkap: Motion Komik Pembukaan (1P) -> Gameplay -> Motion Komik Akhir Kesembuhan (2P)
 ##   -> Achievement Kepingan Cerita 3/3 (tombol Putar Motion Komik 5P) -> Layar Selesai.
 
+const TEX_RATU_LAUT: Texture2D = preload("res://assets/characters/kadita_ratu_laut_pixel.png")
+
 var current_comic_mode: String = ""
+var last_earned_stars: int = 0
+var star_reward_display: StarRewardDisplay = null
 var triggered_hint_zones: Array[String] = []
 var banner_tween: Tween = null
 var is_playing_climax_cutscene: bool = false
@@ -50,6 +54,8 @@ func _ready() -> void:
 	player.set_camera_limits(0, 0, 6400, 6400)
 
 	river_map_visuals.populate_wall_collisions(walls_body)
+	river_map_visuals.populate_ysort_props($WorldYSort)
+	_setup_finish_stars()
 
 	player.can_move = false
 	hint_banner.visible = false
@@ -105,7 +111,7 @@ func _on_comic_finished() -> void:
 		AudioManager.play_sfx("achievement")
 		achievement_panel.visible = true
 	elif finished_mode == "story_3":
-		finish_panel.visible = true
+		_show_finish_panel()
 
 
 func _on_hint_zone_entered(body: Node, zone_area: Area2D) -> void:
@@ -274,31 +280,48 @@ func _play_sea_queen_climax_cutscene() -> void:
 	sparkles.z_index = 6
 	player.add_child(sparkles)
 
-	# Kilatan cahaya kesembuhan lalu muncul Mahkota Emas & Aura Ratu Laut Selatan!
+	# Kilatan cahaya kesembuhan lalu bertransformasi penuh menjadi Pixel Art Ratu Laut Selatan!
 	AudioManager.play_sfx("magic_heal")
 	var flash_tween := create_tween()
-	flash_tween.tween_property(player.anim_sprite, "modulate", Color(1.6, 2.0, 1.75, 1.0), 0.55)
+	flash_tween.tween_property(player.anim_sprite, "modulate", Color(1.9, 2.2, 1.9, 1.0), 0.55)
 	await flash_tween.finished
 
 	if not is_inside_tree():
 		return
 
-	AudioManager.play_sfx("achievement")
-	var crown := _SeaQueenCrown.new()
-	crown.position = Vector2(0, -68)
-	crown.z_index = 8
-	player.add_child(crown)
+	AudioManager.play_sfx("level_clear")
+	player.anim_sprite.visible = false
 
-	var settle_tween := create_tween()
-	settle_tween.tween_property(player.anim_sprite, "modulate", Color(0.86, 1.18, 1.02, 1.0), 0.65)
+	var ratu_sprite := Sprite2D.new()
+	ratu_sprite.texture = TEX_RATU_LAUT
+	ratu_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	ratu_sprite.position = Vector2(0, -34)
+	ratu_sprite.scale = Vector2(0.66, 0.66)
+	ratu_sprite.modulate = Color(1.8, 2.0, 1.8, 0.0)
+	ratu_sprite.z_index = 4
+	player.add_child(ratu_sprite)
 
-	_show_one_shot_banner("Penyakit kulitnya sembuh seketika! Lahirlah Sang Ratu Laut Selatan (Nyi Rara Kidul)!", 3.2)
-	_show_feedback("Putri Kadita telah sembuh dan menjelma menjadi Ratu Laut Selatan!", Color(0.58, 1.0, 0.80, 1))
-	await get_tree().create_timer(2.8).timeout
+	var reveal_tween := create_tween().set_parallel(true)
+	reveal_tween.tween_property(ratu_sprite, "modulate", Color(1.0, 1.0, 1.0, 1.0), 0.55).set_trans(Tween.TRANS_SINE)
+	reveal_tween.tween_property(ratu_sprite, "position:y", -42.0, 0.55).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	await reveal_tween.finished
 
 	if not is_inside_tree():
 		return
 
+	# Efek melayang halus di atas ombak Laut Selatan
+	var hover_tween := create_tween().set_loops()
+	hover_tween.tween_property(ratu_sprite, "position:y", -48.0, 0.95).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	hover_tween.tween_property(ratu_sprite, "position:y", -38.0, 0.95).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+	_show_one_shot_banner("Penyakit kulitnya sembuh seketika! Lahirlah Sang Ratu Laut Selatan (Nyi Rara Kidul)!", 3.4)
+	_show_feedback("Putri Kadita telah sembuh dan menjelma menjadi Ratu Laut Selatan!", Color(0.58, 1.0, 0.80, 1))
+	await get_tree().create_timer(3.2).timeout
+
+	if not is_inside_tree():
+		return
+
+	hover_tween.kill()
 	player.set_camera_zoom(Vector2.ONE, 0.5)
 	await get_tree().create_timer(0.55).timeout
 	if not is_inside_tree():
@@ -312,18 +335,31 @@ func _complete_level() -> void:
 	player.can_move = false
 	player.set_speed_multiplier(1.0)
 	var final_score: int = ScoreManager.get_final_score()
-	var stars: int = ScoreManager.get_stars()
-	GameManager.complete_level(3, final_score, stars)
+	last_earned_stars = ScoreManager.get_stars()
+	GameManager.complete_level(3, final_score, last_earned_stars)
 
 	finish_summary_label.text = (
 		"Selamat! Kamu menyelesaikan seluruh petualangan Sagara Kidul hingga Pantai Selatan!\n\n"
-		+ "Skor Akhir Level 3: %d\n" % final_score
-		+ "Pencapaian: %s\n\n" % ScoreManager.get_stars_text(stars)
+		+ "Skor Akhir Level 3: %d   |   %d/3 Bintang\n\n" % [final_score, last_earned_stars]
 		+ "Seluruh 3 Kepingan Cerita rakyat kini dapat diputar kembali kapan saja di menu Koleksi Cerita."
 	)
 	# Khusus Level 3 (GDD Bagian 2.3 & 4.2): Putar Motion Komik Akhir (2 Panel Kesembuhan Kadita) dulu!
 	current_comic_mode = "ending"
 	motion_comic.play_comic("AKHIR PERJALANAN — KESEMBUHAN PUTRI KADITA", GameManager.get_level3_ending_comic(), "Buka Kepingan Cerita 3/3")
+
+
+func _setup_finish_stars() -> void:
+	var vbox := finish_panel.get_node_or_null("Margin/VBox") as VBoxContainer
+	if vbox != null and star_reward_display == null:
+		star_reward_display = StarRewardDisplay.new()
+		vbox.add_child(star_reward_display)
+		vbox.move_child(star_reward_display, 1)
+
+
+func _show_finish_panel() -> void:
+	finish_panel.visible = true
+	if star_reward_display != null:
+		star_reward_display.play_stars_animation(last_earned_stars)
 
 
 func _on_read_story_pressed() -> void:
@@ -336,7 +372,7 @@ func _on_read_story_pressed() -> void:
 func _on_achievement_next_pressed() -> void:
 	AudioManager.play_sfx("click")
 	achievement_panel.visible = false
-	finish_panel.visible = true
+	_show_finish_panel()
 
 
 func _on_back_map_pressed() -> void:
@@ -352,28 +388,13 @@ class _SeaQueenAura extends Node2D:
 		queue_redraw()
 
 	func _draw() -> void:
-		# Riak ombak & aura zamrud-emas berdenyut di sekitar Ratu Laut Selatan
-		var r1: float = 42.0 + fmod(t * 48.0, 56.0)
-		var a1: float = clampf(1.0 - (r1 - 42.0) / 56.0, 0.0, 1.0)
-		draw_arc(Vector2(0, 10), r1, 0.0, TAU, 36, Color(0.52, 0.98, 0.86, a1 * 0.85), 4.0)
-		var pulse: float = 1.0 + sin(t * 4.5) * 0.08
-		draw_circle(Vector2(0, -14), 56.0 * pulse, Color(0.14, 0.78, 0.58, 0.28))
-		draw_circle(Vector2(0, -14), 38.0 * pulse, Color(0.95, 0.86, 0.36, 0.22))
-		# Selendang pendar hijau zamrud berkibar halus
-		var wave: float = sin(t * 5.0) * 10.0
-		draw_line(Vector2(-24, -18), Vector2(-56, -4 + wave), Color(0.22, 0.92, 0.64, 0.85), 8.0, true)
-		draw_line(Vector2(24, -18), Vector2(56, -4 - wave), Color(0.22, 0.92, 0.64, 0.85), 8.0, true)
-
-
-class _SeaQueenCrown extends Node2D:
-	func _draw() -> void:
-		# Mahkota emas Ratu Laut Selatan dengan permata zamrud di tengah
-		var crown_poly := PackedVector2Array([
-			Vector2(-20, 8), Vector2(-24, -10), Vector2(-10, -2),
-			Vector2(0, -18), Vector2(10, -2), Vector2(24, -10), Vector2(20, 8)
-		])
-		draw_colored_polygon(crown_poly, Color(0.98, 0.84, 0.28, 1.0))
-		draw_polyline(crown_poly + PackedVector2Array([Vector2(-20, 8)]), Color(0.68, 0.46, 0.08, 1.0), 2.5, true)
-		draw_circle(Vector2(0, -2), 5.0, Color(0.16, 0.88, 0.56, 1.0))
-		draw_circle(Vector2(-12, 2), 3.0, Color(0.26, 0.94, 0.68, 1.0))
-		draw_circle(Vector2(12, 2), 3.0, Color(0.26, 0.94, 0.68, 1.0))
+		# Riak ombak & pendar aura zamrud-emas lembut melingkari Ratu Laut Selatan
+		var r1: float = 36.0 + fmod(t * 44.0, 64.0)
+		var a1: float = clampf(1.0 - (r1 - 36.0) / 64.0, 0.0, 1.0)
+		draw_arc(Vector2(0, 18), r1, 0.0, TAU, 36, Color(0.58, 1.0, 0.88, a1 * 0.82), 3.5)
+		var r2: float = 36.0 + fmod(t * 44.0 + 32.0, 64.0)
+		var a2: float = clampf(1.0 - (r2 - 36.0) / 64.0, 0.0, 1.0)
+		draw_arc(Vector2(0, 18), r2, 0.0, TAU, 36, Color(0.98, 0.88, 0.45, a2 * 0.52), 2.5)
+		var pulse: float = 1.0 + sin(t * 4.2) * 0.08
+		draw_circle(Vector2(0, -24), 60.0 * pulse, Color(0.14, 0.82, 0.62, 0.22))
+		draw_circle(Vector2(0, -24), 40.0 * pulse, Color(0.96, 0.88, 0.42, 0.16))

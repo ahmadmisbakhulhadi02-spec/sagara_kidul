@@ -12,6 +12,8 @@ var pending_score_text: String = ""
 var pending_score_color: Color = Color.WHITE
 var current_comic_mode: String = ""
 var has_interacted_once: bool = false
+var last_earned_stars: int = 0
+var star_reward_display: StarRewardDisplay = null
 var plant_compass_wrap: Control = null
 var plant_compass_dial: PlantCompassDial = null
 
@@ -62,6 +64,7 @@ func _ready() -> void:
 	preview_image.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	edu_image.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_setup_plant_compass()
+	_setup_finish_stars()
 
 	# Acak posisi 10 tanaman menyebar luas ke 14 petak kebun (7 zona istana) setiap mulai/ulangi level.
 	_randomize_plant_positions()
@@ -177,7 +180,7 @@ func _on_comic_finished() -> void:
 		player.can_move = true
 		AudioManager.play_bgm_key("level1_2")
 	elif finished_mode == "story_1":
-		finish_panel.visible = true
+		_show_finish_panel()
 
 
 func _on_plant_interacted(plant: PlantSpot) -> void:
@@ -336,17 +339,30 @@ func _show_feedback(_message: String, _text_color: Color) -> void:
 func _complete_level() -> void:
 	player.can_move = false
 	var final_score: int = ScoreManager.get_final_score()
-	var stars: int = ScoreManager.get_stars()
-	GameManager.complete_level(1, final_score, stars)
+	last_earned_stars = ScoreManager.get_stars()
+	GameManager.complete_level(1, final_score, last_earned_stars)
 
 	finish_summary_label.text = (
 		"Semua 4 tanaman herbal kulit berhasil dikumpulkan!\n\n"
-		+ "Skor Akhir: %d\n" % final_score
-		+ "Pencapaian: %s\n\n" % ScoreManager.get_stars_text(stars)
+		+ "Skor Akhir: %d   |   %d/3 Bintang\n\n" % [final_score, last_earned_stars]
 		+ "Level 2 (Labirin Tengah Hutan) sekarang terbuka di Peta Level!"
 	)
 	AudioManager.play_sfx("achievement")
 	achievement_panel.visible = true
+
+
+func _setup_finish_stars() -> void:
+	var vbox := finish_panel.get_node_or_null("FinishMargin/FinishVBox") as VBoxContainer
+	if vbox != null and star_reward_display == null:
+		star_reward_display = StarRewardDisplay.new()
+		vbox.add_child(star_reward_display)
+		vbox.move_child(star_reward_display, 1)
+
+
+func _show_finish_panel() -> void:
+	finish_panel.visible = true
+	if star_reward_display != null:
+		star_reward_display.play_stars_animation(last_earned_stars)
 
 
 func _on_read_story_pressed() -> void:
@@ -363,7 +379,7 @@ func _on_read_story_pressed() -> void:
 func _on_achievement_next_pressed() -> void:
 	AudioManager.play_sfx("click")
 	achievement_panel.visible = false
-	finish_panel.visible = true
+	_show_finish_panel()
 
 
 func _on_replay_pressed() -> void:

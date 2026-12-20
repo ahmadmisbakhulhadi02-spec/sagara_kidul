@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://scripts/levels/level_3_sungai_laut.gd" id="1_script"]
 [ext_resource type="Script" path="res://scripts/levels/river_map_visuals.gd" id="2_river_visuals"]
@@ -9,20 +9,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/gameplay_overlay.tscn" id="7_overlay"]
 [ext_resource type="PackedScene" path="res://scenes/ui/motion_comic_player.tscn" id="8_comic"]
 [ext_resource type="PackedScene" path="res://scenes/ui/onboarding_hud.tscn" id="9_onboarding"]
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_ground"]
-seed = 77
-frequency = 0.015
-
-[sub_resource type="Gradient" id="Gradient_ground"]
-colors = PackedColorArray(0.14, 0.28, 0.16, 1, 0.22, 0.39, 0.22, 1)
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ground"]
-width = 512
-height = 512
-seamless = true
-color_ramp = SubResource("Gradient_ground")
-noise = SubResource("FastNoiseLite_ground")
+[ext_resource type="Texture2D" path="res://assets/environments/stage2_grass_tile.png" id="10_grass_tex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hint"]
 size = Vector2(180, 180)
@@ -65,12 +52,14 @@ corner_radius_bottom_left = 10
 script = ExtResource("1_script")
 
 [node name="MapLayers" type="Node2D" parent="."]
+z_index = -10
 
 [node name="GroundBase" type="TextureRect" parent="MapLayers"]
+texture_filter = 1
 offset_right = 6400.0
 offset_bottom = 6400.0
 mouse_filter = 2
-texture = SubResource("NoiseTexture2D_ground")
+texture = ExtResource("10_grass_tex")
 stretch_mode = 1
 
 [node name="CustomMapSlot" type="TextureRect" parent="MapLayers"]

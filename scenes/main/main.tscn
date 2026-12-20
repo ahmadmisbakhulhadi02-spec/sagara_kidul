@@ -9,11 +9,15 @@
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_popup"]
+content_margin_left = 108.0
+content_margin_top = 134.0
+content_margin_right = 108.0
+content_margin_bottom = 130.0
 texture = ExtResource("4_panel_frame")
-texture_margin_left = 96.0
-texture_margin_top = 96.0
-texture_margin_right = 96.0
-texture_margin_bottom = 96.0
+texture_margin_left = 108.0
+texture_margin_top = 136.0
+texture_margin_right = 108.0
+texture_margin_bottom = 136.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_royal_normal"]
 bg_color = Color(0.05, 0.34, 0.38, 0.96)

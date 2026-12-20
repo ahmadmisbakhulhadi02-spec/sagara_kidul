@@ -8,6 +8,8 @@ extends Node2D
 
 var has_found_cave: bool = false
 var current_comic_mode: String = ""
+var last_earned_stars: int = 0
+var star_reward_display: StarRewardDisplay = null
 var triggered_hint_zones: Array[String] = []
 var banner_tween: Tween = null
 var gate_warning_cooldown: bool = false
@@ -57,6 +59,7 @@ func _ready() -> void:
 
 	forest_map_visuals.populate_wall_collisions(walls_body)
 	forest_map_visuals.populate_ysort_props($WorldYSort)
+	_setup_finish_stars()
 
 	player.can_move = false
 	compass_box.visible = false
@@ -173,7 +176,7 @@ func _on_comic_finished() -> void:
 		AudioManager.play_bgm_key("level1_2")
 		_show_one_shot_banner("Hutan ini berkabut dan lebat... aku harus mencari Gua Pertapaan terlebih dahulu.", 4.2)
 	elif finished_mode == "story_2":
-		finish_panel.visible = true
+		_show_finish_panel()
 
 
 func _on_south_gate_warning_entered(body: Node) -> void:
@@ -342,17 +345,30 @@ func _show_feedback(_message: String, _text_color: Color) -> void:
 func _complete_level() -> void:
 	player.can_move = false
 	var final_score: int = ScoreManager.get_final_score()
-	var stars: int = ScoreManager.get_stars()
-	GameManager.complete_level(2, final_score, stars)
+	last_earned_stars = ScoreManager.get_stars()
+	GameManager.complete_level(2, final_score, last_earned_stars)
 
 	finish_summary_label.text = (
 		"Kamu berhasil menembus Labirin Tengah Hutan dan tiba di Tepi Sungai!\n\n"
-		+ "Skor Akhir: %d\n" % final_score
-		+ "Pencapaian: %s\n\n" % ScoreManager.get_stars_text(stars)
+		+ "Skor Akhir: %d   |   %d/3 Bintang\n\n" % [final_score, last_earned_stars]
 		+ "Level 3 (Sungai Menuju Laut) sekarang terbuka di Peta Level!"
 	)
 	AudioManager.play_sfx("achievement")
 	achievement_panel.visible = true
+
+
+func _setup_finish_stars() -> void:
+	var vbox := finish_panel.get_node_or_null("Margin/VBox") as VBoxContainer
+	if vbox != null and star_reward_display == null:
+		star_reward_display = StarRewardDisplay.new()
+		vbox.add_child(star_reward_display)
+		vbox.move_child(star_reward_display, 1)
+
+
+func _show_finish_panel() -> void:
+	finish_panel.visible = true
+	if star_reward_display != null:
+		star_reward_display.play_stars_animation(last_earned_stars)
 
 
 func _on_read_story_pressed() -> void:
@@ -369,7 +385,7 @@ func _on_read_story_pressed() -> void:
 func _on_achievement_next_pressed() -> void:
 	AudioManager.play_sfx("click")
 	achievement_panel.visible = false
-	finish_panel.visible = true
+	_show_finish_panel()
 
 
 func _on_back_map_pressed() -> void:

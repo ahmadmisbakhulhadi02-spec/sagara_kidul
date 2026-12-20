@@ -328,9 +328,9 @@ func populate_ysort_props(world_ysort: Node2D) -> void:
 	for lp in LANTERNS:
 		_spawn_ysort_sprite(world_ysort, TEX_LANTERN, lp, Vector2(54, 96))
 
-	# 9. Gerbang Candi Bentar Selatan
-	_spawn_ysort_sprite(world_ysort, TEX_CANDI_GATE, Vector2(1596, 2544), Vector2(288, 432), true)
-	_spawn_ysort_sprite(world_ysort, TEX_CANDI_GATE, Vector2(2244, 2544), Vector2(288, 432), false)
+	# 9. Gerbang Candi Bentar Selatan (sisi dalam rata menghadap poros jalan tengah!)
+	_spawn_ysort_sprite(world_ysort, TEX_CANDI_GATE, Vector2(1670, 2548), Vector2(176, 436), false)
+	_spawn_ysort_sprite(world_ysort, TEX_CANDI_GATE, Vector2(2170, 2548), Vector2(176, 436), true)
 
 
 func _spawn_ysort_sprite(parent: Node2D, tex: Texture2D, bottom_center: Vector2, target_size: Vector2, flip_horiz: bool = false) -> Sprite2D:
@@ -360,12 +360,14 @@ func _draw() -> void:
 
 
 func _draw_stone_paths_and_plaza() -> void:
-	var stone_border := Color(0.42, 0.37, 0.30, 1.0)
+	var stone_outline := Color(0.21, 0.16, 0.12, 1.0)
+	var stone_rim := Color(0.38, 0.36, 0.31, 1.0)
 	for gy in range(GRID_H):
 		for gx in range(GRID_W):
 			if cell_grid[gy][gx] == 1:
 				var r := Rect2(gx * CELL, gy * CELL, CELL, CELL)
-				draw_rect(r.grow(5.0), stone_border, true)
+				draw_rect(r.grow(5.0), stone_outline, true)
+				draw_rect(r.grow(3.0), stone_rim, true)
 	for gy in range(GRID_H):
 		for gx in range(GRID_W):
 			if cell_grid[gy][gx] == 1:
@@ -459,22 +461,24 @@ func _draw_ground_shadows_and_glows() -> void:
 
 func _draw_perimeter_walls() -> void:
 	for x in range(0, GRID_W * CELL, 320):
-		var w := minf(328.0, float(GRID_W * CELL - x))
-		draw_texture_rect(TEX_WALL_SEG, Rect2(x, -8, w, 92), false)
+		var w := minf(324.0, float(GRID_W * CELL - x))
+		draw_texture_rect(TEX_WALL_SEG, Rect2(x, -124, w, 208), false)
 
 	for side_x in [0.0, float((GRID_W - 1) * CELL)]:
-		draw_rect(Rect2(side_x, 76, CELL, (GRID_H - 2) * CELL + 8), Color(0.24, 0.23, 0.21, 1.0), true)
-		draw_rect(Rect2(side_x + 8, 76, CELL - 16, (GRID_H - 2) * CELL + 8), Color(0.37, 0.35, 0.32, 1.0), true)
-		draw_rect(Rect2(side_x + 16, 76, 4, (GRID_H - 2) * CELL + 8), Color(0.84, 0.68, 0.28, 0.82), true)
-		draw_rect(Rect2(side_x + CELL - 20, 76, 4, (GRID_H - 2) * CELL + 8), Color(0.84, 0.68, 0.28, 0.82), true)
+		# Dinding batu samping abu-taupe hangat selaras dengan Tembok Utara & Selatan
+		draw_rect(Rect2(side_x, 76, CELL, (GRID_H - 2) * CELL + 8), Color(0.21, 0.16, 0.12, 1.0), true)
+		draw_rect(Rect2(side_x + 4, 76, CELL - 8, (GRID_H - 2) * CELL + 8), Color(0.49, 0.47, 0.42, 1.0), true)
+		draw_rect(Rect2(side_x + 12, 76, CELL - 24, (GRID_H - 2) * CELL + 8), Color(0.60, 0.58, 0.52, 1.0), true)
+		draw_rect(Rect2(side_x + 16, 76, 4, (GRID_H - 2) * CELL + 8), Color(0.64, 0.58, 0.36, 0.88), true)
+		draw_rect(Rect2(side_x + CELL - 20, 76, 4, (GRID_H - 2) * CELL + 8), Color(0.64, 0.58, 0.36, 0.88), true)
 		for py in range(160, (GRID_H - 1) * CELL, 240):
-			draw_texture_rect(TEX_WALL_PILLAR, Rect2(side_x - 4, py - 44, CELL + 8, 108), false)
+			draw_texture_rect(TEX_WALL_PILLAR, Rect2(side_x + 4, py - 84, CELL - 8, 172), false)
 
 	for x in range(0, 1480, 296):
-		draw_texture_rect(TEX_WALL_SEG, Rect2(x, (GRID_H - 1) * CELL - 14, 304, 96), false)
+		draw_texture_rect(TEX_WALL_SEG, Rect2(x, (GRID_H - 1) * CELL - 118, 300, 198), false)
 	for x in range(2360, GRID_W * CELL, 296):
-		var w := minf(304.0, float(GRID_W * CELL - x))
-		draw_texture_rect(TEX_WALL_SEG, Rect2(x, (GRID_H - 1) * CELL - 14, w, 96), false)
+		var w := minf(300.0, float(GRID_W * CELL - x))
+		draw_texture_rect(TEX_WALL_SEG, Rect2(x, (GRID_H - 1) * CELL - 118, w, 198), false)
 
 
 class _GardenWaterOverlay extends Node2D:
