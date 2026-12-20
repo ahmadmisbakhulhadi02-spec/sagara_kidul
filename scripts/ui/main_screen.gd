@@ -1,28 +1,32 @@
 extends Control
-## Menu Awal Full Layar Sagara Kidul (mengikuti komposisi gambar referensi):
-## - Sisi Kiri: Logo "Sagara Kidul" + 3 tombol berbingkai emas-toska (Main, Pengaturan, Keluar)
-## - Sisi Kanan: Ilustrasi Putri Kadita (bernapas/mengambang halus) + latar ombak & istana penuh layar
-## - Pop-up Pengaturan (Volume BGM/SFX + Toggle Fullscreen + tombol Petunjuk Permainan)
-## - Pop-up Konfirmasi Keluar ("Yakin Keluar" & "Lanjut Main")
+## Menu Awal Full Layar Sagara Kidul (gaya flat-vector tropis senja):
+## - Rata tengah: Logo SAGARA KIDUL + 5 tombol (MULAI, KOLEKSI CERITA, PANDUAN, PENGATURAN, KELUAR)
+##   dengan efek highlight pil transparan saat di-hover/fokus
+## - Pojok kanan bawah: Tombol kecil "Tentang" untuk membuka Pop-up Tentang & Kredit
+## - Pop-up modern frosted dark-teal (Pengaturan, Panduan, Tentang & Kredit, Konfirmasi Keluar)
 
-@onready var play_button: Button = $LayoutMargin/MainHBox/LeftColumn/MenuButtons/PlayButton
-@onready var settings_button: Button = $LayoutMargin/MainHBox/LeftColumn/MenuButtons/SettingsButton
-@onready var about_button: Button = $LayoutMargin/MainHBox/LeftColumn/MenuButtons/AboutButton
-@onready var quit_button: Button = $LayoutMargin/MainHBox/LeftColumn/MenuButtons/QuitButton
+@onready var logo_image: TextureRect = $CenterLayout/CenterVBox/LogoImage
+@onready var menu_buttons_box: VBoxContainer = $CenterLayout/CenterVBox/MenuButtons
+@onready var play_button: Button = $CenterLayout/CenterVBox/MenuButtons/PlayButton
+@onready var story_button: Button = $CenterLayout/CenterVBox/MenuButtons/StoryButton
+@onready var guide_button: Button = $CenterLayout/CenterVBox/MenuButtons/GuideButton
+@onready var settings_button: Button = $CenterLayout/CenterVBox/MenuButtons/SettingsButton
+@onready var quit_button: Button = $CenterLayout/CenterVBox/MenuButtons/QuitButton
+@onready var about_button: Button = $BottomRightAbout/AboutButton
 
 @onready var popup_dim: ColorRect = $PopupDim
 
-# Pop-up Pengaturan (Audio + Fullscreen + Petunjuk)
+# Pop-up Pengaturan (Audio + Fullscreen + Tentang & Kredit)
 @onready var settings_popup: PanelContainer = $PopupOverlay/SettingsPopup
 @onready var bgm_slider: HSlider = $PopupOverlay/SettingsPopup/Margin/VBox/BgmSlider
 @onready var sfx_slider: HSlider = $PopupOverlay/SettingsPopup/Margin/VBox/SfxSlider
 @onready var bgm_value_label: Label = $PopupOverlay/SettingsPopup/Margin/VBox/BgmLabel
 @onready var sfx_value_label: Label = $PopupOverlay/SettingsPopup/Margin/VBox/SfxLabel
 @onready var fullscreen_button: Button = $PopupOverlay/SettingsPopup/Margin/VBox/FullscreenButton
-@onready var open_guide_button: Button = $PopupOverlay/SettingsPopup/Margin/VBox/OpenGuideButton
+@onready var open_about_from_settings_button: Button = $PopupOverlay/SettingsPopup/Margin/VBox/OpenGuideButton
 @onready var settings_close_button: Button = $PopupOverlay/SettingsPopup/Margin/VBox/CloseSettingsButton
 
-# Pop-up Petunjuk Permainan
+# Pop-up Panduan Permainan
 @onready var guide_popup: PanelContainer = $PopupOverlay/GuidePopup
 @onready var guide_close_button: Button = $PopupOverlay/GuidePopup/Margin/VBox/CloseGuideButton
 
@@ -31,7 +35,7 @@ extends Control
 @onready var about_scroll: ScrollContainer = $PopupOverlay/AboutPopup/Margin/VBox/AboutScroll
 @onready var about_close_button: Button = $PopupOverlay/AboutPopup/Margin/VBox/CloseAboutButton
 
-# Pemutar Motion Komik Opening Cutscene (saat klik "Main" pertama kali)
+# Pemutar Motion Komik Opening Cutscene (saat klik "MULAI" pertama kali)
 @onready var motion_comic: MotionComicPlayer = $MotionComicPlayer
 
 # Pop-up Konfirmasi Keluar (Yakin Keluar / Lanjut Main)
@@ -45,12 +49,14 @@ func _ready() -> void:
 	AudioManager.play_bgm_key("menu")
 
 	play_button.pressed.connect(_on_play_pressed)
+	story_button.pressed.connect(_on_story_pressed)
+	guide_button.pressed.connect(_on_guide_pressed)
 	settings_button.pressed.connect(_on_settings_pressed)
 	about_button.pressed.connect(_on_about_pressed)
 	quit_button.pressed.connect(_on_quit_pressed)
 
 	fullscreen_button.pressed.connect(_on_fullscreen_pressed)
-	open_guide_button.pressed.connect(_on_open_guide_pressed)
+	open_about_from_settings_button.pressed.connect(_on_about_pressed)
 	settings_close_button.pressed.connect(_hide_all_popups)
 	guide_close_button.pressed.connect(_hide_all_popups)
 	about_close_button.pressed.connect(_hide_all_popups)
@@ -65,16 +71,38 @@ func _ready() -> void:
 	bgm_slider.value_changed.connect(_on_bgm_changed)
 	sfx_slider.value_changed.connect(_on_sfx_changed)
 
-	# Efek geser halus saat tombol teks di-hover (gaya Call of the Sea)
-	for btn: Button in [play_button, settings_button, about_button, quit_button]:
+	# Fokus awal halus pada tombol MULAI (menampilkan highlight pil lembut persis referensi)
+	play_button.grab_focus()
+
+	# Efek scale halus saat hover tombol menu tengah
+	for btn: Button in [play_button, story_button, guide_button, settings_button, quit_button]:
+		btn.pivot_offset = btn.custom_minimum_size * 0.5
 		btn.mouse_entered.connect(func() -> void:
+			btn.grab_focus()
 			var t := create_tween()
-			t.tween_property(btn, "position:x", 10.0, 0.14).set_trans(Tween.TRANS_SINE)
+			t.tween_property(btn, "scale", Vector2(1.04, 1.04), 0.12).set_trans(Tween.TRANS_SINE)
 		)
 		btn.mouse_exited.connect(func() -> void:
 			var t := create_tween()
-			t.tween_property(btn, "position:x", 0.0, 0.14).set_trans(Tween.TRANS_SINE)
+			t.tween_property(btn, "scale", Vector2(1.0, 1.0), 0.12).set_trans(Tween.TRANS_SINE)
 		)
+
+	_play_entrance_animation()
+
+
+func _play_entrance_animation() -> void:
+	var from_splash: bool = GameManager.coming_from_splash
+	GameManager.coming_from_splash = false
+
+	menu_buttons_box.modulate.a = 0.0
+	about_button.modulate.a = 0.0
+
+	var tween := create_tween()
+	if not from_splash:
+		logo_image.modulate.a = 0.0
+		tween.tween_property(logo_image, "modulate:a", 1.0, 0.35).set_trans(Tween.TRANS_SINE)
+	tween.parallel().tween_property(menu_buttons_box, "modulate:a", 1.0, 0.42).set_trans(Tween.TRANS_SINE)
+	tween.parallel().tween_property(about_button, "modulate:a", 1.0, 0.45).set_trans(Tween.TRANS_SINE)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -97,6 +125,13 @@ func _show_popup(target: Control) -> void:
 	_hide_all_popups()
 	popup_dim.visible = true
 	target.visible = true
+	target.modulate.a = 0.0
+	target.scale = Vector2(0.95, 0.95)
+	await get_tree().process_frame
+	target.pivot_offset = target.size * 0.5
+	var t := create_tween()
+	t.tween_property(target, "modulate:a", 1.0, 0.18).set_trans(Tween.TRANS_SINE)
+	t.parallel().tween_property(target, "scale", Vector2(1.0, 1.0), 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 func _on_play_pressed() -> void:
@@ -110,6 +145,17 @@ func _on_play_pressed() -> void:
 		)
 	else:
 		GameManager.go_to_scene("res://scenes/ui/level_select.tscn")
+
+
+func _on_story_pressed() -> void:
+	AudioManager.play_sfx("click")
+	GameManager.story_return_scene = "res://scenes/main/main.tscn"
+	GameManager.go_to_scene("res://scenes/ui/story_collection.tscn")
+
+
+func _on_guide_pressed() -> void:
+	AudioManager.play_sfx("click")
+	_show_popup(guide_popup)
 
 
 func _on_intro_comic_finished() -> void:
@@ -128,11 +174,6 @@ func _on_about_pressed() -> void:
 	AudioManager.play_sfx("click")
 	about_scroll.scroll_vertical = 0
 	_show_popup(about_popup)
-
-
-func _on_open_guide_pressed() -> void:
-	AudioManager.play_sfx("click")
-	_show_popup(guide_popup)
 
 
 func _on_fullscreen_pressed() -> void:

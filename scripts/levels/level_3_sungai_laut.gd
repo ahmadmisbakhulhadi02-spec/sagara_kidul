@@ -56,6 +56,7 @@ func _ready() -> void:
 	river_map_visuals.populate_wall_collisions(walls_body)
 	river_map_visuals.populate_ysort_props($WorldYSort)
 	_setup_finish_stars()
+	InGameUIStyler.apply_to_level_hud($HUD, self)
 
 	player.can_move = false
 	hint_banner.visible = false

@@ -4,7 +4,7 @@ extends Control
 ## setiap pemain menyelesaikan Level 1, Level 2, dan Level 3.
 
 @onready var back_button: Button = $Margin/MainVBox/Header/BackButton
-@onready var title_label: Label = $Margin/MainVBox/Header/TitlePill/TitleHBox/TitleLabel
+@onready var title_label: Label = $Margin/MainVBox/Header/TitleHBox/TitleLabel
 
 @onready var prolog_button: Button = $Margin/MainVBox/ContentHBox/LeftPanel/Margin/VBox/PrologButton
 @onready var piece1_button: Button = $Margin/MainVBox/ContentHBox/LeftPanel/Margin/VBox/Piece1Button
@@ -26,7 +26,10 @@ func _ready() -> void:
 	)
 	back_button.pressed.connect(func() -> void:
 		AudioManager.play_sfx("click")
-		GameManager.go_to_scene("res://scenes/ui/level_select.tscn")
+		var target_scene: String = GameManager.story_return_scene
+		if target_scene.is_empty():
+			target_scene = "res://scenes/ui/level_select.tscn"
+		GameManager.go_to_scene(target_scene)
 	)
 	prolog_button.pressed.connect(func() -> void: _select_story(0))
 	piece1_button.pressed.connect(func() -> void: _select_story(1))

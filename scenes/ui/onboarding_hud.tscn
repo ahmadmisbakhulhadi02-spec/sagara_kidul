@@ -1,50 +1,60 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/onboarding_hud.gd" id="1_script"]
+[ext_resource type="Theme" path="res://resources/sagara_ui_theme.tres" id="2_theme"]
+[ext_resource type="FontFile" path="res://assets/fonts/Poppins-Bold.ttf" id="3_font_bold"]
+[ext_resource type="FontFile" path="res://assets/fonts/Poppins-SemiBold.ttf" id="4_font_semi"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mission"]
-bg_color = Color(0.05, 0.15, 0.20, 0.88)
-border_width_left = 3
+bg_color = Color(0.08, 0.23, 0.26, 0.88)
+border_width_left = 4
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.92, 0.78, 0.36, 0.90)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+border_color = Color(0.95, 0.82, 0.44, 0.85)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0.02, 0.08, 0.1, 0.36)
+shadow_size = 6
+shadow_offset = Vector2(0, 2)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tooltip"]
-bg_color = Color(0.06, 0.14, 0.19, 0.86)
+bg_color = Color(0.08, 0.23, 0.26, 0.86)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.54, 0.86, 0.82, 0.85)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+border_color = Color(0.76, 0.88, 0.84, 0.6)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0.02, 0.08, 0.1, 0.36)
+shadow_size = 6
+shadow_offset = Vector2(0, 2)
 
 [node name="OnboardingHUD" type="CanvasLayer"]
 layer = 12
 script = ExtResource("1_script")
 
 [node name="MissionBox" type="PanelContainer" parent="."]
-offset_left = 18.0
-offset_top = 66.0
-offset_right = 388.0
-offset_bottom = 134.0
+offset_left = 20.0
+offset_top = 74.0
+offset_right = 396.0
+offset_bottom = 144.0
 mouse_filter = 2
+theme = ExtResource("2_theme")
 theme_override_styles/panel = SubResource("StyleBoxFlat_mission")
 
 [node name="Margin" type="MarginContainer" parent="MissionBox"]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/margin_left = 14
-theme_override_constants/margin_top = 8
-theme_override_constants/margin_right = 14
-theme_override_constants/margin_bottom = 8
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 9
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 9
 
 [node name="VBox" type="VBoxContainer" parent="MissionBox/Margin"]
 layout_mode = 2
@@ -53,14 +63,15 @@ theme_override_constants/separation = 3
 
 [node name="MissionTitle" type="Label" parent="MissionBox/Margin/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.98, 0.87, 0.48, 1)
+theme_override_colors/font_color = Color(0.99, 0.89, 0.56, 1)
+theme_override_fonts/font = ExtResource("3_font_bold")
 theme_override_font_sizes/font_size = 13
 text = "MISI AKTIF"
 
 [node name="MissionDetail" type="Label" parent="MissionBox/Margin/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.93, 0.97, 0.98, 1)
-theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.96, 0.98, 0.95, 1)
+theme_override_font_sizes/font_size = 13
 text = "Ikuti petunjuk di layar."
 autowrap_mode = 3
 
@@ -68,25 +79,27 @@ autowrap_mode = 3
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 18.0
-offset_top = -126.0
-offset_right = 340.0
-offset_bottom = -62.0
+offset_left = 20.0
+offset_top = -94.0
+offset_right = 344.0
+offset_bottom = -22.0
 grow_vertical = 0
 mouse_filter = 2
+theme = ExtResource("2_theme")
 theme_override_styles/panel = SubResource("StyleBoxFlat_tooltip")
 
 [node name="Margin" type="MarginContainer" parent="ControlsTooltip"]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/margin_left = 14
-theme_override_constants/margin_top = 8
-theme_override_constants/margin_right = 14
-theme_override_constants/margin_bottom = 8
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 10
 
 [node name="ControlsLabel" type="Label" parent="ControlsTooltip/Margin"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.86, 0.97, 0.96, 1)
+theme_override_colors/font_color = Color(0.94, 0.97, 0.94, 0.98)
+theme_override_fonts/font = ExtResource("4_font_semi")
 theme_override_font_sizes/font_size = 13
 text = "Kontrol: WASD / Panah = Jalan
 E / Spasi / Klik = Periksa Objek"

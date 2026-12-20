@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sagara Kidul — Game Edukasi Petualangan Legenda Putri Kadita</title>
+  <meta name="description" content="Sagara Kidul adalah game edukasi petualangan 2D top-down berbasis legenda rakyat Sunda Putri Kadita (Nyi Rara Kidul) untuk anak usia 7–12 tahun, dibuat dengan Godot Engine 4.7.2.">
+  <link rel="icon" type="image/png" href="web_assets/star_icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#beranda" class="brand" aria-label="Sagara Kidul Beranda">
+        <img src="web_assets/book_icon.png" alt="" width="32" height="32" class="brand-icon">
+        <span class="brand-text">Sagara Kidul</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#tentang">Tentang</a>
+        <a href="#level">3 Level</a>
+        <a href="#fitur">Mekanisme</a>
+        <a href="#galeri">Galeri</a>
+        <a href="#tim">Tim</a>
+      </nav>
+      <a class="btn btn-gold btn-sm" href="https://github.com/ahmadmisbakhulhadi02-spec/sagara_kidul" target="_blank" rel="noopener noreferrer">
+        GitHub Repo
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="beranda" class="hero">
+      <picture class="hero-media">
+        <source srcset="web_assets/hero_bg.webp" type="image/webp">
+        <img src="web_assets/hero_bg.jpg" alt="Ilustrasi teluk pantai selatan tropis Sagara Kidul saat senja" width="1344" height="756" fetchpriority="high" class="hero-bg-img">
+      </picture>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <picture>
+          <source srcset="web_assets/logo.webp" type="image/webp">
+          <img src="web_assets/logo.png" alt="Logo Sagara Kidul" width="763" height="429" fetchpriority="high" class="hero-logo">
+        </picture>
+        <p class="hero-tagline">
+          Game Edukasi Petualangan 2D Top-Down Berbasis Legenda Rakyat Sunda
+          <strong>Putri Kadita (Nyi Rara Kidul)</strong>
+        </p>
+        <div class="hero-badges" aria-label="Informasi singkat game">
+          <span class="pill-badge">Godot Engine 4.7.2</span>
+          <span class="pill-badge">Usia 7–12 Tahun</span>
+          <span class="pill-badge">3 Level + Motion Komik</span>
+          <span class="pill-badge">Tanpa Game Over</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="https://github.com/ahmadmisbakhulhadi02-spec/sagara_kidul/releases" target="_blank" rel="noopener noreferrer">
+            Unduh Game (Windows)
+          </a>
+          <a class="btn btn-teal" href="#level">Jelajahi 3 Level</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TENTANG & NILAI EDUKASI -->
+    <section id="tentang" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">TENTANG PERMAINAN</p>
+          <h2>Belajar Budaya &amp; Alam Sambil Berpetualang</h2>
+        </div>
+
+        <div class="about-grid">
+          <article class="glass-card about-story reveal">
+            <div class="character-row">
+              <img src="web_assets/kadita_sprite.png" alt="Sprite pixel art Putri Kadita" width="80" height="100" loading="lazy" class="pixel-sprite">
+              <div>
+                <h3>Kisah Putri Kadita</h3>
+                <p class="muted">Legenda Rakyat Sunda — Kerajaan Pakuan Pajajaran</p>
+              </div>
+            </div>
+            <p>
+              <strong>Sagara Kidul</strong> mengajak pemain menemani perjalanan <strong>Putri Kadita</strong>
+              yang tabah menghadapi ujian guna-guna tanpa menyimpan dendam. Mulai dari mencari tanaman herbal
+              di Taman Istana, menembus Labirin Tengah Hutan, hingga menyusuri Sungai menuju Pantai Selatan.
+            </p>
+            <p>
+              Dirancang khusus untuk anak sekolah dasar usia <strong>7–12 tahun</strong> dengan sistem
+              umpan balik positif, ilustrasi <em>pixel art</em> hangat, <strong>Motion Komik</strong>,
+              dan <strong>Koleksi Cerita (0/3 – 3/3)</strong> yang terbuka bertahap.
+            </p>
+          </article>
+
+          <div class="pillars-grid reveal">
+            <article class="mini-card">
+              <span class="mini-icon" aria-hidden="true">🌿</span>
+              <h3>Herbal Tradisional</h3>
+              <p>Membedakan tanaman obat pereda sakit kulit (lidah buaya, daun jarak, kunyit, binahong) dari tanaman pengecoh.</p>
+            </article>
+            <article class="mini-card">
+              <span class="mini-icon" aria-hidden="true">🧭</span>
+              <h3>Navigasi &amp; Flora Hutan</h3>
+              <p>Membaca kompas, tanda batu berlumut, dan mewaspadai tumbuhan liar berbahaya di hutan.</p>
+            </article>
+            <article class="mini-card">
+              <span class="mini-icon" aria-hidden="true">🌊</span>
+              <h3>Ekosistem Sungai–Laut</h3>
+              <p>Mengenali arah aliran air sungai, ciri ekosistem bakau di muara, hingga pesisir pantai.</p>
+            </article>
+            <article class="mini-card">
+              <span class="mini-icon" aria-hidden="true">📖</span>
+              <h3>Nilai Moral Luhur</h3>
+              <p>Menanamkan kesabaran, keteguhan hati, dan ketulusan tanpa membalas keburukan dengan dendam.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PETA 3 LEVEL -->
+    <section id="level" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">PETA PETUALANGAN</p>
+          <h2>Tiga Tahap Perjalanan Menuju Laut Selatan</h2>
+          <p class="section-sub">Setiap level yang diselesaikan membuka 1 Kepingan Cerita baru di menu Koleksi Cerita.</p>
+        </div>
+
+        <figure class="map-showcase glass-card reveal">
+          <button type="button" class="lightbox-trigger" data-full="web_assets/world_map.jpg" data-caption="Peta Level Sagara Kidul — Taman Istana, Labirin Hutan, dan Sungai ke Laut" aria-label="Perbesar Peta Level Sagara Kidul">
+            <picture>
+              <source srcset="web_assets/world_map.webp" type="image/webp">
+              <img src="web_assets/world_map.jpg" alt="Peta 3 Zona Level Sagara Kidul: Taman Istana, Labirin Hutan, dan Sungai ke Laut" width="1280" height="720" loading="lazy">
+            </picture>
+          </button>
+        </figure>
+
+        <div class="levels-grid">
+          <article class="level-card glass-card reveal">
+            <div class="level-thumb">
+              <picture>
+                <source srcset="web_assets/comic_lv1.webp" type="image/webp">
+                <img src="web_assets/comic_lv1.jpg" alt="Ilustrasi Level 1 Taman Istana" width="960" height="540" loading="lazy">
+              </picture>
+              <span class="level-num">1</span>
+            </div>
+            <div class="level-body">
+              <h3>Taman Istana</h3>
+              <p>Temukan 4 tanaman herbal pereda sakit kulit dari 8 petak kebun acak menggunakan Kartu Petunjuk 3 tahap dan Kompas Tanaman, sambil menghindari semak berduri.</p>
+              <p class="level-reward">Membuka: <strong>Kepingan Cerita 1/3 (6 Panel)</strong></p>
+            </div>
+          </article>
+
+          <article class="level-card glass-card reveal">
+            <div class="level-thumb">
+              <picture>
+                <source srcset="web_assets/comic_lv2.webp" type="image/webp">
+                <img src="web_assets/comic_lv2.jpg" alt="Ilustrasi Level 2 Labirin Tengah Hutan" width="960" height="540" loading="lazy">
+              </picture>
+              <span class="level-num">2</span>
+            </div>
+            <div class="level-body">
+              <h3>Labirin Tengah Hutan</h3>
+              <p>Tembus kabut untuk menemukan Gua Pertapaan, aktifkan Kompas &amp; buka Gerbang Akar, lalu ikuti batu berlumut sambil menghindari jelatang, rengas, rotan, spora, dan lumpur.</p>
+              <p class="level-reward">Membuka: <strong>Kepingan Cerita 2/3 (5 Panel)</strong></p>
+            </div>
+          </article>
+
+          <article class="level-card glass-card reveal">
+            <div class="level-thumb">
+              <picture>
+                <source srcset="web_assets/comic_lv3.webp" type="image/webp">
+                <img src="web_assets/comic_lv3.jpg" alt="Ilustrasi Level 3 Sungai Menuju Laut" width="960" height="540" loading="lazy">
+              </picture>
+              <span class="level-num">3</span>
+            </div>
+            <div class="level-body">
+              <h3>Sungai Menuju Laut</h3>
+              <p>Seberangi jembatan batu mengikuti aliran sungai beriak dan ekosistem pohon bakau menuju Pantai Selatan—menyaksikan klimaks kesembuhan Putri Kadita menjadi Ratu Laut Selatan.</p>
+              <p class="level-reward">Membuka: <strong>Kepingan Cerita 3/3 (5 Panel)</strong></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEKANISME & KONTROL -->
+    <section id="fitur" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">MEKANISME &amp; KONTROL</p>
+          <h2>Ramah Anak, Tanpa Game Over</h2>
+        </div>
+
+        <div class="features-grid">
+          <article class="glass-card reveal">
+            <h3>Sistem Skor &amp; Bintang</h3>
+            <ul class="clean-list">
+              <li><span class="tag tag-good">+25</span> Setiap titik benar (4 titik per level, maks 100 poin)</li>
+              <li><span class="tag tag-warn">-15</span> Salah memilih pengecoh atau masuk jalan buntu / rawa diam</li>
+              <li><span class="tag tag-bad">-10</span> Menyentuh rintangan tanaman berbahaya (cooldown aman 1,5 detik)</li>
+            </ul>
+            <div class="stars-box">
+              <img src="web_assets/star_icon.png" alt="" width="24" height="24" loading="lazy">
+              <span><strong>90–100</strong> = 3★ &nbsp;|&nbsp; <strong>60–89</strong> = 2★ &nbsp;|&nbsp; <strong>0–59</strong> = 1★</span>
+            </div>
+          </article>
+
+          <article class="glass-card reveal">
+            <h3>Kontrol Permainan (PC)</h3>
+            <dl class="controls-list">
+              <div><dt><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> / Panah</dt><dd>Menggerakkan Putri Kadita 4 arah</dd></div>
+              <div><dt><kbd>E</kbd> / <kbd>Spasi</kbd> / Klik</dt><dd>Memeriksa tanaman &amp; lanjut panel komik</dd></div>
+              <div><dt><kbd>H</kbd> / <kbd>Tab</kbd></dt><dd>Membuka Buku Petunjuk level</dd></div>
+              <div><dt><kbd>Esc</kbd> / <kbd>F11</kbd></dt><dd>Menu Jeda &amp; Layar Penuh</dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERI -->
+    <section id="galeri" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">GALERI VISUAL</p>
+          <h2>Cuplikan Dunia &amp; Motion Komik</h2>
+          <p class="section-sub">Klik gambar mana saja untuk melihat pratinjau layar penuh.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <button type="button" class="gallery-item lightbox-trigger reveal" data-full="web_assets/hero_bg.jpg" data-caption="Latar Teluk Pantai Selatan — Splash Screen & Menu Utama">
+            <picture><source srcset="web_assets/hero_bg.webp" type="image/webp"><img src="web_assets/hero_bg.jpg" alt="Latar Teluk Pantai Selatan" width="640" height="360" loading="lazy"></picture>
+            <span>Menu Utama &amp; Splash Screen</span>
+          </button>
+          <button type="button" class="gallery-item lightbox-trigger reveal" data-full="web_assets/comic_lv1.jpg" data-caption="Motion Komik Pengantar Level 1 — Menuju Taman Istana">
+            <picture><source srcset="web_assets/comic_lv1.webp" type="image/webp"><img src="web_assets/comic_lv1.jpg" alt="Motion Komik Level 1" width="640" height="360" loading="lazy"></picture>
+            <span>Pengantar Level 1: Taman Istana</span>
+          </button>
+          <button type="button" class="gallery-item lightbox-trigger reveal" data-full="web_assets/comic_lv2.jpg" data-caption="Motion Komik Pengantar Level 2 — Memasuki Labirin Hutan">
+            <picture><source srcset="web_assets/comic_lv2.webp" type="image/webp"><img src="web_assets/comic_lv2.jpg" alt="Motion Komik Level 2" width="640" height="360" loading="lazy"></picture>
+            <span>Pengantar Level 2: Labirin Hutan</span>
+          </button>
+          <button type="button" class="gallery-item lightbox-trigger reveal" data-full="web_assets/comic_lv3.jpg" data-caption="Motion Komik Pengantar Level 3 — Menyusuri Sungai Menuju Laut">
+            <picture><source srcset="web_assets/comic_lv3.webp" type="image/webp"><img src="web_assets/comic_lv3.jpg" alt="Motion Komik Level 3" width="640" height="360" loading="lazy"></picture>
+            <span>Pengantar Level 3: Sungai ke Laut</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIM PENGEMBANG -->
+    <section id="tim" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">TIM PENGEMBANG</p>
+          <h2>Di Balik Proyek Sagara Kidul</h2>
+        </div>
+
+        <div class="team-grid">
+          <article class="glass-card team-card reveal">
+            <h3>Ahmad Misbahul Hadi</h3>
+            <p class="nim">2024010004</p>
+            <p class="role">Game Designer &amp; Project Manager</p>
+            <p class="desc">Konsep, adaptasi cerita rakyat Sunda, GDD, flowchart, desain mekanisme, level, dan koordinasi jadwal.</p>
+          </article>
+          <article class="glass-card team-card reveal">
+            <h3>Muh Alaik Sabiq</h3>
+            <p class="nim">2024010017</p>
+            <p class="role">Game Programmer &amp; Developer</p>
+            <p class="desc">Setup proyek Godot 4.7.2, implementasi mekanisme inti, ScoreManager, 3 level, integrasi aset, dan build.</p>
+          </article>
+          <article class="glass-card team-card reveal">
+            <h3>Desy Wulandari</h3>
+            <p class="nim">2024010008</p>
+            <p class="role">UI/UX Designer, Asset Creator &amp; Tester</p>
+            <p class="desc">Desain UI/HUD, storyboard visual, aset karakter/tileset/audio, pengujian, dan pencatatan bug.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Sagara Kidul</strong> — Proyek Game Edukasi Nusantara (Godot Engine 4.7.2)</p>
+      <p>
+        <a href="https://github.com/ahmadmisbakhulhadi02-spec/sagara_kidul" target="_blank" rel="noopener noreferrer">Repository GitHub</a>
+        &nbsp;•&nbsp;
+        <a href="#beranda">Kembali ke Atas ↑</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal Dialog (Native <dialog> with light-dismiss) -->
+  <dialog id="lightbox" class="lightbox-dialog" closedby="any" aria-labelledby="lightbox-caption">
+    <div class="lightbox-shell">
+      <div class="lightbox-header">
+        <h1 id="lightbox-caption" class="lightbox-title">Pratinjau Gambar</h1>
+        <form method="dialog">
+          <button type="submit" class="btn-close" aria-label="Tutup pratinjau" autofocus>✕</button>
+        </form>
+      </div>
+      <img id="lightbox-img" src="" alt="" class="lightbox-img">
+    </div>
+  </dialog>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

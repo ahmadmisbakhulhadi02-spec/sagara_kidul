@@ -1,99 +1,207 @@
-[gd_scene load_steps=17 format=3]
+[gd_scene load_steps=26 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/main_screen.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/ui/main_menu_bg_hd.png" id="2_menu_bg"]
 [ext_resource type="Texture2D" path="res://assets/ui/sagara_kidul_logo_hd.png" id="3_logo_hd"]
-[ext_resource type="Texture2D" path="res://assets/ui/ui_panel_frame_hd.png" id="4_panel_frame"]
-[ext_resource type="PackedScene" path="res://scenes/ui/motion_comic_player.tscn" id="5_motion_comic"]
+[ext_resource type="PackedScene" path="res://scenes/ui/motion_comic_player.tscn" id="4_motion_comic"]
+[ext_resource type="Script" path="res://scripts/ui/ambient_fireflies.gd" id="5_fireflies"]
+[ext_resource type="Theme" path="res://resources/sagara_ui_theme.tres" id="6_theme"]
+[ext_resource type="FontFile" path="res://assets/fonts/CinzelDecorative-Bold.ttf" id="7_font_display"]
+[ext_resource type="FontFile" path="res://assets/fonts/Poppins-SemiBold.ttf" id="8_font_semi"]
+[ext_resource type="FontFile" path="res://assets/fonts/Poppins-Bold.ttf" id="9_font_bold"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_popup"]
-content_margin_left = 108.0
-content_margin_top = 134.0
-content_margin_right = 108.0
-content_margin_bottom = 130.0
-texture = ExtResource("4_panel_frame")
-texture_margin_left = 108.0
-texture_margin_top = 136.0
-texture_margin_right = 108.0
-texture_margin_bottom = 136.0
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_menu_normal"]
+content_margin_left = 26.0
+content_margin_top = 8.0
+content_margin_right = 26.0
+content_margin_bottom = 8.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_royal_normal"]
-bg_color = Color(0.05, 0.34, 0.38, 0.96)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.92, 0.76, 0.32, 0.95)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
-shadow_color = Color(0.01, 0.06, 0.09, 0.45)
-shadow_size = 4
-shadow_offset = Vector2(0, 2)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_royal_hover"]
-bg_color = Color(0.09, 0.48, 0.5, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(1, 0.88, 0.46, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
-shadow_color = Color(0.01, 0.06, 0.09, 0.55)
-shadow_size = 6
-shadow_offset = Vector2(0, 3)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_royal_pressed"]
-bg_color = Color(0.04, 0.25, 0.29, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.84, 0.66, 0.24, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_danger_btn"]
-bg_color = Color(0.58, 0.15, 0.16, 0.96)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.96, 0.72, 0.42, 0.95)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_danger_hover"]
-bg_color = Color(0.74, 0.2, 0.2, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(1, 0.84, 0.56, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_bg"]
-content_margin_top = 5.0
-content_margin_bottom = 5.0
-bg_color = Color(0.03, 0.14, 0.17, 0.95)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu_hover"]
+content_margin_left = 26.0
+content_margin_top = 8.0
+content_margin_right = 26.0
+content_margin_bottom = 8.0
+bg_color = Color(0.08, 0.22, 0.24, 0.62)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.76, 0.62, 0.26, 0.85)
+border_color = Color(0.96, 0.92, 0.8, 0.38)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu_pressed"]
+content_margin_left = 26.0
+content_margin_top = 8.0
+content_margin_right = 26.0
+content_margin_bottom = 8.0
+bg_color = Color(0.06, 0.17, 0.19, 0.82)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.96, 0.8, 0.36, 0.72)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_corner_pill"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+bg_color = Color(0.08, 0.23, 0.26, 0.78)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.94, 0.88, 0.74, 0.48)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(0.02, 0.08, 0.1, 0.35)
+shadow_size = 6
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_corner_pill_hover"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+bg_color = Color(0.13, 0.34, 0.38, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.97, 0.82, 0.38, 0.92)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(0.02, 0.08, 0.1, 0.45)
+shadow_size = 8
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_popup_panel"]
+content_margin_left = 34.0
+content_margin_top = 28.0
+content_margin_right = 34.0
+content_margin_bottom = 28.0
+bg_color = Color(0.07, 0.21, 0.24, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.92, 0.84, 0.64, 0.75)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+shadow_color = Color(0.02, 0.07, 0.09, 0.65)
+shadow_size = 18
+shadow_offset = Vector2(0, 8)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pill_btn_normal"]
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 10.0
+bg_color = Color(0.11, 0.32, 0.36, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.92, 0.84, 0.64, 0.72)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+shadow_color = Color(0.02, 0.08, 0.1, 0.35)
+shadow_size = 5
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pill_btn_hover"]
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 10.0
+bg_color = Color(0.16, 0.44, 0.48, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98, 0.84, 0.4, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+shadow_color = Color(0.02, 0.08, 0.1, 0.48)
+shadow_size = 7
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pill_btn_pressed"]
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 10.0
+bg_color = Color(0.07, 0.24, 0.27, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.86, 0.72, 0.32, 0.92)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_danger_btn"]
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 10.0
+bg_color = Color(0.56, 0.17, 0.18, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.95, 0.78, 0.56, 0.85)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_danger_hover"]
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 10.0
+bg_color = Color(0.7, 0.22, 0.22, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.88, 0.64, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_bg"]
+content_margin_top = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.04, 0.14, 0.16, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.86, 0.78, 0.56, 0.55)
 corner_radius_top_left = 6
 corner_radius_top_right = 6
 corner_radius_bottom_right = 6
@@ -102,7 +210,7 @@ corner_radius_bottom_left = 6
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_fill"]
 content_margin_top = 5.0
 content_margin_bottom = 5.0
-bg_color = Color(0.92, 0.76, 0.28, 1)
+bg_color = Color(0.94, 0.78, 0.34, 1)
 corner_radius_top_left = 6
 corner_radius_top_right = 6
 corner_radius_bottom_right = 6
@@ -111,27 +219,27 @@ corner_radius_bottom_left = 6
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_fill_hl"]
 content_margin_top = 5.0
 content_margin_bottom = 5.0
-bg_color = Color(1, 0.86, 0.4, 1)
+bg_color = Color(1, 0.88, 0.48, 1)
 corner_radius_top_left = 6
 corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_credit_card"]
-content_margin_left = 14.0
-content_margin_top = 10.0
-content_margin_right = 14.0
-content_margin_bottom = 10.0
-bg_color = Color(0.03, 0.16, 0.2, 0.72)
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+bg_color = Color(0.05, 0.16, 0.19, 0.78)
 border_width_left = 2
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.88, 0.74, 0.34, 0.65)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+border_color = Color(0.92, 0.82, 0.58, 0.45)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
 
 [node name="Main" type="Control"]
 layout_mode = 3
@@ -140,6 +248,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("6_theme")
 script = ExtResource("1_script")
 
 [node name="CustomBgSlot" type="TextureRect" parent="."]
@@ -154,130 +263,181 @@ texture = ExtResource("2_menu_bg")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="LayoutMargin" type="MarginContainer" parent="."]
+[node name="CenterVignette" type="ColorRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 68
-theme_override_constants/margin_top = 38
-theme_override_constants/margin_right = 54
-theme_override_constants/margin_bottom = 56
+mouse_filter = 2
+color = Color(0.04, 0.14, 0.16, 0.14)
 
-[node name="MainHBox" type="HBoxContainer" parent="LayoutMargin"]
-layout_mode = 2
-theme_override_constants/separation = 36
+[node name="AmbientFireflies" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5_fireflies")
+mote_count = 24
 
-[node name="LeftColumn" type="VBoxContainer" parent="LayoutMargin/MainHBox"]
-custom_minimum_size = Vector2(440, 0)
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/separation = 6
+[node name="CenterLayout" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 16.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
-[node name="LogoImage" type="TextureRect" parent="LayoutMargin/MainHBox/LeftColumn"]
-custom_minimum_size = Vector2(400, 224)
+[node name="CenterVBox" type="VBoxContainer" parent="CenterLayout"]
+custom_minimum_size = Vector2(520, 0)
 layout_mode = 2
-size_flags_horizontal = 0
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="LogoImage" type="TextureRect" parent="CenterLayout/CenterVBox"]
+custom_minimum_size = Vector2(468, 263)
+layout_mode = 2
+size_flags_horizontal = 4
 mouse_filter = 2
 texture = ExtResource("3_logo_hd")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="SubtitleLabel" type="Label" parent="LayoutMargin/MainHBox/LeftColumn"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.98, 0.91, 0.72, 0.94)
-theme_override_colors/font_outline_color = Color(0.02, 0.08, 0.12, 0.95)
-theme_override_constants/outline_size = 5
-theme_override_font_sizes/font_size = 16
-text = "   Petualangan Edukasi Legenda Putri Kadita"
-horizontal_alignment = 0
-
-[node name="Spacer" type="Control" parent="LayoutMargin/MainHBox/LeftColumn"]
-custom_minimum_size = Vector2(0, 36)
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="MenuButtons" type="VBoxContainer" parent="LayoutMargin/MainHBox/LeftColumn"]
+[node name="MenuButtons" type="VBoxContainer" parent="CenterLayout/CenterVBox"]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
-size_flags_horizontal = 0
-theme_override_constants/separation = 12
+size_flags_horizontal = 4
+theme_override_constants/separation = 4
 
-[node name="PlayButton" type="Button" parent="LayoutMargin/MainHBox/LeftColumn/MenuButtons"]
-custom_minimum_size = Vector2(240, 50)
+[node name="PlayButton" type="Button" parent="CenterLayout/CenterVBox/MenuButtons"]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.99, 0.97, 0.92, 0.98)
+theme_override_colors/font_focus_color = Color(1, 0.95, 0.76, 1)
+theme_override_colors/font_hover_color = Color(1, 0.93, 0.68, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.84, 0.42, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.19, 0.22, 0.95)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("8_font_semi")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxEmpty_menu_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_menu_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_menu_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_menu_hover")
+text = "M U L A I"
+
+[node name="StoryButton" type="Button" parent="CenterLayout/CenterVBox/MenuButtons"]
+custom_minimum_size = Vector2(280, 46)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.98, 0.96, 0.91, 0.95)
+theme_override_colors/font_focus_color = Color(1, 0.95, 0.76, 1)
+theme_override_colors/font_hover_color = Color(1, 0.93, 0.68, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.84, 0.42, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.19, 0.22, 0.95)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("8_font_semi")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxEmpty_menu_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_menu_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_menu_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_menu_hover")
+text = "KOLEKSI CERITA"
+
+[node name="GuideButton" type="Button" parent="CenterLayout/CenterVBox/MenuButtons"]
+custom_minimum_size = Vector2(260, 46)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.98, 0.96, 0.91, 0.95)
+theme_override_colors/font_focus_color = Color(1, 0.95, 0.76, 1)
+theme_override_colors/font_hover_color = Color(1, 0.93, 0.68, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.84, 0.42, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.19, 0.22, 0.95)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("8_font_semi")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxEmpty_menu_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_menu_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_menu_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_menu_hover")
+text = "PANDUAN"
+
+[node name="SettingsButton" type="Button" parent="CenterLayout/CenterVBox/MenuButtons"]
+custom_minimum_size = Vector2(260, 46)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.98, 0.96, 0.91, 0.95)
+theme_override_colors/font_focus_color = Color(1, 0.95, 0.76, 1)
+theme_override_colors/font_hover_color = Color(1, 0.93, 0.68, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.84, 0.42, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.19, 0.22, 0.95)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("8_font_semi")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxEmpty_menu_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_menu_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_menu_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_menu_hover")
+text = "PENGATURAN"
+
+[node name="QuitButton" type="Button" parent="CenterLayout/CenterVBox/MenuButtons"]
+custom_minimum_size = Vector2(260, 46)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.98, 0.96, 0.91, 0.92)
+theme_override_colors/font_focus_color = Color(1, 0.95, 0.76, 1)
+theme_override_colors/font_hover_color = Color(1, 0.93, 0.68, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.84, 0.42, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.19, 0.22, 0.95)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("8_font_semi")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxEmpty_menu_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_menu_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_menu_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_menu_hover")
+text = "KELUAR"
+
+[node name="BottomRightAbout" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -190.0
+offset_top = -66.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="AboutButton" type="Button" parent="BottomRightAbout"]
+custom_minimum_size = Vector2(148, 40)
 layout_mode = 2
 mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(0.97, 0.94, 0.86, 0.96)
-theme_override_colors/font_focus_color = Color(1, 0.82, 0.36, 1)
-theme_override_colors/font_hover_color = Color(1, 0.82, 0.36, 1)
-theme_override_colors/font_pressed_color = Color(1, 0.68, 0.22, 1)
-theme_override_colors/font_outline_color = Color(0.02, 0.08, 0.12, 0.95)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.96, 0.94, 0.86, 0.95)
+theme_override_colors/font_hover_color = Color(1, 0.92, 0.62, 1)
+theme_override_fonts/font = ExtResource("8_font_semi")
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_corner_pill")
+theme_override_styles/hover = SubResource("StyleBoxFlat_corner_pill_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pill_btn_pressed")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
-text = "  Main"
-flat = true
-alignment = 0
-
-[node name="SettingsButton" type="Button" parent="LayoutMargin/MainHBox/LeftColumn/MenuButtons"]
-custom_minimum_size = Vector2(240, 48)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 0.92)
-theme_override_colors/font_focus_color = Color(1, 0.82, 0.36, 1)
-theme_override_colors/font_hover_color = Color(1, 0.82, 0.36, 1)
-theme_override_colors/font_pressed_color = Color(1, 0.68, 0.22, 1)
-theme_override_colors/font_outline_color = Color(0.02, 0.08, 0.12, 0.95)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 28
-theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
-text = "  Pengaturan"
-flat = true
-alignment = 0
-
-[node name="AboutButton" type="Button" parent="LayoutMargin/MainHBox/LeftColumn/MenuButtons"]
-custom_minimum_size = Vector2(240, 48)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 0.92)
-theme_override_colors/font_focus_color = Color(1, 0.82, 0.36, 1)
-theme_override_colors/font_hover_color = Color(1, 0.82, 0.36, 1)
-theme_override_colors/font_pressed_color = Color(1, 0.68, 0.22, 1)
-theme_override_colors/font_outline_color = Color(0.02, 0.08, 0.12, 0.95)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 28
-theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
-text = "  Tentang"
-flat = true
-alignment = 0
-
-[node name="QuitButton" type="Button" parent="LayoutMargin/MainHBox/LeftColumn/MenuButtons"]
-custom_minimum_size = Vector2(240, 48)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 0.92)
-theme_override_colors/font_focus_color = Color(1, 0.82, 0.36, 1)
-theme_override_colors/font_hover_color = Color(1, 0.82, 0.36, 1)
-theme_override_colors/font_pressed_color = Color(1, 0.68, 0.22, 1)
-theme_override_colors/font_outline_color = Color(0.02, 0.08, 0.12, 0.95)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 28
-theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
-text = "  Keluar"
-flat = true
-alignment = 0
-
-[node name="BottomSpacer" type="Control" parent="LayoutMargin/MainHBox/LeftColumn"]
-custom_minimum_size = Vector2(0, 64)
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="RightHero" type="Control" parent="LayoutMargin/MainHBox"]
-layout_mode = 2
-size_flags_horizontal = 3
-mouse_filter = 2
+text = "✦  Tentang"
 
 [node name="PopupDim" type="ColorRect" parent="."]
 visible = false
@@ -287,7 +447,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.01, 0.05, 0.08, 0.72)
+color = Color(0.02, 0.08, 0.1, 0.7)
 
 [node name="PopupOverlay" type="CenterContainer" parent="."]
 layout_mode = 1
@@ -300,16 +460,12 @@ mouse_filter = 2
 
 [node name="SettingsPopup" type="PanelContainer" parent="PopupOverlay"]
 visible = false
-custom_minimum_size = Vector2(720, 0)
+custom_minimum_size = Vector2(560, 0)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_popup")
+theme_override_styles/panel = SubResource("StyleBoxFlat_popup_panel")
 
 [node name="Margin" type="MarginContainer" parent="PopupOverlay/SettingsPopup"]
 layout_mode = 2
-theme_override_constants/margin_left = 18
-theme_override_constants/margin_top = 8
-theme_override_constants/margin_right = 18
-theme_override_constants/margin_bottom = 12
 
 [node name="VBox" type="VBoxContainer" parent="PopupOverlay/SettingsPopup/Margin"]
 layout_mode = 2
@@ -317,17 +473,22 @@ theme_override_constants/separation = 16
 
 [node name="Title" type="Label" parent="PopupOverlay/SettingsPopup/Margin/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.9, 0.5, 1)
-theme_override_colors/font_outline_color = Color(0.02, 0.1, 0.12, 0.95)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.98, 0.92, 0.74, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.12, 0.14, 0.95)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("7_font_display")
+theme_override_font_sizes/font_size = 28
 text = "PENGATURAN"
 horizontal_alignment = 1
+
+[node name="SepTitle" type="HSeparator" parent="PopupOverlay/SettingsPopup/Margin/VBox"]
+layout_mode = 2
 
 [node name="BgmLabel" type="Label" parent="PopupOverlay/SettingsPopup/Margin/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.97, 0.94, 1)
-theme_override_font_sizes/font_size = 18
+theme_override_fonts/font = ExtResource("8_font_semi")
+theme_override_font_sizes/font_size = 16
 text = "Volume Musik Latar (BGM): 80%"
 
 [node name="BgmSlider" type="HSlider" parent="PopupOverlay/SettingsPopup/Margin/VBox"]
@@ -342,7 +503,8 @@ value = 0.8
 [node name="SfxLabel" type="Label" parent="PopupOverlay/SettingsPopup/Margin/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.97, 0.94, 1)
-theme_override_font_sizes/font_size = 18
+theme_override_fonts/font = ExtResource("8_font_semi")
+theme_override_font_sizes/font_size = 16
 text = "Volume Efek Suara (SFX): 80%"
 
 [node name="SfxSlider" type="HSlider" parent="PopupOverlay/SettingsPopup/Margin/VBox"]
@@ -355,54 +517,53 @@ step = 0.05
 value = 0.8
 
 [node name="FullscreenButton" type="Button" parent="PopupOverlay/SettingsPopup/Margin/VBox"]
-custom_minimum_size = Vector2(0, 48)
+custom_minimum_size = Vector2(0, 46)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.98, 0.98, 0.94, 1)
-theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_royal_normal")
-theme_override_styles/hover = SubResource("StyleBoxFlat_royal_hover")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_royal_pressed")
+theme_override_fonts/font = ExtResource("8_font_semi")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_pill_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pill_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pill_btn_pressed")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "Mode Layar: Layar Penuh (F11)"
 
 [node name="OpenGuideButton" type="Button" parent="PopupOverlay/SettingsPopup/Margin/VBox"]
-custom_minimum_size = Vector2(0, 48)
+custom_minimum_size = Vector2(0, 46)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.98, 0.98, 0.94, 1)
-theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_royal_normal")
-theme_override_styles/hover = SubResource("StyleBoxFlat_royal_hover")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_royal_pressed")
+theme_override_fonts/font = ExtResource("8_font_semi")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_pill_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pill_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pill_btn_pressed")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
-text = "Lihat Petunjuk Permainan"
+text = "Lihat Tentang & Kredit"
 
 [node name="CloseSettingsButton" type="Button" parent="PopupOverlay/SettingsPopup/Margin/VBox"]
-custom_minimum_size = Vector2(220, 48)
+custom_minimum_size = Vector2(220, 46)
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(1, 0.96, 0.84, 1)
-theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_royal_normal")
-theme_override_styles/hover = SubResource("StyleBoxFlat_royal_hover")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_royal_pressed")
+theme_override_colors/font_color = Color(1, 0.95, 0.8, 1)
+theme_override_fonts/font = ExtResource("9_font_bold")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_pill_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pill_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pill_btn_pressed")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "Simpan & Tutup"
 
 [node name="GuidePopup" type="PanelContainer" parent="PopupOverlay"]
 visible = false
-custom_minimum_size = Vector2(820, 0)
+custom_minimum_size = Vector2(680, 0)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_popup")
+theme_override_styles/panel = SubResource("StyleBoxFlat_popup_panel")
 
 [node name="Margin" type="MarginContainer" parent="PopupOverlay/GuidePopup"]
 layout_mode = 2
-theme_override_constants/margin_left = 18
-theme_override_constants/margin_top = 8
-theme_override_constants/margin_right = 18
-theme_override_constants/margin_bottom = 12
 
 [node name="VBox" type="VBoxContainer" parent="PopupOverlay/GuidePopup/Margin"]
 layout_mode = 2
@@ -410,17 +571,21 @@ theme_override_constants/separation = 16
 
 [node name="Title" type="Label" parent="PopupOverlay/GuidePopup/Margin/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.9, 0.5, 1)
-theme_override_colors/font_outline_color = Color(0.02, 0.1, 0.12, 0.95)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 30
-text = "PETUNJUK PERMAINAN"
+theme_override_colors/font_color = Color(0.98, 0.92, 0.74, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.12, 0.14, 0.95)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("7_font_display")
+theme_override_font_sizes/font_size = 28
+text = "PANDUAN PERMAINAN"
 horizontal_alignment = 1
+
+[node name="SepTitle" type="HSeparator" parent="PopupOverlay/GuidePopup/Margin/VBox"]
+layout_mode = 2
 
 [node name="Body" type="Label" parent="PopupOverlay/GuidePopup/Margin/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.95, 0.97, 0.95, 1)
-theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.95, 0.97, 0.94, 1)
+theme_override_font_sizes/font_size = 16
 text = "KONTROL:
 • Gerak Putri Kadita: WASD atau Tombol Panah
 • Interaksi objek: E, Spasi, atau Klik Kiri
@@ -435,30 +600,27 @@ ATURAN SKOR & BINTANG:
 autowrap_mode = 3
 
 [node name="CloseGuideButton" type="Button" parent="PopupOverlay/GuidePopup/Margin/VBox"]
-custom_minimum_size = Vector2(200, 48)
+custom_minimum_size = Vector2(200, 46)
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(1, 0.96, 0.84, 1)
-theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_royal_normal")
-theme_override_styles/hover = SubResource("StyleBoxFlat_royal_hover")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_royal_pressed")
+theme_override_colors/font_color = Color(1, 0.95, 0.8, 1)
+theme_override_fonts/font = ExtResource("9_font_bold")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_pill_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pill_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pill_btn_pressed")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
-text = "Tutup"
+text = "Mengerti"
 
 [node name="AboutPopup" type="PanelContainer" parent="PopupOverlay"]
 visible = false
-custom_minimum_size = Vector2(900, 600)
+custom_minimum_size = Vector2(780, 560)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_popup")
+theme_override_styles/panel = SubResource("StyleBoxFlat_popup_panel")
 
 [node name="Margin" type="MarginContainer" parent="PopupOverlay/AboutPopup"]
 layout_mode = 2
-theme_override_constants/margin_left = 18
-theme_override_constants/margin_top = 6
-theme_override_constants/margin_right = 18
-theme_override_constants/margin_bottom = 10
 
 [node name="VBox" type="VBoxContainer" parent="PopupOverlay/AboutPopup/Margin"]
 layout_mode = 2
@@ -466,12 +628,16 @@ theme_override_constants/separation = 14
 
 [node name="Title" type="Label" parent="PopupOverlay/AboutPopup/Margin/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.9, 0.5, 1)
-theme_override_colors/font_outline_color = Color(0.02, 0.1, 0.12, 0.95)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.98, 0.92, 0.74, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.12, 0.14, 0.95)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("7_font_display")
+theme_override_font_sizes/font_size = 26
 text = "TENTANG & KREDIT"
 horizontal_alignment = 1
+
+[node name="SepTitle" type="HSeparator" parent="PopupOverlay/AboutPopup/Margin/VBox"]
+layout_mode = 2
 
 [node name="AboutScroll" type="ScrollContainer" parent="PopupOverlay/AboutPopup/Margin/VBox"]
 layout_mode = 2
@@ -485,16 +651,15 @@ theme_override_constants/separation = 14
 
 [node name="SecAboutHeader" type="Label" parent="PopupOverlay/AboutPopup/Margin/VBox/AboutScroll/ContentVBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.88, 0.46, 1)
-theme_override_colors/font_outline_color = Color(0.02, 0.08, 0.12, 0.95)
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.98, 0.86, 0.48, 1)
+theme_override_fonts/font = ExtResource("9_font_bold")
+theme_override_font_sizes/font_size = 18
 text = "✦  Tentang Sagara Kidul & Tujuan Edukasi"
 
 [node name="SecAboutBody" type="Label" parent="PopupOverlay/AboutPopup/Margin/VBox/AboutScroll/ContentVBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.95, 0.97, 0.95, 1)
-theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.94, 0.97, 0.95, 1)
+theme_override_font_sizes/font_size = 15
 text = "Sagara Kidul adalah game edukasi petualangan 2D top-down yang dirancang ramah untuk anak SD usia 7–12 tahun, terinspirasi dari legenda rakyat Sunda tentang Putri Kadita (Nyi Rara Kidul).
 
 Melalui 3 tahap petualangan tanpa Game Over, pemain diajak belajar sambil bermain:
@@ -508,10 +673,9 @@ layout_mode = 2
 
 [node name="SecTeamHeader" type="Label" parent="PopupOverlay/AboutPopup/Margin/VBox/AboutScroll/ContentVBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.88, 0.46, 1)
-theme_override_colors/font_outline_color = Color(0.02, 0.08, 0.12, 0.95)
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.98, 0.86, 0.48, 1)
+theme_override_fonts/font = ExtResource("9_font_bold")
+theme_override_font_sizes/font_size = 18
 text = "✦  Tim Pengembang"
 
 [node name="Member1Card" type="PanelContainer" parent="PopupOverlay/AboutPopup/Margin/VBox/AboutScroll/ContentVBox"]
@@ -524,20 +688,22 @@ theme_override_constants/separation = 3
 
 [node name="Name" type="Label" parent="PopupOverlay/AboutPopup/Margin/VBox/AboutScroll/ContentVBox/Member1Card/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.92, 0.58, 1)
-theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.99, 0.91, 0.62, 1)
+theme_override_fonts/font = ExtResource("9_font_bold")
+theme_override_font_sizes/font_size = 16
 text = "1. Ahmad Misbahul Hadi  (2024010004)"
 
 [node name="Role" type="Label" parent="PopupOverlay/AboutPopup/Margin/VBox/AboutScroll/ContentVBox/Member1Card/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.62, 0.94, 0.88, 1)
-theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.56, 0.9, 0.86, 1)
+theme_override_fonts/font = ExtResource("8_font_semi")
+theme_override_font_sizes/font_size = 14
 text = "Game Designer / Project Manager"
 
 [node name="Desc" type="Label" parent="PopupOverlay/AboutPopup/Margin/VBox/AboutScroll/ContentVBox/Member1Card/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.93, 0.96, 0.95, 0.95)
-theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.92, 0.96, 0.94, 0.95)
+theme_override_font_sizes/font_size = 14
 text = "Konsep, adaptasi cerita rakyat, GDD, flowchart, mekanisme, level, koordinasi jadwal."
 autowrap_mode = 3
 
@@ -551,20 +717,22 @@ theme_override_constants/separation = 3
 
 [node name="Name" type="Label" parent="PopupOverlay/AboutPopup/Margin/VBox/AboutScroll/ContentVBox/Member2Card/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.92, 0.58, 1)
-theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.99, 0.91, 0.62, 1)
+theme_override_fonts/font = ExtResource("9_font_bold")
+theme_override_font_sizes/font_size = 16
 text = "2. Muh Alaik Sabiq  (2024010017)"
 
 [node name="Role" type="Label" parent="PopupOverlay/AboutPopup/Margin/VBox/AboutScroll/ContentVBox/Member2Card/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.62, 0.94, 0.88, 1)
-theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.56, 0.9, 0.86, 1)
+theme_override_fonts/font = ExtResource("8_font_semi")
+theme_override_font_sizes/font_size = 14
 text = "Game Programmer / Developer"
 
 [node name="Desc" type="Label" parent="PopupOverlay/AboutPopup/Margin/VBox/AboutScroll/ContentVBox/Member2Card/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.93, 0.96, 0.95, 0.95)
-theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.92, 0.96, 0.94, 0.95)
+theme_override_font_sizes/font_size = 14
 text = "Setup project Godot 4.7.1, coding mekanisme inti, ScoreManager, 3 level, integrasi aset & build."
 autowrap_mode = 3
 
@@ -578,20 +746,22 @@ theme_override_constants/separation = 3
 
 [node name="Name" type="Label" parent="PopupOverlay/AboutPopup/Margin/VBox/AboutScroll/ContentVBox/Member3Card/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.92, 0.58, 1)
-theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.99, 0.91, 0.62, 1)
+theme_override_fonts/font = ExtResource("9_font_bold")
+theme_override_font_sizes/font_size = 16
 text = "3. Desy Wulandari  (2024010008)"
 
 [node name="Role" type="Label" parent="PopupOverlay/AboutPopup/Margin/VBox/AboutScroll/ContentVBox/Member3Card/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.62, 0.94, 0.88, 1)
-theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.56, 0.9, 0.86, 1)
+theme_override_fonts/font = ExtResource("8_font_semi")
+theme_override_font_sizes/font_size = 14
 text = "UI/UX Designer / Asset Creator / Tester"
 
 [node name="Desc" type="Label" parent="PopupOverlay/AboutPopup/Margin/VBox/AboutScroll/ContentVBox/Member3Card/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.93, 0.96, 0.95, 0.95)
-theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.92, 0.96, 0.94, 0.95)
+theme_override_font_sizes/font_size = 14
 text = "Desain UI/HUD, storyboard visual, aset karakter/tileset/audio, pengujian & pencatatan bug."
 autowrap_mode = 3
 
@@ -600,16 +770,15 @@ layout_mode = 2
 
 [node name="SecRefHeader" type="Label" parent="PopupOverlay/AboutPopup/Margin/VBox/AboutScroll/ContentVBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.88, 0.46, 1)
-theme_override_colors/font_outline_color = Color(0.02, 0.08, 0.12, 0.95)
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.98, 0.86, 0.48, 1)
+theme_override_fonts/font = ExtResource("9_font_bold")
+theme_override_font_sizes/font_size = 18
 text = "✦  Sumber & Referensi Cerita Rakyat"
 
 [node name="SecRefBody" type="Label" parent="PopupOverlay/AboutPopup/Margin/VBox/AboutScroll/ContentVBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.95, 0.97, 0.95, 1)
-theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.94, 0.97, 0.95, 1)
+theme_override_font_sizes/font_size = 14
 text = "1. Anggraeni, Nita (2023). Dongeng Nusantara Jawa Barat: Putri Kandita — Asal Usul Nyai Roro Kidul. Hi-Kids (ISBN: 978-623-311-879-8).
 
 2. Rantissi, M. (Tim Bintang Indonesia) (2013). Nyi Roro Kidul = The Queen of The South Seas. Jakarta: Bintang Indonesia (ISBN: 978-602-2183-41-9).
@@ -618,78 +787,78 @@ text = "1. Anggraeni, Nita (2023). Dongeng Nusantara Jawa Barat: Putri Kandita �
 autowrap_mode = 3
 
 [node name="CloseAboutButton" type="Button" parent="PopupOverlay/AboutPopup/Margin/VBox"]
-custom_minimum_size = Vector2(200, 46)
+custom_minimum_size = Vector2(200, 44)
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(1, 0.96, 0.84, 1)
-theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_royal_normal")
-theme_override_styles/hover = SubResource("StyleBoxFlat_royal_hover")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_royal_pressed")
+theme_override_colors/font_color = Color(1, 0.95, 0.8, 1)
+theme_override_fonts/font = ExtResource("9_font_bold")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_pill_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pill_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pill_btn_pressed")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "Tutup"
 
 [node name="QuitConfirmPopup" type="PanelContainer" parent="PopupOverlay"]
 visible = false
-custom_minimum_size = Vector2(680, 0)
+custom_minimum_size = Vector2(520, 0)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_popup")
+theme_override_styles/panel = SubResource("StyleBoxFlat_popup_panel")
 
 [node name="Margin" type="MarginContainer" parent="PopupOverlay/QuitConfirmPopup"]
 layout_mode = 2
-theme_override_constants/margin_left = 18
-theme_override_constants/margin_top = 8
-theme_override_constants/margin_right = 18
-theme_override_constants/margin_bottom = 12
 
 [node name="VBox" type="VBoxContainer" parent="PopupOverlay/QuitConfirmPopup/Margin"]
 layout_mode = 2
-theme_override_constants/separation = 22
+theme_override_constants/separation = 18
 
 [node name="Title" type="Label" parent="PopupOverlay/QuitConfirmPopup/Margin/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.9, 0.5, 1)
-theme_override_colors/font_outline_color = Color(0.02, 0.1, 0.12, 0.95)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.98, 0.92, 0.74, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.12, 0.14, 0.95)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("7_font_display")
+theme_override_font_sizes/font_size = 24
 text = "KELUAR DARI PERMAINAN?"
 horizontal_alignment = 1
 
 [node name="Desc" type="Label" parent="PopupOverlay/QuitConfirmPopup/Margin/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.95, 0.97, 0.95, 1)
-theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.95, 0.97, 0.94, 1)
+theme_override_font_sizes/font_size = 16
 text = "Apakah kamu yakin ingin keluar dari petualangan Sagara Kidul?"
 horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="Buttons" type="HBoxContainer" parent="PopupOverlay/QuitConfirmPopup/Margin/VBox"]
 layout_mode = 2
-theme_override_constants/separation = 24
+theme_override_constants/separation = 20
 alignment = 1
 
 [node name="ConfirmQuitButton" type="Button" parent="PopupOverlay/QuitConfirmPopup/Margin/VBox/Buttons"]
-custom_minimum_size = Vector2(210, 50)
+custom_minimum_size = Vector2(185, 46)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(1, 0.95, 0.94, 1)
-theme_override_font_sizes/font_size = 18
+theme_override_fonts/font = ExtResource("8_font_semi")
+theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBoxFlat_danger_btn")
 theme_override_styles/hover = SubResource("StyleBoxFlat_danger_hover")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "Yakin Keluar"
 
 [node name="CancelQuitButton" type="Button" parent="PopupOverlay/QuitConfirmPopup/Margin/VBox/Buttons"]
-custom_minimum_size = Vector2(210, 50)
+custom_minimum_size = Vector2(185, 46)
 layout_mode = 2
 mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(1, 0.99, 0.95, 1)
-theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_royal_normal")
-theme_override_styles/hover = SubResource("StyleBoxFlat_royal_hover")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_royal_pressed")
+theme_override_colors/font_color = Color(1, 0.98, 0.92, 1)
+theme_override_fonts/font = ExtResource("9_font_bold")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_pill_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pill_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pill_btn_pressed")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "Lanjut Main"
 
-[node name="MotionComicPlayer" parent="." instance=ExtResource("5_motion_comic")]
+[node name="MotionComicPlayer" parent="." instance=ExtResource("4_motion_comic")]

@@ -1,18 +1,11 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/splash_screen.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/ui/splash_bg_hd.png" id="2_splash_bg"]
-
-[sub_resource type="Gradient" id="Gradient_splash"]
-offsets = PackedFloat32Array(0, 0.52, 1)
-colors = PackedColorArray(0.03, 0.14, 0.24, 1, 0.06, 0.28, 0.36, 1, 0.04, 0.12, 0.18, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_splash"]
-gradient = SubResource("Gradient_splash")
-width = 1280
-height = 720
-fill_from = Vector2(0.5, 0)
-fill_to = Vector2(0.5, 1)
+[ext_resource type="Texture2D" path="res://assets/ui/sagara_kidul_logo_hd.png" id="3_logo_hd"]
+[ext_resource type="Script" path="res://scripts/ui/ambient_fireflies.gd" id="4_fireflies"]
+[ext_resource type="FontFile" path="res://assets/fonts/Poppins-SemiBold.ttf" id="5_font_semi"]
+[ext_resource type="Theme" path="res://resources/sagara_ui_theme.tres" id="6_theme"]
 
 [node name="SplashScreen" type="Control"]
 layout_mode = 3
@@ -21,19 +14,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("6_theme")
 script = ExtResource("1_script")
-
-[node name="Backdrop" type="TextureRect" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = SubResource("GradientTexture2D_splash")
-expand_mode = 1
-stretch_mode = 6
 
 [node name="CustomSplashBg" type="TextureRect" parent="."]
 layout_mode = 1
@@ -47,8 +29,7 @@ texture = ExtResource("2_splash_bg")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="CenterBox" type="CenterContainer" parent="."]
-visible = false
+[node name="AmbientFireflies" type="Control" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -56,35 +37,27 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+script = ExtResource("4_fireflies")
+mote_count = 26
 
-[node name="ContentVBox" type="VBoxContainer" parent="CenterBox"]
-custom_minimum_size = Vector2(720, 0)
-layout_mode = 2
-theme_override_constants/separation = 16
-alignment = 1
+[node name="CenterBox" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -34.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
-[node name="Emblem" type="TextureRect" parent="CenterBox/ContentVBox"]
-custom_minimum_size = Vector2(180, 180)
+[node name="Emblem" type="TextureRect" parent="CenterBox"]
+custom_minimum_size = Vector2(560, 315)
 layout_mode = 2
 size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("3_logo_hd")
 expand_mode = 1
 stretch_mode = 5
-
-[node name="Title" type="Label" parent="CenterBox/ContentVBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.98, 0.87, 0.44, 1)
-theme_override_colors/font_outline_color = Color(0.04, 0.12, 0.18, 0.95)
-theme_override_constants/outline_size = 10
-theme_override_font_sizes/font_size = 64
-text = "SAGARA KIDUL"
-horizontal_alignment = 1
-
-[node name="Subtitle" type="Label" parent="CenterBox/ContentVBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.84, 0.96, 0.98, 0.95)
-theme_override_font_sizes/font_size = 22
-text = "Petualangan Edukasi Legenda Putri Kadita"
-horizontal_alignment = 1
 
 [node name="SkipHint" type="Label" parent="."]
 layout_mode = 1
@@ -93,14 +66,15 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_top = -54.0
-offset_bottom = -22.0
+offset_bottom = -20.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_colors/font_color = Color(0.95, 0.96, 0.92, 0.92)
-theme_override_colors/font_outline_color = Color(0.02, 0.08, 0.14, 0.92)
+theme_override_colors/font_color = Color(0.98, 0.96, 0.9, 0.92)
+theme_override_colors/font_outline_color = Color(0.06, 0.18, 0.2, 0.92)
 theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("5_font_semi")
 theme_override_font_sizes/font_size = 15
-text = "Klik atau tekan tombol apa saja untuk melanjutkan..."
+text = "Klik atau tekan tombol apa saja untuk melanjutkan"
 horizontal_alignment = 1
 
 [node name="FadeOverlay" type="ColorRect" parent="."]
@@ -111,4 +85,4 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.02, 0.06, 0.1, 0)
+color = Color(0.05, 0.14, 0.16, 0)

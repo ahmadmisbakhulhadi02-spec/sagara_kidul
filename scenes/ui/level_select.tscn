@@ -1,13 +1,124 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=20 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/level_select.gd" id="1_script"]
-[ext_resource type="Script" path="res://scripts/ui/world_map_canvas.gd" id="2_map_canvas"]
-[ext_resource type="Texture2D" path="res://assets/ui/world_map_bg_hd.png" id="3_world_map"]
-[ext_resource type="Texture2D" path="res://assets/ui/ui_map_pin_medallion_hd.png" id="4_medallion"]
-[ext_resource type="Texture2D" path="res://assets/ui/ui_star_empty_hd.png" id="5_star_empty"]
+[ext_resource type="Texture2D" path="res://assets/ui/world_map_bg_hd.png" id="2_map_bg"]
+[ext_resource type="Texture2D" path="res://assets/ui/ui_map_pin_medallion_hd.png" id="3_pin_unlocked"]
+[ext_resource type="Texture2D" path="res://assets/ui/ui_map_pin_locked_hd.png" id="4_pin_locked"]
+[ext_resource type="Texture2D" path="res://assets/ui/ui_ribbon_banner_hd.png" id="5_ribbon"]
 [ext_resource type="Texture2D" path="res://assets/ui/ui_story_book_icon_hd.png" id="6_book_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/ui_star_empty_hd.png" id="7_star_empty"]
+[ext_resource type="Script" path="res://scripts/ui/ambient_fireflies.gd" id="8_fireflies"]
+[ext_resource type="Theme" path="res://resources/sagara_ui_theme.tres" id="9_theme"]
+[ext_resource type="FontFile" path="res://assets/fonts/CinzelDecorative-Bold.ttf" id="10_font_display"]
+[ext_resource type="FontFile" path="res://assets/fonts/Poppins-SemiBold.ttf" id="11_font_semi"]
+[ext_resource type="FontFile" path="res://assets/fonts/Poppins-Bold.ttf" id="12_font_bold"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_clear"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_top_pill_normal"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 20.0
+content_margin_bottom = 8.0
+bg_color = Color(0.11, 0.3, 0.34, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.84, 0.9, 0.86, 0.55)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 26
+shadow_color = Color(0.03, 0.1, 0.12, 0.45)
+shadow_size = 8
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_top_pill_hover"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 20.0
+content_margin_bottom = 8.0
+bg_color = Color(0.16, 0.4, 0.44, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98, 0.84, 0.4, 0.98)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 26
+shadow_color = Color(0.03, 0.1, 0.12, 0.55)
+shadow_size = 10
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_top_pill_pressed"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 20.0
+content_margin_bottom = 8.0
+bg_color = Color(0.08, 0.22, 0.25, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.86, 0.72, 0.34, 0.9)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 26
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_popup_panel"]
+content_margin_left = 30.0
+content_margin_top = 26.0
+content_margin_right = 30.0
+content_margin_bottom = 26.0
+bg_color = Color(0.07, 0.21, 0.24, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.92, 0.84, 0.64, 0.78)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+shadow_color = Color(0.02, 0.07, 0.09, 0.65)
+shadow_size = 16
+shadow_offset = Vector2(0, 8)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_danger_btn"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+bg_color = Color(0.56, 0.17, 0.18, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.96, 0.78, 0.56, 0.88)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_danger_hover"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+bg_color = Color(0.7, 0.22, 0.22, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.88, 0.66, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
 
 [node name="LevelSelect" type="Control"]
 layout_mode = 3
@@ -16,10 +127,10 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("9_theme")
 script = ExtResource("1_script")
 
-[node name="WorldMapCanvas" type="Control" parent="."]
-visible = false
+[node name="WorldMapBg" type="TextureRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -27,106 +138,68 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-script = ExtResource("2_map_canvas")
-
-[node name="CustomMapBg" type="TextureRect" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("3_world_map")
+texture = ExtResource("2_map_bg")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="TitleBanner" type="PanelContainer" parent="."]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -330.0
-offset_top = 16.0
-offset_right = 330.0
-offset_bottom = 68.0
-grow_horizontal = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxEmpty_clear")
-
-[node name="MapTitle" type="Label" parent="TitleBanner"]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.92, 0.56, 1)
-theme_override_colors/font_outline_color = Color(0.02, 0.08, 0.12, 0.98)
-theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 30
-text = "PETA PETUALANGAN SAGARA KIDUL"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="TopLeftBack" type="Control" parent="."]
-layout_mode = 1
-anchors_preset = 0
-offset_left = 24.0
-offset_top = 18.0
-offset_right = 210.0
-offset_bottom = 66.0
-
-[node name="BackButton" type="Button" parent="TopLeftBack"]
+[node name="AmbientFireflies" type="Control" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(1, 0.97, 0.88, 1)
-theme_override_colors/font_hover_color = Color(1, 0.88, 0.44, 1)
-theme_override_colors/font_pressed_color = Color(0.92, 0.76, 0.34, 1)
-theme_override_colors/font_outline_color = Color(0.02, 0.08, 0.12, 0.98)
-theme_override_constants/outline_size = 7
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxEmpty_clear")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_clear")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_clear")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_clear")
-text = "◄  Menu Utama"
-flat = true
-alignment = 0
+mouse_filter = 2
+script = ExtResource("8_fireflies")
+mote_count = 16
 
-[node name="TopRightStory" type="VBoxContainer" parent="."]
+[node name="TopLeftBack" type="MarginContainer" parent="."]
+layout_mode = 1
+offset_left = 26.0
+offset_top = 28.0
+offset_right = 204.0
+offset_bottom = 84.0
+
+[node name="BackButton" type="Button" parent="TopLeftBack"]
+custom_minimum_size = Vector2(170, 50)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.98, 0.97, 0.92, 1)
+theme_override_colors/font_hover_color = Color(1, 0.92, 0.6, 1)
+theme_override_fonts/font = ExtResource("11_font_semi")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_top_pill_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_top_pill_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_top_pill_pressed")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = "←  Kembali"
+
+[node name="TopRightStory" type="MarginContainer" parent="."]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -182.0
-offset_top = 12.0
-offset_right = -20.0
-offset_bottom = 142.0
+offset_left = -296.0
+offset_top = 28.0
+offset_right = -26.0
+offset_bottom = 84.0
 grow_horizontal = 0
-theme_override_constants/separation = 2
-alignment = 1
 
-[node name="StoryIconButton" type="Button" parent="TopRightStory"]
-custom_minimum_size = Vector2(96, 96)
+[node name="StoryPillButton" type="Button" parent="TopRightStory"]
+custom_minimum_size = Vector2(262, 50)
 layout_mode = 2
-size_flags_horizontal = 4
-tooltip_text = "Buka Koleksi Cerita Rakyat"
 mouse_default_cursor_shape = 2
-theme_override_styles/focus = SubResource("StyleBoxEmpty_clear")
+theme_override_colors/font_color = Color(0.98, 0.97, 0.92, 1)
+theme_override_colors/font_hover_color = Color(1, 0.92, 0.6, 1)
+theme_override_fonts/font = ExtResource("11_font_semi")
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_top_pill_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_top_pill_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_top_pill_pressed")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = "  Koleksi Cerita 0/3"
 icon = ExtResource("6_book_icon")
-flat = true
-icon_alignment = 1
 expand_icon = true
-
-[node name="StoryCountLabel" type="Label" parent="TopRightStory"]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.92, 0.56, 1)
-theme_override_colors/font_outline_color = Color(0.02, 0.09, 0.14, 0.98)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 15
-text = "Koleksi Cerita (0/3)"
-horizontal_alignment = 1
 
 [node name="MapPins" type="Control" parent="."]
 layout_mode = 1
@@ -137,59 +210,29 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Pin1" type="VBoxContainer" parent="MapPins"]
+[node name="Pin1" type="Control" parent="MapPins"]
 layout_mode = 1
-anchor_left = 0.19
-anchor_top = 0.28
-anchor_right = 0.19
-anchor_bottom = 0.28
-offset_left = -120.0
-offset_top = -84.0
-offset_right = 120.0
-offset_bottom = 122.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/separation = 4
-alignment = 1
-
-[node name="StarsRow" type="HBoxContainer" parent="MapPins/Pin1"]
-layout_mode = 2
-size_flags_horizontal = 4
+anchor_left = 0.1625
+anchor_top = 0.714
+anchor_right = 0.1625
+anchor_bottom = 0.714
+offset_left = -114.0
+offset_top = -62.0
+offset_right = 114.0
+offset_bottom = 136.0
 mouse_filter = 2
-theme_override_constants/separation = 4
-alignment = 1
-
-[node name="Star1" type="TextureRect" parent="MapPins/Pin1/StarsRow"]
-custom_minimum_size = Vector2(30, 30)
-layout_mode = 2
-size_flags_vertical = 8
-mouse_filter = 2
-texture = ExtResource("5_star_empty")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Star2" type="TextureRect" parent="MapPins/Pin1/StarsRow"]
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-size_flags_vertical = 0
-mouse_filter = 2
-texture = ExtResource("5_star_empty")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Star3" type="TextureRect" parent="MapPins/Pin1/StarsRow"]
-custom_minimum_size = Vector2(30, 30)
-layout_mode = 2
-size_flags_vertical = 8
-mouse_filter = 2
-texture = ExtResource("5_star_empty")
-expand_mode = 1
-stretch_mode = 5
 
 [node name="MedallionWrap" type="Control" parent="MapPins/Pin1"]
-custom_minimum_size = Vector2(102, 102)
-layout_mode = 2
-size_flags_horizontal = 4
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -64.0
+offset_top = -2.0
+offset_right = 64.0
+offset_bottom = 126.0
+grow_horizontal = 2
+mouse_filter = 2
 
 [node name="MedallionTex" type="TextureRect" parent="MapPins/Pin1/MedallionWrap"]
 layout_mode = 1
@@ -199,7 +242,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("4_medallion")
+texture = ExtResource("3_pin_unlocked")
 expand_mode = 1
 stretch_mode = 5
 
@@ -211,104 +254,125 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(1, 0.96, 0.78, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 0.9, 1)
-theme_override_colors/font_outline_color = Color(0.02, 0.14, 0.12, 0.98)
-theme_override_constants/outline_size = 7
-theme_override_font_sizes/font_size = 36
-theme_override_styles/focus = SubResource("StyleBoxEmpty_clear")
+theme_override_colors/font_color = Color(0.99, 0.97, 0.92, 1)
+theme_override_colors/font_hover_color = Color(1, 0.93, 0.62, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.22, 0.25, 0.95)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("12_font_bold")
+theme_override_font_sizes/font_size = 42
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "1"
 flat = true
 
-[node name="Badge" type="PanelContainer" parent="MapPins/Pin1"]
-layout_mode = 2
+[node name="RibbonTex" type="TextureRect" parent="MapPins/Pin1"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -112.0
+offset_top = 88.0
+offset_right = 112.0
+offset_bottom = 148.0
+grow_horizontal = 2
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxEmpty_clear")
+texture = ExtResource("5_ribbon")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="Margin" type="MarginContainer" parent="MapPins/Pin1/Badge"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_left = 4
-theme_override_constants/margin_top = 2
-theme_override_constants/margin_right = 4
-theme_override_constants/margin_bottom = 2
-
-[node name="VBox" type="VBoxContainer" parent="MapPins/Pin1/Badge/Margin"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 1
-
-[node name="Name" type="Label" parent="MapPins/Pin1/Badge/Margin/VBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.92, 0.54, 1)
-theme_override_colors/font_outline_color = Color(0.02, 0.08, 0.12, 0.98)
-theme_override_constants/outline_size = 7
-theme_override_font_sizes/font_size = 18
+[node name="Location" type="Label" parent="MapPins/Pin1/RibbonTex"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.1, 0.24, 0.26, 1)
+theme_override_fonts/font = ExtResource("12_font_bold")
+theme_override_font_sizes/font_size = 16
 text = "Taman Istana"
 horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Stats" type="Label" parent="MapPins/Pin1/Badge/Margin/VBox"]
+[node name="StarsRow" type="HBoxContainer" parent="MapPins/Pin1"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -56.0
+offset_top = 138.0
+offset_right = 56.0
+offset_bottom = 172.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Star1" type="TextureRect" parent="MapPins/Pin1/StarsRow"]
+custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.95, 0.99, 0.96, 1)
-theme_override_colors/font_outline_color = Color(0.02, 0.08, 0.12, 0.98)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 14
+mouse_filter = 2
+texture = ExtResource("7_star_empty")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star2" type="TextureRect" parent="MapPins/Pin1/StarsRow"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("7_star_empty")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star3" type="TextureRect" parent="MapPins/Pin1/StarsRow"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("7_star_empty")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Stats" type="Label" parent="MapPins/Pin1"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -96.0
+offset_top = 170.0
+offset_right = 96.0
+offset_bottom = 192.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.99, 0.96, 0.86, 0.96)
+theme_override_colors/font_outline_color = Color(0.06, 0.18, 0.2, 0.96)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("11_font_semi")
+theme_override_font_sizes/font_size = 13
 text = "Klik untuk Main"
 horizontal_alignment = 1
 
-[node name="Pin2" type="VBoxContainer" parent="MapPins"]
+[node name="Pin2" type="Control" parent="MapPins"]
 layout_mode = 1
-anchor_left = 0.54
-anchor_top = 0.44
-anchor_right = 0.54
-anchor_bottom = 0.44
-offset_left = -128.0
-offset_top = -84.0
-offset_right = 128.0
-offset_bottom = 122.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/separation = 4
-alignment = 1
-
-[node name="StarsRow" type="HBoxContainer" parent="MapPins/Pin2"]
-layout_mode = 2
-size_flags_horizontal = 4
+anchor_left = 0.5
+anchor_top = 0.575
+anchor_right = 0.5
+anchor_bottom = 0.575
+offset_left = -114.0
+offset_top = -62.0
+offset_right = 114.0
+offset_bottom = 136.0
 mouse_filter = 2
-theme_override_constants/separation = 4
-alignment = 1
-
-[node name="Star1" type="TextureRect" parent="MapPins/Pin2/StarsRow"]
-custom_minimum_size = Vector2(30, 30)
-layout_mode = 2
-size_flags_vertical = 8
-mouse_filter = 2
-texture = ExtResource("5_star_empty")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Star2" type="TextureRect" parent="MapPins/Pin2/StarsRow"]
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-size_flags_vertical = 0
-mouse_filter = 2
-texture = ExtResource("5_star_empty")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Star3" type="TextureRect" parent="MapPins/Pin2/StarsRow"]
-custom_minimum_size = Vector2(30, 30)
-layout_mode = 2
-size_flags_vertical = 8
-mouse_filter = 2
-texture = ExtResource("5_star_empty")
-expand_mode = 1
-stretch_mode = 5
 
 [node name="MedallionWrap" type="Control" parent="MapPins/Pin2"]
-custom_minimum_size = Vector2(102, 102)
-layout_mode = 2
-size_flags_horizontal = 4
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -64.0
+offset_top = -2.0
+offset_right = 64.0
+offset_bottom = 126.0
+grow_horizontal = 2
+mouse_filter = 2
 
 [node name="MedallionTex" type="TextureRect" parent="MapPins/Pin2/MedallionWrap"]
 layout_mode = 1
@@ -318,7 +382,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("4_medallion")
+texture = ExtResource("4_pin_locked")
 expand_mode = 1
 stretch_mode = 5
 
@@ -330,104 +394,125 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(1, 0.96, 0.78, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 0.9, 1)
-theme_override_colors/font_outline_color = Color(0.02, 0.14, 0.12, 0.98)
-theme_override_constants/outline_size = 7
-theme_override_font_sizes/font_size = 36
-theme_override_styles/focus = SubResource("StyleBoxEmpty_clear")
+theme_override_colors/font_color = Color(0.99, 0.97, 0.92, 1)
+theme_override_colors/font_hover_color = Color(1, 0.93, 0.62, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.22, 0.25, 0.95)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("12_font_bold")
+theme_override_font_sizes/font_size = 42
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "2"
 flat = true
 
-[node name="Badge" type="PanelContainer" parent="MapPins/Pin2"]
-layout_mode = 2
+[node name="RibbonTex" type="TextureRect" parent="MapPins/Pin2"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -112.0
+offset_top = 88.0
+offset_right = 112.0
+offset_bottom = 148.0
+grow_horizontal = 2
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxEmpty_clear")
+texture = ExtResource("5_ribbon")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="Margin" type="MarginContainer" parent="MapPins/Pin2/Badge"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_left = 4
-theme_override_constants/margin_top = 2
-theme_override_constants/margin_right = 4
-theme_override_constants/margin_bottom = 2
-
-[node name="VBox" type="VBoxContainer" parent="MapPins/Pin2/Badge/Margin"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 1
-
-[node name="Name" type="Label" parent="MapPins/Pin2/Badge/Margin/VBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.92, 0.54, 1)
-theme_override_colors/font_outline_color = Color(0.02, 0.08, 0.12, 0.98)
-theme_override_constants/outline_size = 7
-theme_override_font_sizes/font_size = 18
-text = "Labirin Tengah Hutan"
+[node name="Location" type="Label" parent="MapPins/Pin2/RibbonTex"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.1, 0.24, 0.26, 1)
+theme_override_fonts/font = ExtResource("12_font_bold")
+theme_override_font_sizes/font_size = 16
+text = "Labirin Hutan"
 horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Stats" type="Label" parent="MapPins/Pin2/Badge/Margin/VBox"]
+[node name="StarsRow" type="HBoxContainer" parent="MapPins/Pin2"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -56.0
+offset_top = 138.0
+offset_right = 56.0
+offset_bottom = 172.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Star1" type="TextureRect" parent="MapPins/Pin2/StarsRow"]
+custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.95, 0.99, 0.96, 1)
-theme_override_colors/font_outline_color = Color(0.02, 0.08, 0.12, 0.98)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 14
+mouse_filter = 2
+texture = ExtResource("7_star_empty")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star2" type="TextureRect" parent="MapPins/Pin2/StarsRow"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("7_star_empty")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star3" type="TextureRect" parent="MapPins/Pin2/StarsRow"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("7_star_empty")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Stats" type="Label" parent="MapPins/Pin2"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -96.0
+offset_top = 170.0
+offset_right = 96.0
+offset_bottom = 192.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.99, 0.96, 0.86, 0.96)
+theme_override_colors/font_outline_color = Color(0.06, 0.18, 0.2, 0.96)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("11_font_semi")
+theme_override_font_sizes/font_size = 13
 text = "Terkunci"
 horizontal_alignment = 1
 
-[node name="Pin3" type="VBoxContainer" parent="MapPins"]
+[node name="Pin3" type="Control" parent="MapPins"]
 layout_mode = 1
-anchor_left = 0.77
-anchor_top = 0.7
-anchor_right = 0.77
-anchor_bottom = 0.7
-offset_left = -128.0
-offset_top = -84.0
-offset_right = 128.0
-offset_bottom = 122.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/separation = 4
-alignment = 1
-
-[node name="StarsRow" type="HBoxContainer" parent="MapPins/Pin3"]
-layout_mode = 2
-size_flags_horizontal = 4
+anchor_left = 0.831
+anchor_top = 0.664
+anchor_right = 0.831
+anchor_bottom = 0.664
+offset_left = -114.0
+offset_top = -62.0
+offset_right = 114.0
+offset_bottom = 136.0
 mouse_filter = 2
-theme_override_constants/separation = 4
-alignment = 1
-
-[node name="Star1" type="TextureRect" parent="MapPins/Pin3/StarsRow"]
-custom_minimum_size = Vector2(30, 30)
-layout_mode = 2
-size_flags_vertical = 8
-mouse_filter = 2
-texture = ExtResource("5_star_empty")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Star2" type="TextureRect" parent="MapPins/Pin3/StarsRow"]
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-size_flags_vertical = 0
-mouse_filter = 2
-texture = ExtResource("5_star_empty")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Star3" type="TextureRect" parent="MapPins/Pin3/StarsRow"]
-custom_minimum_size = Vector2(30, 30)
-layout_mode = 2
-size_flags_vertical = 8
-mouse_filter = 2
-texture = ExtResource("5_star_empty")
-expand_mode = 1
-stretch_mode = 5
 
 [node name="MedallionWrap" type="Control" parent="MapPins/Pin3"]
-custom_minimum_size = Vector2(102, 102)
-layout_mode = 2
-size_flags_horizontal = 4
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -64.0
+offset_top = -2.0
+offset_right = 64.0
+offset_bottom = 126.0
+grow_horizontal = 2
+mouse_filter = 2
 
 [node name="MedallionTex" type="TextureRect" parent="MapPins/Pin3/MedallionWrap"]
 layout_mode = 1
@@ -437,7 +522,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("4_medallion")
+texture = ExtResource("4_pin_locked")
 expand_mode = 1
 stretch_mode = 5
 
@@ -449,99 +534,221 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(1, 0.96, 0.78, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 0.9, 1)
-theme_override_colors/font_outline_color = Color(0.02, 0.14, 0.12, 0.98)
-theme_override_constants/outline_size = 7
-theme_override_font_sizes/font_size = 36
-theme_override_styles/focus = SubResource("StyleBoxEmpty_clear")
+theme_override_colors/font_color = Color(0.99, 0.97, 0.92, 1)
+theme_override_colors/font_hover_color = Color(1, 0.93, 0.62, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.22, 0.25, 0.95)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("12_font_bold")
+theme_override_font_sizes/font_size = 42
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "3"
 flat = true
 
-[node name="Badge" type="PanelContainer" parent="MapPins/Pin3"]
-layout_mode = 2
+[node name="RibbonTex" type="TextureRect" parent="MapPins/Pin3"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -112.0
+offset_top = 88.0
+offset_right = 112.0
+offset_bottom = 148.0
+grow_horizontal = 2
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxEmpty_clear")
+texture = ExtResource("5_ribbon")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="Margin" type="MarginContainer" parent="MapPins/Pin3/Badge"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_left = 4
-theme_override_constants/margin_top = 2
-theme_override_constants/margin_right = 4
-theme_override_constants/margin_bottom = 2
-
-[node name="VBox" type="VBoxContainer" parent="MapPins/Pin3/Badge/Margin"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 1
-
-[node name="Name" type="Label" parent="MapPins/Pin3/Badge/Margin/VBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.92, 0.54, 1)
-theme_override_colors/font_outline_color = Color(0.02, 0.08, 0.12, 0.98)
-theme_override_constants/outline_size = 7
-theme_override_font_sizes/font_size = 18
-text = "Sungai Menuju Laut"
+[node name="Location" type="Label" parent="MapPins/Pin3/RibbonTex"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.1, 0.24, 0.26, 1)
+theme_override_fonts/font = ExtResource("12_font_bold")
+theme_override_font_sizes/font_size = 16
+text = "Sungai ke Laut"
 horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Stats" type="Label" parent="MapPins/Pin3/Badge/Margin/VBox"]
+[node name="StarsRow" type="HBoxContainer" parent="MapPins/Pin3"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -56.0
+offset_top = 138.0
+offset_right = 56.0
+offset_bottom = 172.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Star1" type="TextureRect" parent="MapPins/Pin3/StarsRow"]
+custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.95, 0.99, 0.96, 1)
-theme_override_colors/font_outline_color = Color(0.02, 0.08, 0.12, 0.98)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 14
+mouse_filter = 2
+texture = ExtResource("7_star_empty")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star2" type="TextureRect" parent="MapPins/Pin3/StarsRow"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("7_star_empty")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star3" type="TextureRect" parent="MapPins/Pin3/StarsRow"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("7_star_empty")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Stats" type="Label" parent="MapPins/Pin3"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -96.0
+offset_top = 170.0
+offset_right = 96.0
+offset_bottom = 192.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.99, 0.96, 0.86, 0.96)
+theme_override_colors/font_outline_color = Color(0.06, 0.18, 0.2, 0.96)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("11_font_semi")
+theme_override_font_sizes/font_size = 13
 text = "Terkunci"
 horizontal_alignment = 1
 
-[node name="BottomBar" type="PanelContainer" parent="."]
+[node name="BottomInfoBar" type="HBoxContainer" parent="."]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -56.0
+offset_left = 24.0
+offset_top = -54.0
+offset_right = -24.0
+offset_bottom = -14.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxEmpty_clear")
-
-[node name="Margin" type="MarginContainer" parent="BottomBar"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_left = 26
-theme_override_constants/margin_top = 8
-theme_override_constants/margin_right = 26
-theme_override_constants/margin_bottom = 8
-
-[node name="HBox" type="HBoxContainer" parent="BottomBar/Margin"]
-layout_mode = 2
-mouse_filter = 2
 theme_override_constants/separation = 16
 
-[node name="InfoLabel" type="Label" parent="BottomBar/Margin/HBox"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.98, 0.98, 0.94, 1)
-theme_override_colors/font_outline_color = Color(0.02, 0.08, 0.12, 0.98)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 15
-text = "Klik medali lokasi pada peta untuk memulai petualangan, atau klik buku di kanan atas untuk Koleksi Cerita."
-vertical_alignment = 1
-
-[node name="ResetButton" type="Button" parent="BottomBar/Margin/HBox"]
-custom_minimum_size = Vector2(150, 38)
+[node name="ResetButton" type="Button" parent="BottomInfoBar"]
+custom_minimum_size = Vector2(146, 38)
 layout_mode = 2
 mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
-theme_override_colors/font_hover_color = Color(1, 0.86, 0.4, 1)
-theme_override_colors/font_pressed_color = Color(0.92, 0.72, 0.28, 1)
-theme_override_colors/font_outline_color = Color(0.02, 0.08, 0.12, 0.98)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 16
-theme_override_styles/normal = SubResource("StyleBoxEmpty_clear")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_clear")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_clear")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_clear")
+theme_override_colors/font_color = Color(0.95, 0.92, 0.84, 0.9)
+theme_override_colors/font_hover_color = Color(1, 0.86, 0.56, 1)
+theme_override_fonts/font = ExtResource("11_font_semi")
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_top_pill_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_top_pill_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_top_pill_pressed")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "Reset Progres"
-flat = true
+
+[node name="InfoLabel" type="Label" parent="BottomInfoBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.99, 0.97, 0.9, 0.96)
+theme_override_colors/font_outline_color = Color(0.05, 0.16, 0.18, 0.96)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("11_font_semi")
+theme_override_font_sizes/font_size = 15
+text = "Pilih level yang terbuka untuk memulai petualangan Putri Kadita!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RightPad" type="Control" parent="BottomInfoBar"]
+custom_minimum_size = Vector2(146, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ResetDim" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.08, 0.1, 0.68)
+
+[node name="ResetOverlay" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ResetConfirmPopup" type="PanelContainer" parent="ResetOverlay"]
+visible = false
+custom_minimum_size = Vector2(490, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_popup_panel")
+
+[node name="VBox" type="VBoxContainer" parent="ResetOverlay/ResetConfirmPopup"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="ResetOverlay/ResetConfirmPopup/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.92, 0.74, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.12, 0.14, 0.95)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("10_font_display")
+theme_override_font_sizes/font_size = 24
+text = "RESET PROGRES?"
+horizontal_alignment = 1
+
+[node name="Desc" type="Label" parent="ResetOverlay/ResetConfirmPopup/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.97, 0.94, 1)
+theme_override_font_sizes/font_size = 15
+text = "Semua bintang, skor terbaik, dan Koleksi Cerita akan dikembalikan ke awal (Level 1)."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="ResetOverlay/ResetConfirmPopup/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="ConfirmResetBtn" type="Button" parent="ResetOverlay/ResetConfirmPopup/VBox/Buttons"]
+custom_minimum_size = Vector2(175, 44)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.94, 1)
+theme_override_fonts/font = ExtResource("11_font_semi")
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_danger_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_danger_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = "Yakin Reset"
+
+[node name="CancelResetBtn" type="Button" parent="ResetOverlay/ResetConfirmPopup/VBox/Buttons"]
+custom_minimum_size = Vector2(175, 44)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.98, 0.92, 1)
+theme_override_fonts/font = ExtResource("12_font_bold")
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_top_pill_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_top_pill_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_top_pill_pressed")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = "Batal"

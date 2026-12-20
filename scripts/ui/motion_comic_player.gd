@@ -37,7 +37,7 @@ var is_typing: bool = false
 @onready var counter_label: Label = $Root/TopBar/HBox/RightControls/CounterLabel
 @onready var skip_button: Button = $Root/TopBar/HBox/RightControls/SkipButton
 
-@onready var narrative_label: Label = $Root/BottomBar/VBox/NarrativeLabel
+@onready var narrative_label: Label = $Root/BottomBar/VBox/NarrativeCard/NarrativeLabel
 @onready var dots_container: HBoxContainer = $Root/BottomBar/VBox/DotsContainer
 @onready var hint_label: Label = $Root/BottomBar/VBox/HintLabel
 

@@ -65,6 +65,7 @@ func _ready() -> void:
 	edu_image.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_setup_plant_compass()
 	_setup_finish_stars()
+	InGameUIStyler.apply_to_level_hud($HUD, self)
 
 	# Acak posisi 10 tanaman menyebar luas ke 14 petak kebun (7 zona istana) setiap mulai/ulangi level.
 	_randomize_plant_positions()
@@ -417,27 +418,31 @@ func _setup_plant_compass() -> void:
 	var pill := PanelContainer.new()
 	pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var pstyle := StyleBoxFlat.new()
-	pstyle.bg_color = Color(0.04, 0.14, 0.17, 0.88)
-	pstyle.border_width_left = 1
-	pstyle.border_width_top = 1
-	pstyle.border_width_right = 1
-	pstyle.border_width_bottom = 1
-	pstyle.border_color = Color(0.90, 0.76, 0.34, 0.85)
-	pstyle.corner_radius_top_left = 8
-	pstyle.corner_radius_top_right = 8
-	pstyle.corner_radius_bottom_right = 8
-	pstyle.corner_radius_bottom_left = 8
-	pstyle.content_margin_left = 8.0
-	pstyle.content_margin_right = 8.0
-	pstyle.content_margin_top = 2.0
-	pstyle.content_margin_bottom = 2.0
+	pstyle.bg_color = Color(0.08, 0.24, 0.27, 0.92)
+	pstyle.border_width_left = 2
+	pstyle.border_width_top = 2
+	pstyle.border_width_right = 2
+	pstyle.border_width_bottom = 2
+	pstyle.border_color = Color(0.94, 0.85, 0.56, 0.78)
+	pstyle.corner_radius_top_left = 14
+	pstyle.corner_radius_top_right = 14
+	pstyle.corner_radius_bottom_right = 14
+	pstyle.corner_radius_bottom_left = 14
+	pstyle.content_margin_left = 10.0
+	pstyle.content_margin_right = 10.0
+	pstyle.content_margin_top = 3.0
+	pstyle.content_margin_bottom = 3.0
+	pstyle.shadow_color = Color(0.02, 0.08, 0.10, 0.36)
+	pstyle.shadow_size = 5
+	pstyle.shadow_offset = Vector2(0, 2)
 	pill.add_theme_stylebox_override("panel", pstyle)
 
 	var lbl := Label.new()
 	lbl.text = "Arah Tanaman"
 	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lbl.add_theme_font_override("font", InGameUIStyler.FONT_SEMI)
 	lbl.add_theme_font_size_override("font_size", 12)
-	lbl.add_theme_color_override("font_color", Color(0.98, 0.90, 0.56, 1.0))
+	lbl.add_theme_color_override("font_color", Color(0.99, 0.94, 0.74, 1.0))
 	pill.add_child(lbl)
 	wrap.add_child(pill)
 

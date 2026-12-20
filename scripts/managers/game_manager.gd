@@ -87,6 +87,8 @@ const SAVE_VERSION: int = 2
 
 var current_level_id: int = 0
 var has_seen_intro: bool = false
+var story_return_scene: String = "res://scenes/ui/level_select.tscn"
+var coming_from_splash: bool = false
 
 # Progres level & cerita (Level 1 terbuka dari awal sesuai GDD Storyboard Panel 3).
 var unlocked_levels: Dictionary = {1: true, 2: false, 3: false}

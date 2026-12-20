@@ -136,7 +136,7 @@ const DEAD_END_BARRICADES: Array[Vector2] = [
 const FOREST_SHRINE_SPOTS: Array[Vector2] = [
 	Vector2(2965, 355),  # Dekat titik awal masuk hutan
 	Vector2(2240, 955),  # Tepi utara Ruang Luas 1
-	Vector2(1265, 965),  # Sisi kanan pelataran Gua Pertapaan
+	Vector2(1295, 960),  # Sisi kanan pelataran Gua Pertapaan (rapi di tepi pohon)
 	Vector2(1435, 1795), # Sisi barat Gerbang Akar
 	Vector2(3395, 1725), # Tepi utara Ruang Luas 2
 	Vector2(4165, 2905), # Dekat Simpangan Tengah-Kanan
@@ -186,6 +186,38 @@ func populate_wall_collisions(walls_body: StaticBody2D) -> void:
 				col.position = Vector2((run_start + run_len * 0.5) * CELL, (gy + 0.5) * CELL)
 				walls_body.add_child(col)
 				run_start = -1
+
+	# Collision padat untuk bangunan Gua Pertapaan (mencegah Kadita menembus dinding/pintu batu gua,
+	# sambil menyisakan pelataran tangga di y >= 993 agar trigger CaveZone di (1075, 1020) tetap mudah aktif)
+	var cave_shape := RectangleShape2D.new()
+	cave_shape.size = Vector2(218, 176)
+	var cave_col := CollisionShape2D.new()
+	cave_col.name = "CaveSolidCollider"
+	cave_col.shape = cave_shape
+	cave_col.position = Vector2(1075, 905)
+	walls_body.add_child(cave_col)
+
+	# Collision padat pada alas 8 Tugu Batu Lumut Sunda agar tidak bisa ditembus karakter
+	for i in range(FOREST_SHRINE_SPOTS.size()):
+		var sp_pos: Vector2 = FOREST_SHRINE_SPOTS[i]
+		var shrine_shape := RectangleShape2D.new()
+		shrine_shape.size = Vector2(44, 30)
+		var shrine_col := CollisionShape2D.new()
+		shrine_col.name = "ShrineCollider_%d" % i
+		shrine_col.shape = shrine_shape
+		shrine_col.position = sp_pos + Vector2(0, -11)
+		walls_body.add_child(shrine_col)
+
+	# Collision padat pada 8 Barikade Kayu Tumbang di ujung jalan buntu
+	for i in range(DEAD_END_BARRICADES.size()):
+		var dp: Vector2 = DEAD_END_BARRICADES[i]
+		var bar_shape := RectangleShape2D.new()
+		bar_shape.size = Vector2(118, 42)
+		var bar_col := CollisionShape2D.new()
+		bar_col.name = "BarricadeCollider_%d" % i
+		bar_col.shape = bar_shape
+		bar_col.position = dp + Vector2(0, 2)
+		walls_body.add_child(bar_col)
 
 
 ## Menempatkan pepohonan hutan, semak pakis, tugu batu lumut, batu penunjuk jalur benar,
