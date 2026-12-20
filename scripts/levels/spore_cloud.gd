@@ -1,12 +1,14 @@
 extends Area2D
 class_name SporeCloud
 ## Rintangan Kabut Spora Beracun (Level 2 — Labirin Tengah Hutan):
-## Memiliki 3 fase siklus yang mudah dibaca anak usia 7-12 tahun:
+## Menggunakan aset Pixel Art stage2_spore_mushroom.png di pusat dengan 3 fase siklus:
 ## 1. AMAN (2.2s)        : Jamur spora tidur di tanah (kolisi nonaktif).
 ## 2. PERINGATAN (0.9s)  : Berkedip kuning-ungu sebagai tanda akan meledak.
 ## 3. AKTIF (1.8s)       : Awan spora ungu-hijau mengembang (kolisi aktif, -10).
 
 signal hazard_hit(warning_message: String, hit_position: Vector2)
+
+const TEX_SPORE_MUSH: Texture2D = preload("res://assets/objects/stage2_spore_mushroom.png")
 
 @export var warning_message: String = "Awas Kabut Spora Beracun (-10)! Tunggu spora mereda sebelum lewat."
 @export var safe_duration: float = 2.2
@@ -29,6 +31,7 @@ var pill_tween: Tween = null
 
 
 func _ready() -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	name_pill.visible = false
 	name_pill.modulate.a = 0.0
 	proximity_area.body_entered.connect(_on_proximity_entered)
@@ -70,11 +73,13 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	# Jamur spora besar di pusat (selalu terlihat sebagai penanda)
-	draw_circle(Vector2(0, 8), 24.0, Color(0, 0, 0, 0.24))
-	draw_circle(Vector2(0, 0), 21.0, Color(0.38, 0.20, 0.44, 1.0))
-	draw_circle(Vector2(-6, -4), 6.5, Color(0.76, 0.56, 0.88, 0.92))
-	draw_circle(Vector2(8, 3), 5.5, Color(0.76, 0.56, 0.88, 0.92))
+	# Bayangan tanah + Jamur Spora Pixel Art di pusat
+	draw_circle(Vector2(0, 14), 28.0, Color(0, 0, 0, 0.26))
+	var mush_mod := Color(1, 1, 1, 1)
+	if current_phase == Phase.TELEGRAPH:
+		var glow: float = 1.0 + 0.35 * abs(sin(phase_timer * 14.0))
+		mush_mod = Color(glow, glow * 0.95, 0.85, 1.0)
+	draw_texture_rect(TEX_SPORE_MUSH, Rect2(-36, -42, 72, 78), false, mush_mod)
 
 	match current_phase:
 		Phase.SAFE:
@@ -86,11 +91,11 @@ func _draw() -> void:
 		Phase.ACTIVE:
 			var pulse: float = 1.0 + sin(phase_timer * 7.0) * 0.04
 			var r: float = 126.0 * pulse
-			draw_circle(Vector2.ZERO, r, Color(0.50, 0.16, 0.60, 0.60))
-			draw_circle(Vector2(-48, -26), r * 0.54, Color(0.42, 0.72, 0.28, 0.54))
-			draw_circle(Vector2(50, 28), r * 0.52, Color(0.62, 0.24, 0.72, 0.58))
-			draw_circle(Vector2(34, -42), r * 0.46, Color(0.74, 0.88, 0.32, 0.48))
-			draw_circle(Vector2(-36, 42), r * 0.44, Color(0.46, 0.76, 0.30, 0.48))
+			draw_circle(Vector2.ZERO, r, Color(0.50, 0.16, 0.60, 0.56))
+			draw_circle(Vector2(-48, -26), r * 0.54, Color(0.42, 0.72, 0.28, 0.50))
+			draw_circle(Vector2(50, 28), r * 0.52, Color(0.62, 0.24, 0.72, 0.54))
+			draw_circle(Vector2(34, -42), r * 0.46, Color(0.74, 0.88, 0.32, 0.44))
+			draw_circle(Vector2(-36, 42), r * 0.44, Color(0.46, 0.76, 0.30, 0.44))
 			draw_arc(Vector2.ZERO, r, 0.0, TAU, 52, Color(0.84, 0.96, 0.38, 0.88), 4.0)
 
 

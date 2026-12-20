@@ -12,6 +12,8 @@ var pending_score_text: String = ""
 var pending_score_color: Color = Color.WHITE
 var current_comic_mode: String = ""
 var has_interacted_once: bool = false
+var plant_compass_wrap: Control = null
+var plant_compass_dial: PlantCompassDial = null
 
 @onready var player: Player = $WorldYSort/Player
 @onready var plants_container: Node2D = $WorldYSort/Plants
@@ -56,6 +58,10 @@ func _ready() -> void:
 	ScoreManager.reset_level_score()
 	player.set_camera_limits(0, 0, 3840, 2560)
 	$MapLayers/GardenMapVisuals.populate_wall_collisions($Walls)
+	$MapLayers/GardenMapVisuals.populate_ysort_props($WorldYSort)
+	preview_image.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	edu_image.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_setup_plant_compass()
 
 	# Acak posisi 10 tanaman menyebar luas ke 14 petak kebun (7 zona istana) setiap mulai/ulangi level.
 	_randomize_plant_positions()
@@ -188,7 +194,8 @@ func _on_plant_interacted(plant: PlantSpot) -> void:
 		_open_edu_card(plant, plant.last_choice_correct, true)
 		return
 
-	preview_image.texture = plant.sprite.texture
+	plant.has_been_inspected = true
+	preview_image.texture = plant.get_card_texture()
 	preview_title.text = plant.plant_name
 	preview_desc.text = plant.hint_description
 	preview_card.visible = true
@@ -232,7 +239,7 @@ func _on_choose_button_pressed() -> void:
 
 
 func _open_edu_card(plant: PlantSpot, is_correct: bool, is_review: bool = false) -> void:
-	edu_image.texture = plant.sprite.texture
+	edu_image.texture = plant.get_card_texture()
 	edu_title.text = plant.plant_name + " — " + plant.edu_title
 	edu_body.text = plant.edu_body
 
@@ -369,3 +376,83 @@ func _on_back_map_pressed() -> void:
 func _on_next_level_pressed() -> void:
 	AudioManager.play_sfx("click")
 	GameManager.go_to_scene("res://scenes/levels/level_2_labirin_hutan.tscn")
+
+
+func _setup_plant_compass() -> void:
+	var wrap := VBoxContainer.new()
+	wrap.name = "PlantCompassWrap"
+	wrap.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	wrap.offset_left = -148.0
+	wrap.offset_top = -156.0
+	wrap.offset_right = -20.0
+	wrap.offset_bottom = -16.0
+	wrap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	wrap.add_theme_constant_override("separation", 2)
+
+	var dial := PlantCompassDial.new()
+	dial.custom_minimum_size = Vector2(128, 108)
+	dial.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	wrap.add_child(dial)
+
+	var pill := PanelContainer.new()
+	pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var pstyle := StyleBoxFlat.new()
+	pstyle.bg_color = Color(0.04, 0.14, 0.17, 0.88)
+	pstyle.border_width_left = 1
+	pstyle.border_width_top = 1
+	pstyle.border_width_right = 1
+	pstyle.border_width_bottom = 1
+	pstyle.border_color = Color(0.90, 0.76, 0.34, 0.85)
+	pstyle.corner_radius_top_left = 8
+	pstyle.corner_radius_top_right = 8
+	pstyle.corner_radius_bottom_right = 8
+	pstyle.corner_radius_bottom_left = 8
+	pstyle.content_margin_left = 8.0
+	pstyle.content_margin_right = 8.0
+	pstyle.content_margin_top = 2.0
+	pstyle.content_margin_bottom = 2.0
+	pill.add_theme_stylebox_override("panel", pstyle)
+
+	var lbl := Label.new()
+	lbl.text = "Arah Tanaman"
+	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lbl.add_theme_font_size_override("font_size", 12)
+	lbl.add_theme_color_override("font_color", Color(0.98, 0.90, 0.56, 1.0))
+	pill.add_child(lbl)
+	wrap.add_child(pill)
+
+	$HUD.add_child(wrap)
+	plant_compass_wrap = wrap
+	plant_compass_dial = dial
+
+
+func _process(_delta: float) -> void:
+	if plant_compass_wrap == null or plant_compass_dial == null:
+		return
+	var show_compass: bool = not _is_any_modal_open()
+	plant_compass_wrap.visible = show_compass
+	if not show_compass:
+		return
+
+	# Prioritas 1: Tanaman terdekat yang BELUM pernah diperiksa sama sekali (netral: asli maupun pengecoh!).
+	var nearest_unseen: PlantSpot = null
+	var best_unseen_d2: float = INF
+	# Prioritas 2: Jika semua tanaman sudah pernah diintip, arahkan ke tanaman terdekat yang belum dipilih.
+	var nearest_unresolved: PlantSpot = null
+	var best_unresolved_d2: float = INF
+
+	for child in plants_container.get_children():
+		if child is PlantSpot and not child.is_resolved:
+			var d2: float = player.global_position.distance_squared_to(child.global_position)
+			if d2 < best_unresolved_d2:
+				best_unresolved_d2 = d2
+				nearest_unresolved = child
+			if not child.has_been_inspected and d2 < best_unseen_d2:
+				best_unseen_d2 = d2
+				nearest_unseen = child
+
+	var target: PlantSpot = nearest_unseen if nearest_unseen != null else nearest_unresolved
+	if target != null:
+		plant_compass_dial.set_target_vector(target.global_position - player.global_position, true)
+	else:
+		plant_compass_dial.set_target_vector(Vector2.ZERO, false)

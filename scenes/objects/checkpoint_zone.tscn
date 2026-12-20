@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/levels/checkpoint_zone.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/objects/moss_rock_placeholder.svg" id="2_tex"]
+[ext_resource type="Texture2D" path="res://assets/objects/stage2_moss_stone.png" id="2_tex"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_zone"]
 radius = 70.0
@@ -22,6 +22,7 @@ corner_radius_bottom_left = 9
 script = ExtResource("1_script")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
 texture = ExtResource("2_tex")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

@@ -1,15 +1,15 @@
 extends CharacterBody2D
 class_name Player
-## Karakter utama: Player_Kadita (2D Top-Down di seluruh level).
-## Menggunakan AnimatedSprite2D dengan:
-## - 4 arah idle: idle_depan, idle_belakang, idle_kiri, idle_kanan (aset kadita_normal_*.png)
-## - 4 arah jalan: walk_depan, walk_belakang, walk_kiri, walk_kanan (aset Kadita_Walk_Spritesheet.png)
-## - Penyesuaian skala otomatis agar tinggi Kadita konsisten (~103 px) antara idle & walk,
+## Karakter utama: Player_Kadita (2D Top-Down Pixel Art di seluruh level).
+## Menggunakan AnimatedSprite2D (TEXTURE_FILTER_NEAREST) dengan:
+## - 4 arah idle: idle_depan, idle_belakang, idle_kiri, idle_kanan (kadita_pixel_spritesheet.png)
+## - 4 arah jalan: walk_depan, walk_belakang, walk_kiri, walk_kanan (kadita_pixel_spritesheet.png)
+## - Skala seragam (0.62 -> tinggi ~104 px) agar transisi idle & walk mulus tanpa loncatan ukuran,
 ##   plus efek bobbing langkah ringan, blink saat kena rintangan, dan camera shake.
 
 @export var move_speed: float = 270.0
-@export var idle_scale: Vector2 = Vector2(0.068, 0.068)
-@export var walk_scale: Vector2 = Vector2(0.35, 0.35)
+@export var idle_scale: Vector2 = Vector2(0.62, 0.62)
+@export var walk_scale: Vector2 = Vector2(0.62, 0.62)
 
 var can_move: bool = true
 var in_cutscene: bool = false
@@ -22,7 +22,7 @@ var is_blinking: bool = false
 @onready var anim_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var camera: Camera2D = $Camera2D
 
-var base_sprite_pos: Vector2 = Vector2(0, -24)
+var base_sprite_pos: Vector2 = Vector2(0, -28)
 
 
 func _ready() -> void:

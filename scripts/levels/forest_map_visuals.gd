@@ -1,20 +1,32 @@
 extends Node2D
 ## Peta Labirin Tengah Hutan Level 2 (6720 x 5670 px, grid 70 px = 96 x 81 sel, koridor 140 px):
-## - Fase 1 (Pra-Gua): Mini-labirin utara dari Start (3080, 385) menuju Gua Pertapaan (1120, 980)
+## - Gaya visual Pixel Art selaras dengan Pixel Art Top Down - Basic (Cainos) bertema Hutan Sunda.
+## - Fase 1 (Pra-Gua): Mini-labirin utara dari Start (3080, 385) menuju Gua Pertapaan
 ##   dengan 3 cabang palsu buntu sebelum Gua.
-## - Fase 2 (Pasca-Gua): Alur peta berliku lebih rumit dengan 5 cabang buntu panjang menuju
-##   Sungai biru beriak diagonal di pojok kiri bawah (Titik 4: 1085, 5040).
-## - Dekorasi hutan hidup: pepohonan berlapis, jamur hutan, pakis, akar pohon, & sunbeams.
+## - Fase 2 (Pasca-Gua): Labirin berliku dengan 5 cabang buntu panjang menuju
+##   Sungai beriak diagonal di pojok kiri bawah (Titik 4: 1085, 5040).
+## - Pepohonan beringin, pohon kanopi hutan, semak pakis, tugu batu lumut Sunda, dan barikade
+##   ditempatkan di dalam WorldYSort agar urutan depan-belakang (Y-Sort) terhadap Kadita masuk akal.
 
 const CELL: int = 70
 const GRID_W: int = 96
 const GRID_H: int = 81
 
+const TEX_DIRT: Texture2D = preload("res://assets/environments/stage2_dirt_tile.png")
+const TEX_CANOPY: Texture2D = preload("res://assets/environments/stage2_canopy_tile.png")
+const TEX_RIVER: Texture2D = preload("res://assets/environments/stage2_river_tile.png")
+const TEX_TREE_BANYAN: Texture2D = preload("res://assets/environments/stage2_tree_banyan.png")
+const TEX_TREE_CANOPY: Texture2D = preload("res://assets/environments/stage2_tree_canopy.png")
+const TEX_FERN_BUSH: Texture2D = preload("res://assets/environments/stage2_fern_bush.png")
+const TEX_SHRINE: Texture2D = preload("res://assets/environments/stage2_forest_shrine.png")
+const TEX_BARRICADE: Texture2D = preload("res://assets/environments/stage2_dead_end_barricade.png")
+const TEX_MOSS_STONE: Texture2D = preload("res://assets/objects/stage2_moss_stone.png")
+
 var walkable_grid: Array = []
 
 # Segmen jalur (col, row, width_cells, height_cells — koridor 2 sel = 140 px).
 const CORRIDOR_CELLS: Array[Rect2i] = [
-	# === FASE 1: START (44, 5.5) -> MINI-LABIRIN UTARA -> GUA (16, 14) ===
+	# === FASE 1: START (44, 5.5) -> MINI-LABIRIN UTARA -> GUA ===
 	Rect2i(43, 4, 2, 11),  # Turun dari Start (x: 3010..3150, y: 280..1050)
 	# Cabang Palsu Pra-Gua 1 (Timur -> Utara -> Timur panjang!)
 	Rect2i(44, 10, 14, 2), # Timur dari jalur start
@@ -29,9 +41,11 @@ const CORRIDOR_CELLS: Array[Rect2i] = [
 	# Masuk sisi timur loop kiri-atas
 	Rect2i(27, 16, 6, 2),
 
-	# Area Simpangan Lingkaran kiri-atas (Gua di sisi barat loop: 1120, 980)
-	Rect2i(15, 9, 14, 2),  # Atas loop
-	Rect2i(15, 9, 2, 15),  # Kiri loop (Gua di 1120, 980)
+	# Area Simpangan Lingkaran kiri-atas + Pelataran Gua Pertapaan yang lapang
+	Rect2i(16, 9, 13, 2),  # Atas loop (x: 1120..2030)
+	Rect2i(17, 9, 2, 15),  # Koridor kiri loop (x: 1190..1330, lewat bersih di sisi timur tebing Gua!)
+	Rect2i(14, 14, 5, 4),  # Pelataran depan mulut Gua Pertapaan (x: 980..1330, y: 980..1260)
+	Rect2i(15, 17, 4, 7),  # Sambungan pelataran Gua ke bawah loop
 	Rect2i(27, 9, 2, 15),  # Kanan loop
 	Rect2i(15, 22, 14, 2), # Bawah loop
 	# Cabang Palsu Pra-Gua 3 (Utara dari atas loop lalu Barat panjang!)
@@ -87,10 +101,9 @@ const CORRIDOR_CELLS: Array[Rect2i] = [
 	Rect2i(21, 69, 6, 5),  # Ruang Hutan Luas 3 (Menjelang Sungai: x: 1470..1890, y: 4830..5180)
 	Rect2i(14, 71, 21, 2), # Lurus Barat menuju Tepi Sungai (Titik 4: 1085, 5040)
 
-	# === VARIASI LEBAR, KELOKAN ORGANIK, & KANTONG HUTAN (AGAR TIDAK LURUS KAKU!) ===
+	# === VARIASI LEBAR, KELOKAN ORGANIK, & KANTONG HUTAN ===
 	Rect2i(42, 6, 4, 3),   # Kantong rindang dekat Start
 	Rect2i(38, 12, 4, 4),  # Kelokan lebar Pra-Gua
-	Rect2i(14, 12, 4, 5),  # Pelataran luas di depan Gua Pertapaan
 	Rect2i(20, 27, 4, 4),  # Kantong akar setelah Gerbang Akar
 	Rect2i(26, 33, 4, 4),  # Lekukan batu berlumut Simpangan 1
 	Rect2i(38, 34, 4, 4),  # Pelataran reruntuhan lumut tengah
@@ -107,7 +120,7 @@ const MOSS_CLUE_SPOTS: Array[Vector2] = [
 	Vector2(2380, 4490), Vector2(2380, 4740), # Pintu masuk Jalur Benar 4 (menuju Sungai)
 ]
 
-# Barikade kayu tumbang & batu besar di ujung semua 8 jalan buntu (terlihat jelas ~220px sebelum trigger!).
+# Barikade kayu tumbang & batu besar di ujung semua 8 jalan buntu (terlihat jelas dari jarak pandang trigger!).
 const DEAD_END_BARRICADES: Array[Vector2] = [
 	Vector2(4860, 280),  # Pra-Gua 1
 	Vector2(3530, 1540), # Pra-Gua 2
@@ -119,9 +132,27 @@ const DEAD_END_BARRICADES: Array[Vector2] = [
 	Vector2(1510, 3640), # Buntu 5 (barat tengah)
 ]
 
+# Tugu Batu Lumut Sunda di tepi dinding pelataran hutan sebagai penanda suasana kerajaan Sunda kuno.
+const FOREST_SHRINE_SPOTS: Array[Vector2] = [
+	Vector2(2965, 355),  # Dekat titik awal masuk hutan
+	Vector2(2240, 955),  # Tepi utara Ruang Luas 1
+	Vector2(1265, 965),  # Sisi kanan pelataran Gua Pertapaan
+	Vector2(1435, 1795), # Sisi barat Gerbang Akar
+	Vector2(3395, 1725), # Tepi utara Ruang Luas 2
+	Vector2(4165, 2905), # Dekat Simpangan Tengah-Kanan
+	Vector2(2765, 4305), # Dekat Simpangan Bawah-Tengah
+	Vector2(1645, 4805), # Tepi utara Ruang Luas 3 menjelang Sungai
+]
+
 
 func _init() -> void:
 	_build_walkable_grid()
+
+
+func _ready() -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+	queue_redraw()
 
 
 func _build_walkable_grid() -> void:
@@ -157,107 +188,243 @@ func populate_wall_collisions(walls_body: StaticBody2D) -> void:
 				run_start = -1
 
 
-func _draw() -> void:
-	_draw_trails()
-	_draw_forest_canopy_and_props()
-	_draw_bottom_left_river()
-	_draw_moss_clues()
-	_draw_dead_end_barricades()
-	_draw_sunbeams()
+## Menempatkan pepohonan hutan, semak pakis, tugu batu lumut, batu penunjuk jalur benar,
+## dan barikade jalan buntu ke dalam WorldYSort agar urutan depan-belakang (Y-Sort) akurat.
+func populate_ysort_props(world_ysort: Node2D) -> void:
+	var props_root := Node2D.new()
+	props_root.name = "ForestProps"
+	props_root.y_sort_enabled = true
+	props_root.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	world_ysort.add_child(props_root)
 
+	# 1. Batu Berlumut Penunjuk Jalur Benar (HANYA di 3 cabang benar, rata tanah sehingga tidak menghalangi jalan)
+	for i in range(MOSS_CLUE_SPOTS.size()):
+		var mp: Vector2 = MOSS_CLUE_SPOTS[i]
+		var sp := Sprite2D.new()
+		sp.texture = TEX_MOSS_STONE
+		sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		sp.position = mp
+		sp.offset = Vector2(0, -10)
+		sp.scale = Vector2(0.84, 0.84)
+		sp.flip_h = (i % 2 == 1)
+		props_root.add_child(sp)
 
-func _draw_trails() -> void:
-	# Jalur hutan organik berkelok halus (sine-wave organic wobble) + 3 nuansa bioma berbeda agar tidak monoton!
-	var verge_col := Color(0.50, 0.49, 0.32, 0.90)
-	var dirt_north := Color(0.40, 0.34, 0.25, 1.0)    # Bioma Utara: tanah hutan gelap lembap
-	var dirt_mid := Color(0.36, 0.39, 0.26, 1.0)      # Bioma Tengah: tanah berlumut & pakis
-	var dirt_south := Color(0.49, 0.43, 0.31, 1.0)    # Bioma Selatan: tanah berpasir dekat sungai
+	# 2. Barikade Kayu Tumbang & Batu Besar di 8 Jalan Buntu
+	for i in range(DEAD_END_BARRICADES.size()):
+		var dp: Vector2 = DEAD_END_BARRICADES[i]
+		var bar := Sprite2D.new()
+		bar.texture = TEX_BARRICADE
+		bar.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		bar.position = dp + Vector2(0, 18)
+		bar.offset = Vector2(0, -38)
+		bar.scale = Vector2(1.06, 1.15)
+		bar.flip_h = (i % 2 == 1)
+		props_root.add_child(bar)
 
-	# Pass 1: Tepi rumput-tanah membulat + kelokan gelombang halus
-	for gy in range(GRID_H):
-		for gx in range(GRID_W):
-			if not walkable_grid[gy][gx]:
-				continue
-			var wob_x: float = sin(float(gy) * 0.55) * 14.0
-			var wob_y: float = cos(float(gx) * 0.55) * 14.0
-			var p := Vector2((gx + 0.5) * CELL + wob_x, (gy + 0.5) * CELL + wob_y)
-			draw_circle(p, 58.0, verge_col)
+	# 3. Tugu Batu Lumut Sunda di titik-titik suasana hutan
+	for sp_pos in FOREST_SHRINE_SPOTS:
+		var shr := Sprite2D.new()
+		shr.texture = TEX_SHRINE
+		shr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		shr.position = sp_pos
+		shr.offset = Vector2(0, -38)
+		shr.scale = Vector2(0.95, 0.95)
+		props_root.add_child(shr)
 
-	# Pass 2: Isi jalur sesuai bioma (Utara -> Tengah Berlumut -> Selatan Dekat Sungai)
-	for gy in range(GRID_H):
-		for gx in range(GRID_W):
-			if not walkable_grid[gy][gx]:
-				continue
-			var wob_x: float = sin(float(gy) * 0.55) * 14.0
-			var wob_y: float = cos(float(gx) * 0.55) * 14.0
-			var p := Vector2((gx + 0.5) * CELL + wob_x, (gy + 0.5) * CELL + wob_y)
-			var base_col: Color = dirt_north if gy < 25 else (dirt_mid if gy < 54 else dirt_south)
-			draw_circle(p, 48.0, base_col)
+	# 4. Batu Berlumut & Semak Pakis di sepanjang tepian Sungai pojok kiri bawah
+	for i in range(11):
+		var t: float = float(i) / 10.0
+		var bp := Vector2(lerpf(350.0, 1025.0, t), lerpf(4325.0, 5610.0, t))
+		var rock := Sprite2D.new()
+		rock.texture = TEX_MOSS_STONE if (i % 2 == 0) else TEX_FERN_BUSH
+		rock.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		rock.position = bp
+		if i % 2 == 0:
+			rock.scale = Vector2(0.82, 0.82)
+			rock.offset = Vector2(0, -14)
+		else:
+			rock.scale = Vector2(0.48, 0.48)
+			rock.offset = Vector2(0, -42)
+		rock.flip_h = (i % 3 == 0)
+		props_root.add_child(rock)
 
-	# Pass 3: Batu pijakan kuno, bercak lumut, bunga liar, & daun gugur agar tiap sudut terasa hidup
-	for gy in range(GRID_H):
-		for gx in range(GRID_W):
-			if not walkable_grid[gy][gx]:
-				continue
-			var h: int = (gx * 37 + gy * 23) % 23
-			var p := Vector2((gx + 0.5) * CELL + sin(float(gy) * 0.55) * 10.0, (gy + 0.5) * CELL + cos(float(gx) * 0.55) * 10.0)
-			if h == 3 or h == 15:
-				# Batu pijakan reruntuhan hutan
-				draw_circle(p + Vector2(8, -6), 15.0, Color(0.46, 0.48, 0.45, 0.85))
-				draw_circle(p + Vector2(6, -8), 10.0, Color(0.58, 0.60, 0.56, 0.85))
-			elif h == 6 or h == 19:
-				# Bercak rumput lumut lembut di pinggir jalur
-				draw_circle(p + Vector2(-14, 12), 20.0, Color(0.26, 0.46, 0.24, 0.55))
-			elif h == 10:
-				# Bunga hutan kecil kuning/putih
-				draw_circle(p + Vector2(-12, -10), 4.5, Color(0.96, 0.86, 0.42, 0.90))
-				draw_circle(p + Vector2(-4, -14), 3.5, Color(0.98, 0.95, 0.84, 0.90))
-			elif h == 13 or h == 21:
-				# Daun gugur & kerikil
-				draw_circle(p + Vector2(14, 12), 4.8, Color(0.68, 0.46, 0.22, 0.85))
-				draw_circle(p + Vector2(20, 6), 3.6, Color(0.54, 0.52, 0.46, 0.85))
-
-
-func _draw_forest_canopy_and_props() -> void:
-	var tree_dark := Color(0.10, 0.23, 0.12, 1.0)
-	var tree_mid := Color(0.16, 0.34, 0.18, 1.0)
-	var tree_light := Color(0.23, 0.44, 0.23, 1.0)
-
+	# 5. Pepohonan Beringin, Pohon Kanopi Hutan, & Semak Pakis di sel dinding tepi jalur (Y-Sorted!)
 	for gy in range(GRID_H):
 		for gx in range(GRID_W):
 			if walkable_grid[gy][gx]:
 				continue
-			if gx <= 15 and gy >= 62:
+			# Jangan taruh pohon di atas aliran Sungai pojok kiri bawah
+			if gx <= 15 and gy >= 61:
 				continue
-			var near_trail: bool = _is_near_walkable(gx, gy, 2)
-			if not near_trail and ((gx + gy) % 2 != 0):
+			var world_cx: float = (gx + 0.5) * CELL
+			var world_cy: float = (gy + 0.5) * CELL
+			# Sisakan ruang bersih untuk tebing Gua Pertapaan (1070, 965) & Gerbang Akar (1540, 1820)
+			if Rect2(900.0, 740.0, 290.0, 260.0).has_point(Vector2(world_cx, world_cy)):
+				continue
+			if world_cx > 1420.0 and world_cx < 1660.0 and world_cy > 1745.0 and world_cy < 1885.0:
+				continue
+			if _is_near_point_list(Vector2(world_cx, world_cy), DEAD_END_BARRICADES, 115.0):
 				continue
 
-			var cx: float = (gx + 0.5) * CELL
-			var cy: float = (gy + 0.5) * CELL
-			var jx: float = float(((gx * 17 + gy * 11) % 15) - 7)
-			var jy: float = float(((gx * 7 + gy * 19) % 15) - 7)
-			var p := Vector2(cx + jx, cy + jy)
-			var r: float = 34.0 + float((gx + gy) % 11)
+			var adj_1: bool = _is_near_walkable(gx, gy, 1)
+			var adj_2: bool = (not adj_1) and _is_near_walkable(gx, gy, 2)
+			if not adj_1 and not adj_2:
+				continue
 
-			# Akar pohon & bayangan lembut di tepi jalur
-			draw_circle(p + Vector2(5, 8), r, Color(0, 0, 0, 0.20))
-			if near_trail and ((gx + gy) % 4 == 0):
-				draw_line(p, p + Vector2(22, 18), Color(0.30, 0.21, 0.14, 0.85), 5.0)
-			draw_circle(p, r, tree_dark)
-			draw_circle(p + Vector2(-6, -6), r * 0.74, tree_mid)
-			draw_circle(p + Vector2(4, -8), r * 0.44, tree_light)
+			var h_hash: int = (gx * 31 + gy * 17) % 100
+			# Cek apakah sel dinding ini berada tepat di SELATAN koridor jalan:
+			# gunakan semak pakis atau pohon agak mundur ke selatan agar kanopi hanya menaungi
+			# bibir bawah jalur (~22 px) dan TIDAK menutupi rintangan/lumpur di dalam koridor!
+			var has_walkable_north: bool = (gy > 0 and walkable_grid[gy - 1][gx])
 
-			# Jamur hutan & pakis dekoratif di tepi pepohonan
-			if near_trail and ((gx * 3 + gy * 5) % 9 == 0):
-				var mp := p + Vector2(18, 24)
-				draw_rect(Rect2(mp.x - 2, mp.y, 4, 8), Color(0.92, 0.88, 0.78, 1.0), true)
-				draw_circle(mp, 6.5, Color(0.84, 0.36, 0.26, 0.95))
-				draw_circle(mp + Vector2(-2, -1), 1.6, Color(1, 0.96, 0.88, 0.95))
-			elif near_trail and ((gx * 5 + gy * 3) % 7 == 0):
-				var fp := p + Vector2(-18, 22)
-				for ang in [-2.2, -1.2, -0.3, 0.6]:
-					draw_line(fp, fp + Vector2(cos(ang), sin(ang)) * 13.0, Color(0.28, 0.56, 0.26, 0.9), 2.5)
+			if adj_1 and has_walkable_north:
+				if (gx + gy) % 2 == 0:
+					var bush := Sprite2D.new()
+					bush.texture = TEX_FERN_BUSH
+					bush.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+					bush.position = Vector2(world_cx + float((h_hash % 13) - 6), gy * CELL + 54.0)
+					bush.offset = Vector2(0, -56)
+					bush.scale = Vector2(0.50, 0.50)
+					bush.flip_h = (h_hash % 2 == 1)
+					props_root.add_child(bush)
+				else:
+					var stree := Sprite2D.new()
+					stree.texture = TEX_TREE_CANOPY if (h_hash % 3 == 0) else TEX_TREE_BANYAN
+					stree.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+					# Jangkar batang di bagian bawah sel dinding selatan sehingga puncak daun hanya menyentuh bibir koridor
+					stree.position = Vector2(world_cx + float((h_hash % 11) - 5), (gy + 1) * CELL + 14.0)
+					stree.offset = Vector2(0, -112)
+					stree.scale = Vector2(0.54, 0.54)
+					stree.flip_h = (h_hash % 2 == 0)
+					props_root.add_child(stree)
+			elif adj_1:
+				# Dinding Utara / Barat / Timur koridor: pohon utuh dengan batang & akar gantung terlihat jelas!
+				if (gx * 3 + gy) % 2 == 0:
+					var ntree := Sprite2D.new()
+					var use_banyan: bool = (h_hash % 5 < 3)
+					ntree.texture = TEX_TREE_BANYAN if use_banyan else TEX_TREE_CANOPY
+					ntree.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+					ntree.position = Vector2(world_cx + float((h_hash % 15) - 7), gy * CELL + 58.0)
+					ntree.offset = Vector2(0, -110)
+					var sc: float = 0.66 if use_banyan else 0.68
+					ntree.scale = Vector2(sc, sc)
+					ntree.flip_h = (h_hash % 2 == 1)
+					props_root.add_child(ntree)
+				elif h_hash < 55:
+					var sbush := Sprite2D.new()
+					sbush.texture = TEX_FERN_BUSH
+					sbush.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+					sbush.position = Vector2(world_cx + float((h_hash % 11) - 5), gy * CELL + 52.0)
+					sbush.offset = Vector2(0, -58)
+					sbush.scale = Vector2(0.52, 0.52)
+					props_root.add_child(sbush)
+			elif adj_2 and ((gx + gy) % 2 == 0):
+				# Lapis kedua pepohonan hutan agar perbatasan ke kanopi dalam terlihat rapat dan berlapis
+				var btree := Sprite2D.new()
+				btree.texture = TEX_TREE_CANOPY if (h_hash % 2 == 0) else TEX_TREE_BANYAN
+				btree.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+				btree.position = Vector2(world_cx + float((h_hash % 17) - 8), gy * CELL + 60.0)
+				btree.offset = Vector2(0, -112)
+				btree.scale = Vector2(0.70, 0.70)
+				btree.flip_h = (h_hash % 3 == 0)
+				props_root.add_child(btree)
+
+
+func _is_near_point_list(pt: Vector2, list_pts: Array[Vector2], dist: float) -> bool:
+	var d2: float = dist * dist
+	for item in list_pts:
+		if pt.distance_squared_to(item) <= d2:
+			return true
+	return false
+
+
+func _draw() -> void:
+	_draw_deep_forest_canopy()
+	_draw_trails()
+	_draw_bottom_left_river()
+	_draw_sunbeams()
+
+
+func _make_circle_poly(center: Vector2, radius: float, sides: int = 14) -> PackedVector2Array:
+	var pts := PackedVector2Array()
+	pts.resize(sides)
+	for i in range(sides):
+		var ang: float = TAU * float(i) / float(sides)
+		pts[i] = center + Vector2(cos(ang), sin(ang)) * radius
+	return pts
+
+
+func _make_world_uvs(pts: PackedVector2Array, tile_px: float = 256.0) -> PackedVector2Array:
+	var uvs := PackedVector2Array()
+	uvs.resize(pts.size())
+	for i in range(pts.size()):
+		uvs[i] = pts[i] / tile_px
+	return uvs
+
+
+func _draw_deep_forest_canopy() -> void:
+	# Sel hutan bagian dalam menggunakan tekstur tajuk daun Pixel Art seamless (stage2_canopy_tile.png)
+	# sehingga seluruh hamparan hutan lebat penuh detail piksel tanpa kotak/lingkaran polos.
+	var shadow_col := Color(0.14, 0.19, 0.07, 0.88)
+	for gy in range(GRID_H):
+		for gx in range(GRID_W):
+			if walkable_grid[gy][gx]:
+				continue
+			if gx <= 15 and gy >= 61:
+				continue
+			if _is_near_walkable(gx, gy, 1):
+				# Bayangan lantai hutan di bawah pepohonan tepi jalur
+				var cp := Vector2((gx + 0.5) * CELL, (gy + 0.5) * CELL)
+				draw_circle(cp, 44.0, Color(0.15, 0.21, 0.08, 0.48))
+				continue
+
+			var x0: float = gx * CELL
+			var y0: float = gy * CELL
+			if _is_near_walkable(gx, gy, 2):
+				var cp2 := Vector2(x0 + CELL * 0.5, y0 + CELL * 0.5)
+				draw_circle(cp2, 54.0, shadow_col)
+				var cpoly := _make_circle_poly(cp2, 48.0, 12)
+				draw_colored_polygon(cpoly, Color(0.92, 0.95, 0.88, 1.0), _make_world_uvs(cpoly, 256.0), TEX_CANOPY)
+			else:
+				var rpoly := PackedVector2Array([
+					Vector2(x0, y0),
+					Vector2(x0 + CELL, y0),
+					Vector2(x0 + CELL, y0 + CELL),
+					Vector2(x0, y0 + CELL),
+				])
+				draw_colored_polygon(rpoly, Color(0.90, 0.94, 0.86, 1.0), _make_world_uvs(rpoly, 256.0), TEX_CANOPY)
+
+
+func _draw_trails() -> void:
+	# Jalur tanah hutan Pixel Art berkelok organik (sine-wave wobble) menggunakan stage2_dirt_tile.png seamless!
+	var verge_shadow := Color(0.24, 0.29, 0.11, 0.68)
+	var verge_moss := Color(0.35, 0.42, 0.16, 0.85)
+	var tint_north := Color(0.92, 0.90, 0.86, 1.0) # Bioma Utara: tanah hutan lembap
+	var tint_mid := Color(0.95, 0.98, 0.88, 1.0)   # Bioma Tengah: tanah berlumut
+	var tint_south := Color(1.04, 0.99, 0.90, 1.0) # Bioma Selatan: tanah berpasir dekat sungai
+
+	# Pass 1: Tepian rumput-lumut organik membulat
+	for gy in range(GRID_H):
+		for gx in range(GRID_W):
+			if not walkable_grid[gy][gx]:
+				continue
+			var wob_x: float = sin(float(gy) * 0.55) * 13.0
+			var wob_y: float = cos(float(gx) * 0.55) * 13.0
+			var p := Vector2((gx + 0.5) * CELL + wob_x, (gy + 0.5) * CELL + wob_y)
+			draw_circle(p, 56.0, verge_shadow)
+			draw_circle(p, 52.0, verge_moss)
+
+	# Pass 2: Isi jalur menggunakan tekstur Pixel Art stage2_dirt_tile.png dengan world-space UV seamless
+	for gy in range(GRID_H):
+		for gx in range(GRID_W):
+			if not walkable_grid[gy][gx]:
+				continue
+			var wob_x: float = sin(float(gy) * 0.55) * 13.0
+			var wob_y: float = cos(float(gx) * 0.55) * 13.0
+			var p := Vector2((gx + 0.5) * CELL + wob_x, (gy + 0.5) * CELL + wob_y)
+			var mod_col: Color = tint_north if gy < 25 else (tint_mid if gy < 54 else tint_south)
+			var dpoly := _make_circle_poly(p, 47.0, 14)
+			draw_colored_polygon(dpoly, mod_col, _make_world_uvs(dpoly, 256.0), TEX_DIRT)
 
 
 func _is_near_walkable(gx: int, gy: int, radius: int) -> bool:
@@ -273,58 +440,40 @@ func _is_near_walkable(gx: int, gy: int, radius: int) -> bool:
 
 
 func _draw_bottom_left_river() -> void:
+	# Tepian tanah-batu sungai + air sungai Pixel Art stage2_river_tile.png di pojok kiri bawah
+	var outer_verge := PackedVector2Array([
+		Vector2(0, 4240),
+		Vector2(415, 4240),
+		Vector2(1115, 5670),
+		Vector2(0, 5670),
+	])
 	var bank_poly := PackedVector2Array([
 		Vector2(0, 4270),
-		Vector2(390, 4270),
-		Vector2(1090, 5670),
+		Vector2(385, 4270),
+		Vector2(1085, 5670),
+		Vector2(0, 5670),
+	])
+	var wet_rim := PackedVector2Array([
+		Vector2(0, 4332),
+		Vector2(325, 4332),
+		Vector2(1012, 5670),
 		Vector2(0, 5670),
 	])
 	var river_poly := PackedVector2Array([
-		Vector2(0, 4350),
-		Vector2(310, 4350),
-		Vector2(995, 5670),
+		Vector2(0, 4352),
+		Vector2(308, 4352),
+		Vector2(992, 5670),
 		Vector2(0, 5670),
 	])
-	var inner_river := PackedVector2Array([
-		Vector2(0, 4490),
-		Vector2(225, 4490),
-		Vector2(870, 5670),
-		Vector2(0, 5670),
-	])
-	draw_colored_polygon(bank_poly, Color(0.55, 0.51, 0.41, 1.0))
-	draw_colored_polygon(river_poly, Color(0.11, 0.44, 0.72, 1.0))
-	draw_colored_polygon(inner_river, Color(0.18, 0.56, 0.84, 0.88))
-
-	for i in range(12):
-		var t: float = float(i) / 11.0
-		var bp := Vector2(lerpf(335.0, 1020.0, t), lerpf(4340.0, 5620.0, t))
-		draw_circle(bp, 18.0, Color(0.42, 0.44, 0.44, 1.0))
-		draw_circle(bp + Vector2(-3, -3), 11.0, Color(0.58, 0.60, 0.59, 1.0))
-
-
-func _draw_moss_clues() -> void:
-	for mp in MOSS_CLUE_SPOTS:
-		draw_circle(mp + Vector2(3, 7), 22.0, Color(0, 0, 0, 0.22))
-		draw_circle(mp, 20.0, Color(0.46, 0.49, 0.50, 1.0))
-		draw_circle(mp + Vector2(-4, -5), 14.0, Color(0.25, 0.64, 0.30, 1.0))
-		draw_circle(mp + Vector2(6, -3), 10.0, Color(0.38, 0.78, 0.38, 1.0))
-
-
-func _draw_dead_end_barricades() -> void:
-	# Barikade batang kayu tumbang & batu besar (sangat jelas terlihat dari jarak ~220px!)
-	for dp in DEAD_END_BARRICADES:
-		draw_circle(dp + Vector2(4, 10), 50.0, Color(0, 0, 0, 0.25))
-		draw_circle(dp, 46.0, Color(0.24, 0.18, 0.12, 0.96))
-		draw_circle(dp + Vector2(-22, -12), 28.0, Color(0.36, 0.34, 0.30, 0.98))
-		draw_circle(dp + Vector2(22, 12), 26.0, Color(0.32, 0.30, 0.27, 0.98))
-		draw_line(dp + Vector2(-42, -22), dp + Vector2(42, 22), Color(0.46, 0.32, 0.18, 1.0), 12.0, true)
-		draw_line(dp + Vector2(-38, 24), dp + Vector2(38, -24), Color(0.54, 0.38, 0.22, 1.0), 10.0, true)
-		draw_circle(dp + Vector2(-18, -14), 12.0, Color(0.52, 0.49, 0.44, 0.9))
+	draw_colored_polygon(outer_verge, Color(0.24, 0.28, 0.12, 0.85))
+	draw_colored_polygon(bank_poly, Color(1.02, 0.96, 0.86, 1.0), _make_world_uvs(bank_poly, 256.0), TEX_DIRT)
+	draw_colored_polygon(wet_rim, Color(0.20, 0.26, 0.24, 0.92))
+	draw_colored_polygon(river_poly, Color(1.0, 1.0, 1.0, 1.0), _make_world_uvs(river_poly, 256.0), TEX_RIVER)
 
 
 func _draw_sunbeams() -> void:
 	# Sinar matahari lembut menembus celah kanopi hutan.
-	var beam_col := Color(0.95, 0.96, 0.72, 0.055)
+	var beam_col := Color(0.95, 0.96, 0.72, 0.045)
 	for bx in [1100.0, 2650.0, 4200.0, 5600.0]:
 		var poly := PackedVector2Array([
 			Vector2(bx, 0),

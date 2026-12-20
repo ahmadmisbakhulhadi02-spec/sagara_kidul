@@ -1,10 +1,13 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/levels/hazard_bush.gd" id="1_hazard_script"]
-[ext_resource type="Texture2D" path="res://assets/objects/semak_berduri.png" id="2_thorns_tex"]
+[ext_resource type="Texture2D" path="res://assets/objects/semak_berduri_pixel.png" id="2_thorns_tex"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_hazard"]
-radius = 36.0
+radius = 40.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_solid"]
+radius = 30.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_proximity"]
 radius = 125.0
@@ -25,16 +28,24 @@ corner_radius_bottom_left = 6
 script = ExtResource("1_hazard_script")
 
 [node name="Shadow" type="Polygon2D" parent="."]
-position = Vector2(0, 30)
-color = Color(0, 0, 0, 0.26)
-polygon = PackedVector2Array(-42, 0, -28, -10, 0, -14, 28, -10, 42, 0, 28, 10, 0, 14, -28, 10)
+position = Vector2(0, 26)
+color = Color(0, 0, 0, 0.24)
+polygon = PackedVector2Array(-40, 0, -28, -10, 0, -14, 28, -10, 40, 0, 28, 10, 0, 14, -28, 10)
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-scale = Vector2(0.13, 0.13)
+texture_filter = 1
+scale = Vector2(0.6, 0.6)
 texture = ExtResource("2_thorns_tex")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 4)
 shape = SubResource("CircleShape2D_hazard")
+
+[node name="SolidBody" type="StaticBody2D" parent="."]
+
+[node name="SolidCol" type="CollisionShape2D" parent="SolidBody"]
+position = Vector2(0, 6)
+shape = SubResource("CircleShape2D_solid")
 
 [node name="ProximityArea" type="Area2D" parent="."]
 

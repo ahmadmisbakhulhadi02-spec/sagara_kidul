@@ -9,6 +9,7 @@ signal plant_interacted(plant: PlantSpot)
 
 @export var plant_name: String = "Tanaman"
 @export var plant_texture: Texture2D
+@export var card_texture: Texture2D
 @export_multiline var hint_description: String = "Ciri netral tanaman."
 @export var is_skin_herbal: bool = true
 @export_multiline var edu_title: String = "Manfaat & Cara Pakai"
@@ -17,6 +18,7 @@ signal plant_interacted(plant: PlantSpot)
 var player_in_range: bool = false
 var mouse_hovered: bool = false
 var is_resolved: bool = false
+var has_been_inspected: bool = false
 var last_choice_correct: bool = false
 var sway_phase: float = 0.0
 var base_scale: Vector2 = Vector2(0.125, 0.125)
@@ -45,6 +47,10 @@ func _ready() -> void:
 	mouse_entered.connect(_on_mouse_entered)
 	mouse_exited.connect(_on_mouse_exited)
 	input_event.connect(_on_input_event)
+
+
+func get_card_texture() -> Texture2D:
+	return card_texture if card_texture != null else sprite.texture
 
 
 func _process(delta: float) -> void:

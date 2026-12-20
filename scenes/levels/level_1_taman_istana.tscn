@@ -5,17 +5,27 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/plant_spot.tscn" id="3_plant_scene"]
 [ext_resource type="PackedScene" path="res://scenes/objects/hazard_bush.tscn" id="4_hazard_scene"]
 [ext_resource type="PackedScene" path="res://scenes/ui/gameplay_overlay.tscn" id="5_overlay_scene"]
-[ext_resource type="Texture2D" uid="uid://cl8b5tvhlf7y6" path="res://assets/objects/lidah_buaya.png" id="6_lidah_buaya"]
-[ext_resource type="Texture2D" uid="uid://d4k2v5afdhc0k" path="res://assets/objects/daun_jarak.png" id="7_daun_jarak"]
-[ext_resource type="Texture2D" uid="uid://h62ofrir74uu" path="res://assets/objects/kunyit.png" id="8_kunyit"]
-[ext_resource type="Texture2D" uid="uid://dl53hg3r3lbmb" path="res://assets/objects/binahong.png" id="9_binahong"]
-[ext_resource type="Texture2D" uid="uid://cugieatl266dt" path="res://assets/objects/jahe.png" id="10_jahe"]
-[ext_resource type="Texture2D" uid="uid://dqfo8i0i15x8g" path="res://assets/objects/serai.png" id="11_serai"]
-[ext_resource type="Texture2D" uid="uid://s3diufhjtmjm" path="res://assets/objects/daun_pandan.png" id="12_daun_pandan"]
+[ext_resource type="Texture2D" path="res://assets/objects/planted_lidah_buaya.png" id="6_lidah_buaya"]
+[ext_resource type="Texture2D" path="res://assets/objects/planted_daun_jarak.png" id="7_daun_jarak"]
+[ext_resource type="Texture2D" path="res://assets/objects/planted_kunyit.png" id="8_kunyit"]
+[ext_resource type="Texture2D" path="res://assets/objects/planted_binahong.png" id="9_binahong"]
+[ext_resource type="Texture2D" path="res://assets/objects/planted_jahe.png" id="10_jahe"]
+[ext_resource type="Texture2D" path="res://assets/objects/planted_serai.png" id="11_serai"]
+[ext_resource type="Texture2D" path="res://assets/objects/planted_daun_pandan.png" id="12_daun_pandan"]
 [ext_resource type="PackedScene" path="res://scenes/ui/motion_comic_player.tscn" id="13_motion_comic"]
 [ext_resource type="Script" uid="uid://gko3peifg6n8" path="res://scripts/levels/garden_map_visuals.gd" id="14_map_visuals"]
 [ext_resource type="PackedScene" path="res://scenes/ui/onboarding_hud.tscn" id="15_onboarding"]
 [ext_resource type="PackedScene" path="res://scenes/objects/safe_bush.tscn" id="16_safe_bush"]
+[ext_resource type="Texture2D" path="res://assets/environments/stage1_grass_tile.png" id="17_grass_tile"]
+[ext_resource type="Texture2D" path="res://assets/objects/planted_lengkuas.png" id="18_lengkuas"]
+[ext_resource type="Texture2D" path="res://assets/objects/part_lidah_buaya.png" id="19_part_lidah_buaya"]
+[ext_resource type="Texture2D" path="res://assets/objects/part_daun_jarak.png" id="20_part_daun_jarak"]
+[ext_resource type="Texture2D" path="res://assets/objects/part_kunyit.png" id="21_part_kunyit"]
+[ext_resource type="Texture2D" path="res://assets/objects/part_binahong.png" id="22_part_binahong"]
+[ext_resource type="Texture2D" path="res://assets/objects/part_jahe.png" id="23_part_jahe"]
+[ext_resource type="Texture2D" path="res://assets/objects/part_serai.png" id="24_part_serai"]
+[ext_resource type="Texture2D" path="res://assets/objects/part_daun_pandan.png" id="25_part_daun_pandan"]
+[ext_resource type="Texture2D" path="res://assets/objects/part_lengkuas.png" id="26_part_lengkuas"]
 
 [sub_resource type="Gradient" id="Gradient_grass"]
 offsets = PackedFloat32Array(0, 0.55, 1)
@@ -54,10 +64,11 @@ script = ExtResource("1_level1_script")
 z_index = -10
 
 [node name="GrassBaseTexture" type="TextureRect" parent="MapLayers" unique_id=799500554]
+texture_filter = 1
 offset_right = 3840.0
 offset_bottom = 2560.0
 mouse_filter = 2
-texture = SubResource("NoiseTexture2D_grass")
+texture = ExtResource("17_grass_tile")
 stretch_mode = 1
 
 [node name="CustomMapSlot" type="TextureRect" parent="MapLayers" unique_id=967229373]
@@ -107,6 +118,7 @@ y_sort_enabled = true
 position = Vector2(420, 390)
 plant_name = "Lidah Buaya"
 plant_texture = ExtResource("6_lidah_buaya")
+card_texture = ExtResource("19_part_lidah_buaya")
 hint_description = "Daunnya tebal, berduri halus di tepi, dan di dalamnya terdapat gel bening yang terasa dingin."
 edu_body = "Manfaat: Gel bening di dalam daunnya membantu menyejukkan dan menenangkan kulit yang gatal atau perih.
 
@@ -116,6 +128,7 @@ Cara Pakai: Belah daun lidah buaya, ambil gel beningnya, lalu oleskan lembut ke 
 position = Vector2(2140, 1210)
 plant_name = "Daun Jarak"
 plant_texture = ExtResource("7_daun_jarak")
+card_texture = ExtResource("20_part_daun_jarak")
 hint_description = "Daunnya lebar menjari; bagian daunnya sering dipakai dari luar, sedangkan bijinya tidak boleh dimakan."
 edu_body = "Manfaat: Secara tradisional, daunnya sering dimanfaatkan untuk membantu merawat keluhan kulit ringan dari luar.
 
@@ -125,16 +138,18 @@ Cara Pakai: Cuci bersih daunnya lalu tempelkan atau balurkan untuk pemakaian lua
 position = Vector2(420, 1210)
 plant_name = "Kunyit"
 plant_texture = ExtResource("8_kunyit")
-hint_description = "Tanaman rimpang berwarna kuning oranye cerah yang sering dihaluskan untuk ramuan tradisional."
-edu_body = "Manfaat: Mengandung zat alami yang membantu menjaga kebersihan kulit dan meredakan kemerahan ringan.
+card_texture = ExtResource("21_part_kunyit")
+hint_description = "Tanaman berdaun lonjong tegak yang menyimpan rimpang kuning-oranye cerah di dalam tanah untuk ramuan tradisional."
+edu_body = "Manfaat: Rimpangnya mengandung zat alami yang membantu menjaga kebersihan kulit dan meredakan kemerahan ringan.
 
-Cara Pakai: Parut atau haluskan kunyit secukupnya, lalu oleskan tipis ke bagian kulit luar."
+Cara Pakai: Parut atau haluskan rimpang kunyit secukupnya, lalu oleskan tipis ke bagian kulit luar."
 
 [node name="DaunBinahong" parent="WorldYSort/Plants" unique_id=1013921646 instance=ExtResource("3_plant_scene")]
 position = Vector2(2140, 390)
 plant_name = "Daun Binahong"
 plant_texture = ExtResource("9_binahong")
-hint_description = "Tanaman merambat berdaun hijau berbentuk hati yang kerap ditumbuk sebagai tanaman herbal."
+card_texture = ExtResource("22_part_binahong")
+hint_description = "Tanaman merambat berdaun hijau mengilap berbentuk hati yang kerap ditumbuk sebagai tanaman herbal."
 edu_body = "Manfaat: Dikenal sebagai tanaman herbal tradisional yang membantu mempercepat pemulihan luka ringan pada kulit.
 
 Cara Pakai: Cuci bersih beberapa lembar daun, tumbuk halus, lalu tempelkan pada bagian kulit luar."
@@ -143,7 +158,8 @@ Cara Pakai: Cuci bersih beberapa lembar daun, tumbuk halus, lalu tempelkan pada 
 position = Vector2(1010, 390)
 plant_name = "Jahe"
 plant_texture = ExtResource("10_jahe")
-hint_description = "Tanaman rimpang beraroma kuat dengan rasa hangat dan pedas, sering diseduh menjadi minuman."
+card_texture = ExtResource("23_part_jahe")
+hint_description = "Batang semunya ramping berdaun sempit, menyimpan rimpang beraroma kuat dengan rasa hangat dan pedas."
 is_skin_herbal = false
 edu_title = "Kegunaan Asli & Kenapa Bukan Ini"
 edu_body = "Kegunaan Asli: Rempah dapur yang sangat baik untuk menghangatkan tubuh dan dibuat minuman hangat.
@@ -154,7 +170,8 @@ Kenapa Bukan Ini: Rasa pedas dan hangat dari jahe justru bisa membuat kulit yang
 position = Vector2(1550, 390)
 plant_name = "Serai"
 plant_texture = ExtResource("11_serai")
-hint_description = "Batangnya panjang berumpun dengan aroma segar seperti lemon, biasa dicampur dalam masakan."
+card_texture = ExtResource("24_part_serai")
+hint_description = "Daunnya panjang melengkung berumpun rapat dengan pangkal batang beraroma segar seperti lemon."
 is_skin_herbal = false
 edu_title = "Kegunaan Asli & Kenapa Bukan Ini"
 edu_body = "Kegunaan Asli: Tanaman dapur beraroma segar yang biasa dipakai sebagai bumbu masakan dan minuman hangat.
@@ -165,7 +182,8 @@ Kenapa Bukan Ini: Serai lebih cocok untuk penyedap makanan atau aroma alami, buk
 position = Vector2(1010, 1210)
 plant_name = "Daun Pandan"
 plant_texture = ExtResource("12_daun_pandan")
-hint_description = "Daunnya panjang, berwarna hijau tua, dan berbau harum khas yang sering dipakai di dapur."
+card_texture = ExtResource("25_part_daun_pandan")
+hint_description = "Daunnya panjang tersusun seperti kipas, berwarna hijau tua, dan berbau harum khas untuk olahan dapur."
 is_skin_herbal = false
 edu_title = "Kegunaan Asli & Kenapa Bukan Ini"
 edu_body = "Kegunaan Asli: Daun beraroma harum yang sering digunakan sebagai pewangi dan pewarna hijau alami pada kue atau nasi.
@@ -175,8 +193,9 @@ Kenapa Bukan Ini: Manfaat utamanya untuk masakan dan minuman, bukan untuk menyem
 [node name="Lengkuas" parent="WorldYSort/Plants" unique_id=635897804 instance=ExtResource("3_plant_scene")]
 position = Vector2(1550, 1210)
 plant_name = "Lengkuas"
-plant_texture = ExtResource("10_jahe")
-hint_description = "Rimpangnya berserat agak keras beraroma tajam, sering diiris tebal untuk bumbu sayur dan tumisan."
+plant_texture = ExtResource("18_lengkuas")
+card_texture = ExtResource("26_part_lengkuas")
+hint_description = "Batang tegak berdaun lebar dengan kuncup putih-merah muda di pucuk, menyimpan rimpang berserat agak keras."
 is_skin_herbal = false
 edu_title = "Kegunaan Asli & Kenapa Bukan Ini"
 edu_body = "Kegunaan Asli: Rempah dapur untuk menambah aroma gurih pada masakan Nusantara seperti rendang dan sayur asam.
@@ -364,16 +383,16 @@ position = Vector2(3320, 960)
 position = Vector2(3320, 1460)
 
 [node name="GateLawnL1" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
-position = Vector2(1020, 2060)
+position = Vector2(1460, 2060)
 
 [node name="GateLawnL2" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
-position = Vector2(1020, 2180)
+position = Vector2(1460, 2180)
 
 [node name="GateLawnR1" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
-position = Vector2(2820, 2060)
+position = Vector2(2380, 2060)
 
 [node name="GateLawnR2" parent="WorldYSort/SafeBushes" instance=ExtResource("16_safe_bush")]
-position = Vector2(2820, 2180)
+position = Vector2(2380, 2180)
 
 [node name="Player" parent="WorldYSort" unique_id=1302271854 instance=ExtResource("2_player_scene")]
 position = Vector2(1920, 600)

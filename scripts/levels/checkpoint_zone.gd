@@ -32,8 +32,10 @@ func _ready() -> void:
 	if custom_icon != null:
 		sprite.texture = custom_icon
 
-	# Jalan buntu tidak boleh menampilkan ikon batu berlumut.
-	if zone_type == "dead_end":
+	if zone_type == "cave":
+		status_panel.position.y = -242.0
+		sprite.visible = custom_icon != null and show_icon
+	elif zone_type == "dead_end":
 		sprite.visible = custom_icon != null and show_icon
 	else:
 		sprite.visible = show_icon

@@ -1,7 +1,7 @@
 [gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/levels/plant_spot.gd" id="1_plant_script"]
-[ext_resource type="Texture2D" path="res://assets/objects/lidah_buaya.png" id="2_plant_tex"]
+[ext_resource type="Texture2D" path="res://assets/objects/planted_lidah_buaya.png" id="2_plant_tex"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_plant"]
 radius = 74.0
@@ -42,7 +42,9 @@ color = Color(0, 0, 0, 0.24)
 polygon = PackedVector2Array(-38, 0, -26, -10, 0, -14, 26, -10, 38, 0, 26, 10, 0, 14, -26, 10)
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-scale = Vector2(0.125, 0.125)
+texture_filter = 1
+position = Vector2(0, -10)
+scale = Vector2(0.62, 0.62)
 texture = ExtResource("2_plant_tex")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

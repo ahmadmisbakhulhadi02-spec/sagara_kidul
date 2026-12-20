@@ -16,8 +16,9 @@ color = Color(0, 0, 0, 0.28)
 polygon = PackedVector2Array(-20, 0, -14, -7, 0, -9, 14, -7, 20, 0, 14, 7, 0, 9, -14, 7)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-position = Vector2(0, -24)
-scale = Vector2(0.068, 0.068)
+texture_filter = 1
+position = Vector2(0, -28)
+scale = Vector2(0.62, 0.62)
 sprite_frames = ExtResource("2_kadita_frames")
 animation = &"idle_depan"
 

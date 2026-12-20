@@ -56,6 +56,7 @@ func _ready() -> void:
 	player.set_camera_limits(0, 0, 6720, 5670)
 
 	forest_map_visuals.populate_wall_collisions(walls_body)
+	forest_map_visuals.populate_ysort_props($WorldYSort)
 
 	player.can_move = false
 	compass_box.visible = false

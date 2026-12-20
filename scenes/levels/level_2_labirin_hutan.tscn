@@ -1,10 +1,10 @@
-[gd_scene load_steps=26 format=3]
+[gd_scene load_steps=25 format=3]
 
 [ext_resource type="Script" path="res://scripts/levels/level_2_labirin_hutan.gd" id="1_script"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://scenes/objects/checkpoint_zone.tscn" id="3_zone"]
 [ext_resource type="PackedScene" path="res://scenes/objects/forest_hazard.tscn" id="4_hazard"]
-[ext_resource type="Texture2D" path="res://assets/objects/cave_placeholder.svg" id="5_cave_tex"]
+[ext_resource type="Texture2D" path="res://assets/environments/stage2_cave_hermitage.png" id="5_cave_tex"]
 [ext_resource type="Script" path="res://scripts/ui/compass_dial.gd" id="6_compass_dial"]
 [ext_resource type="PackedScene" path="res://scenes/ui/gameplay_overlay.tscn" id="7_overlay_scene"]
 [ext_resource type="PackedScene" path="res://scenes/ui/motion_comic_player.tscn" id="8_motion_comic"]
@@ -12,21 +12,8 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/onboarding_hud.tscn" id="10_onboarding"]
 [ext_resource type="PackedScene" path="res://scenes/objects/spore_cloud.tscn" id="11_spore"]
 [ext_resource type="PackedScene" path="res://scenes/objects/mud_zone.tscn" id="12_mud"]
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_forest"]
-frequency = 0.022
-fractal_octaves = 3
-
-[sub_resource type="Gradient" id="Gradient_forest"]
-offsets = PackedFloat32Array(0, 0.5, 1)
-colors = PackedColorArray(0.11, 0.22, 0.14, 1, 0.16, 0.30, 0.18, 1, 0.21, 0.36, 0.22, 1)
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_forest"]
-width = 512
-height = 512
-seamless = true
-color_ramp = SubResource("Gradient_forest")
-noise = SubResource("FastNoiseLite_forest")
+[ext_resource type="Texture2D" path="res://assets/environments/stage2_grass_tile.png" id="13_grass_tex"]
+[ext_resource type="Texture2D" path="res://assets/environments/stage2_root_gate.png" id="14_root_gate_tex"]
 
 [sub_resource type="Gradient" id="Gradient_fog"]
 offsets = PackedFloat32Array(0, 0.32, 0.62, 1)
@@ -102,10 +89,11 @@ script = ExtResource("1_script")
 z_index = -10
 
 [node name="ForestBaseTexture" type="TextureRect" parent="MapLayers"]
+texture_filter = 1
 offset_right = 6720.0
 offset_bottom = 5670.0
 mouse_filter = 2
-texture = SubResource("NoiseTexture2D_forest")
+texture = ExtResource("13_grass_tex")
 stretch_mode = 1
 
 [node name="CustomMapSlot" type="TextureRect" parent="MapLayers"]
@@ -164,17 +152,19 @@ color = Color(0.92, 0.98, 0.56, 0.72)
 [node name="Walls" type="StaticBody2D" parent="."]
 
 [node name="SouthGateLock" type="Node2D" parent="."]
+z_index = 4
 position = Vector2(1540, 1820)
 
-[node name="RootBarrierVisual" type="Polygon2D" parent="SouthGateLock"]
-color = Color(0.32, 0.21, 0.12, 1)
-polygon = PackedVector2Array(-72, -16, -24, -24, 24, -14, 72, -22, 72, 18, 20, 24, -28, 14, -72, 22)
+[node name="RootBarrierVisual" type="Sprite2D" parent="SouthGateLock"]
+texture_filter = 1
+position = Vector2(0, -14)
+texture = ExtResource("14_root_gate_tex")
 
 [node name="GateVisual" type="PanelContainer" parent="SouthGateLock"]
 offset_left = -78.0
-offset_top = -18.0
+offset_top = -76.0
 offset_right = 78.0
-offset_bottom = 18.0
+offset_bottom = -42.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_gate_pill")
 
@@ -221,18 +211,25 @@ shape = SubResource("CircleShape2D_hint")
 z_index = 3
 y_sort_enabled = true
 
+[node name="CaveHermitageSprite" type="Sprite2D" parent="WorldYSort"]
+texture_filter = 1
+position = Vector2(1075, 988)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("5_cave_tex")
+offset = Vector2(0, -135)
+
 [node name="Checkpoints" type="Node2D" parent="WorldYSort"]
 y_sort_enabled = true
 
 [node name="CaveZone" parent="WorldYSort/Checkpoints" instance=ExtResource("3_zone")]
-position = Vector2(1120, 980)
+position = Vector2(1075, 1020)
 zone_id = "lv2_cave"
 zone_label = "Gua Pertapaan"
 completed_label = "Gua Pertapaan ✓"
 neutral_label = "Gua Pertapaan"
 hide_label_until_triggered = false
 zone_type = "cave"
-custom_icon = ExtResource("5_cave_tex")
+show_icon = false
 feedback_message = "Bisikan gaib mengarahkan Kadita menuju Laut Selatan! Kompas aktif."
 
 [node name="Branch1Correct" parent="WorldYSort/Checkpoints" instance=ExtResource("3_zone")]
