@@ -11,11 +11,11 @@
   </p>
 
   <p>
-    <strong><a href="https://ahmadmisbakhulhadi02-spec.github.io/sagara_kidul/">🌐 Buka Halaman Showcase (GitHub Pages)</a></strong>
+    <strong><a href="https://ahmadmisbakhulhadi02-spec.github.io/sagara_kidul/">🌐 Halaman Showcase (GitHub Pages)</a></strong>
+    &nbsp;•&nbsp;
+    <strong><a href="https://github.com/ahmadmisbakhulhadi02-spec/sagara_kidul/releases/latest/download/Sagara_Kidul.exe">⬇️ Unduh Sagara_Kidul.exe (Windows)</a></strong>
     &nbsp;•&nbsp;
     <a href="#cara-menjalankan">🚀 Cara Menjalankan</a>
-    &nbsp;•&nbsp;
-    <a href="#3-level-petualangan">🗺️ 3 Level</a>
     &nbsp;•&nbsp;
     <a href="#tim-pengembang">👥 Tim Pengembang</a>
   </p>

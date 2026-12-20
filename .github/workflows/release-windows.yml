@@ -1,0 +1,82 @@
+name: Build & Release Windows EXE
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Versi Release (contoh: v1.0.0)"
+        required: true
+        default: "v1.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Export Sagara_Kidul.exe (Godot 4.7.2)
+    runs-on: ubuntu-latest
+    env:
+      GODOT_VERSION: "4.7.2"
+      GODOT_STATUS: "stable"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Godot 4.7.2 & Export Templates
+        run: |
+          mkdir -p /tmp/godot
+          mkdir -p "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.${GODOT_STATUS}"
+
+          curl -fSL "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-${GODOT_STATUS}/Godot_v${GODOT_VERSION}-${GODOT_STATUS}_linux.x86_64.zip" -o /tmp/godot/godot.zip
+          unzip -q /tmp/godot/godot.zip -d /tmp/godot
+          chmod +x "/tmp/godot/Godot_v${GODOT_VERSION}-${GODOT_STATUS}_linux.x86_64"
+          ln -s "/tmp/godot/Godot_v${GODOT_VERSION}-${GODOT_STATUS}_linux.x86_64" /tmp/godot/godot
+
+          curl -fSL "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-${GODOT_STATUS}/Godot_v${GODOT_VERSION}-${GODOT_STATUS}_export_templates.tpz" -o /tmp/godot/templates.zip
+          unzip -q /tmp/godot/templates.zip -d /tmp/godot/tpl
+          mv /tmp/godot/tpl/templates/* "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.${GODOT_STATUS}/"
+
+      - name: Import Godot project assets
+        run: |
+          /tmp/godot/godot --headless --import --path . || true
+
+      - name: Export Windows 64-bit Standalone EXE
+        run: |
+          mkdir -p build
+          /tmp/godot/godot --headless --verbose --path . --export-release "Windows Desktop" build/Sagara_Kidul.exe
+          ls -lh build/Sagara_Kidul.exe
+          (cd build && zip -9 Sagara_Kidul_Windows.zip Sagara_Kidul.exe)
+          ls -lh build/Sagara_Kidul_Windows.zip
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
+            TAG="${{ github.event.inputs.tag }}"
+          fi
+
+          NOTES=$(cat <<'EOF'
+          ## Sagara Kidul — Build Windows (PC 64-bit)
+
+          Game Edukasi Petualangan 2D Top-Down berbasis Legenda Putri Kadita (Nyi Rara Kidul), dibangun menggunakan **Godot Engine 4.7.2**.
+
+          ### Cara Memainkan
+          1. Unduh **`Sagara_Kidul.exe`** (langsung bisa dijalankan) atau **`Sagara_Kidul_Windows.zip`** (ekstrak terlebih dahulu).
+          2. Klik ganda **`Sagara_Kidul.exe`** untuk bermain.
+          3. Jika Windows SmartScreen muncul (*Windows protected your PC*), klik **More info → Run anyway** (normal untuk game indie tanpa sertifikat berbayar).
+          EOF
+          )
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" build/Sagara_Kidul.exe build/Sagara_Kidul_Windows.zip --clobber
+          else
+            gh release create "$TAG" build/Sagara_Kidul.exe build/Sagara_Kidul_Windows.zip \
+              --title "Sagara Kidul $TAG (Windows PC)" \
+              --notes "$NOTES"
+          fi
